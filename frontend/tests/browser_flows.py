@@ -20,6 +20,7 @@ from homepage_flows import exercise_homepage
 from icon_flows import exercise_icons
 from portal_flows import exercise_portal
 from audit_flows import exercise_audit
+from recovery_flows import exercise_recovery
 
 
 def assert_clear_surfaces(page):
@@ -230,14 +231,16 @@ def exercise(base_url, screenshots):
   page.evaluate('transition("cosmos")');page.wait_for_function('state.transit!==null&&!skyUI.loading')
   assert page.evaluate('state.transit.planets.length')==10
   page.wait_for_function('moonUI.data!==null&&!moonUI.loading')
+  page.locator('.moon-calendar-disclosure').evaluate('(n)=>n.open=true')
   page.locator('#moon-month').fill('2026-11');page.locator('#moon-month').dispatch_event('change');page.wait_for_function('moonUI.data?.month===11&&!moonUI.loading')
   assert page.locator('.moon-calendar-grid [data-action="moon-day"]').count()==30
-  page.get_by_role('button',name='2026-11-09 New Moon',exact=True).click();page.wait_for_function('state.transit?.date==="2026-11-09"&&!skyUI.loading')
+  page.get_by_role('button',name='2026-11-09 New Moon',exact=True).click();page.wait_for_function('moonUI.selectedDate==="2026-11-09"&&!skyUI.loading')
   assert page.locator('.lunar-daily-table tbody tr').count()==30
   assert page.locator('.lunar-daily-table svg').count()==30
   assert page.locator('.moon-calendar-grid .moon-day-emoji svg').count()==30
   assert 'not established medical effects' in page.locator('.lunar-health-note').inner_text()
   assert 'At start of day' in page.locator('.lunar-daily-table').inner_text()
+  page.locator('.moon-calendar-disclosure').evaluate('(n)=>n.open=true')
   page.locator('#moon-calendar').screenshot(path=str(screenshots/'web/desktop/moon-calendar.png'))
   page.set_viewport_size({'width':390,'height':844});page.locator('#moon-calendar').scroll_into_view_if_needed()
   assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
@@ -247,10 +250,12 @@ def exercise(base_url, screenshots):
   page.get_by_role('button',name='← Previous year',exact=True).click();page.wait_for_function('moonUI.data?.year===2026&&!moonUI.loading')
   page.get_by_role('button',name='Next month →',exact=True).click();page.wait_for_function('moonUI.data?.month===12&&!moonUI.loading');assert page.locator('.moon-calendar-grid [data-action="moon-day"]').count()==31
   page.get_by_role('button',name='← Previous month',exact=True).click();page.wait_for_function('moonUI.data?.month===11&&!moonUI.loading')
-  page.locator('#sky-date').fill('2026-11-08');page.locator('#transit-sign').select_option('Virgo');page.wait_for_function('state.transit?.date==="2026-11-08"&&state.transit?.selected_sign==="Virgo"&&!skyUI.loading')
-  assert page.evaluate('state.transit.moon.waxing') is False
-  assert page.evaluate('state.transit.moon.phase_name')=='Waning Crescent'
-  virgo=page.evaluate('state.transit.forecast.content');page.locator('#transit-sign').select_option('Pisces');page.wait_for_function('state.transit?.selected_sign==="Pisces"&&!skyUI.loading');assert virgo!=page.evaluate('state.transit.forecast.content')
+  assert page.locator('#sky-date,#sky-zodiac,#transit-sign').count()==0
+  page.locator('[data-action="get-transit"]').click()
+  page.wait_for_function('state.transit?.date&&!skyUI.loading')
+  assert page.evaluate('state.transit.date')==page.evaluate('new Date().toLocaleDateString("en-CA",{timeZone:skyUI.timezone})')
+  assert page.locator('.current-moon-sign').inner_text().startswith('Moon in ')
+  assert page.evaluate('state.transit.forecast===undefined&&state.transit.selected_sign===undefined')
   page.screenshot(path=str(screenshots/'web/desktop/daily-sky.png'))
   assert not failures,failures
   assert not errors,errors
@@ -315,6 +320,9 @@ def exercise(base_url, screenshots):
   assert set(requests)==set(page.evaluate('allTools.map(t=>t[0])'))
   assert not failures,failures
   assert not errors,errors
+  recovery_context=b.new_context()
+  exercise_recovery(recovery_context,base_url)
+  recovery_context.close()
   print(json.dumps({'passedTools':requests,'extraFlows':['cycle','learn module','quiz','complete spread','synthesis','save reading','journal note','mood','transits'],'apiErrors':failures,'jsErrors':errors}))
   b.close()
 

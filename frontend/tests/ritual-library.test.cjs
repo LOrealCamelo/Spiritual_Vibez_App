@@ -6,7 +6,7 @@ const vm=require('node:vm');
 const frontend=path.resolve(__dirname,'..');
 function setup(){
  const window={localStorage:{getItem:()=>null},SV_RITUAL_COUNTRIES:[]};
- const context=vm.createContext({window});
+ const context=vm.createContext({window,document:{addEventListener:()=>{}}});
  vm.runInContext(fs.readFileSync(path.join(frontend,'ritual-world-data.js'),'utf8'),context);
  vm.runInContext(fs.readFileSync(path.join(frontend,'ritual-library.js'),'utf8'),context);
  return window;

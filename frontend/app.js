@@ -47,12 +47,24 @@ const notice=(text,kind='')=>'<div class="note '+kind+'">'+e(text)+'</div>';
 const heading=(h,desc)=>'<header class="page-head"><div class="kicker">SPIRITUAL VIBZ · ZODIAC, TAROT & MORE ✦</div><h1 class="page-title">'+h+'</h1><p class="page-desc">'+desc+'</p></header>';
 async function api(path,options){
  const {timeoutMs=60000,...requestOptions}=options||{};
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
- try{
-  const r=await fetch(API+path,{...requestOptions,headers:{...requestOptions.headers,...(typeof Membership!=='undefined'?Membership.headers():{})},signal:controller.signal});
-  if(!r.ok){if(typeof Membership!=='undefined'&&[401,403].includes(r.status))Membership.accessDenied(r.status);let data;try{data=await r.json()}catch{}throw Error(typeof data?.detail==='string'?data.detail:'API '+r.status)}
-  return await r.json();
- }finally{clearTimeout(timer)}
+ const canRetry=!requestOptions.method||requestOptions.method==='GET';
+ for(let attempt=0;attempt<(canRetry?2:1);attempt++){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
+  try{
+   const r=await fetch(API+path,{...requestOptions,headers:{...requestOptions.headers,...(typeof Membership!=='undefined'?Membership.headers():{})},signal:controller.signal});
+   if(!r.ok){
+    if([502,503,504].includes(r.status)&&canRetry&&attempt===0)continue;
+    if(typeof Membership!=='undefined'&&[401,403].includes(r.status))Membership.accessDenied(r.status);
+    let data;try{data=await r.json()}catch{}
+    const error=Error(typeof data?.detail==='string'?data.detail:'This service is temporarily unavailable. Please try again.');error.status=r.status;throw error;
+   }
+   return await r.json();
+  }catch(error){
+   if(error.status)throw error;
+   if(canRetry&&attempt===0)continue;
+   throw Error(error.name==='AbortError'?'The server is taking longer to respond. Please try again.':'Could not reach the service. Check your connection and try again.');
+  }finally{clearTimeout(timer)}
+ }
 }
 
 const post=(path,data,timeoutMs=60000)=>api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),timeoutMs});
@@ -210,7 +222,7 @@ function explorePage(){
  if(id==='rituals')form+='<div class="controls">'+field('Search intentions','search','search')+selector('Category','ritual-category',['all','money','love','protection'],'all')+'</div>';
  if(id==='oracle'||id==='pendulum')form+=field('Your question','search','text');
  if(id==='cycle')form+='<div class="controls">'+field('First day of last period','period-date','date')+field('Average cycle length','period-length','number','28','min="20" max="45"')+'</div>'+notice('This preview stores period information locally only. Cycle predictions are rough estimates and cannot establish fertility or safe contraception days.');
- if(id==='sound')form+='<div class="controls">'+selector('Choose tone (Hz)','hz',['174','285','396','417','432','528','639','741','852','963'],'528')+field('Volume (0–0.1)','volume','number','0.04','step="0.01" min="0" max="0.1"')+'</div>'+btn('▶ Play tone','audio-play')+' '+btn('■ Stop tone','audio-stop','cream')+notice('These are original synthesized tones, not copyrighted recordings. Use a comfortable volume; no medical treatment claims.');
+ if(id==='sound')form+='<div class="sound-explanation"><h4>A quiet space for listening</h4><p>Frequency is the number of sound-wave cycles each second, measured in hertz (Hz). Lower tones sound deeper; higher tones sound brighter. Choose a tone you find comfortable, breathe naturally, and use Stop whenever you wish.</p><p>These tones are used symbolically in modern meditation practices: 174 and 285 Hz for settling, 396 and 417 Hz for reflection and change, 528 and 639 Hz for compassion, and 741, 852 and 963 Hz for attention and contemplation. These associations are spiritual interpretations, not proven medical effects. Here, 432 Hz plays one tone; it does not retune music or create a binaural beat.</p><p>Start quietly. You do not need headphones. Stop if listening feels uncomfortable.</p></div><div class="controls">'+selector('Choose tone (Hz)','hz',['174','285','396','417','432','528','639','741','852','963'],'528')+field('Volume (0–0.1)','volume','number','0.04','step="0.01" min="0" max="0.1"')+'</div>'+btn('▶ Play tone','audio-play')+' '+btn('■ Stop tone','audio-stop','cream')+notice('These are original synthesized tones, not copyrighted recordings. Use a comfortable volume; no medical treatment claims.');
  if(id==='shadow')form+=notice('Journal reflections are saved locally in the Journal tab; public server-side storage is disabled until authentication is built.');
  if(id==='oracle')form+=notice('Rule-based interpretations require no paid AI API. The backend is not a large language model.');
  out+='<div class="glass"><h3>'+ico+' '+e(title)+'</h3>'+form+(id==='sound'?'':btn(id==='rituals'?'Find rituals ✨':'Explore / Calculate ✨','tool-run'))+(state.error?notice(state.error,'error'):'')+'</div>'+(state.result?renderResult(state.result):'');
@@ -292,8 +304,6 @@ async function runTool(){if(['natal','moon','asteroids','astro'].includes(state.
  if(['natal','moon','bazi','life','numbers'].includes(id)&&(!dob||Number.isNaN(Date.parse(dob)))){state.error='Please enter a valid birth date.';render();return}
  if(id==='cycle'){const last=val('period-date');if(!last){state.error='Please enter your last period start date.';render();return}const length=Number(val('period-length'));if(length<20||length>45){state.error='Cycle length must be between 20 and 45 days.';render();return}const days=Math.floor((new Date().getTime()-new Date(last+'T12:00:00').getTime())/86400000);const step=Math.max(0,days);const next=new Date(last+'T12:00:00');next.setDate(next.getDate()+(Math.floor(step/length)+1)*length);state.result={cycle_day:step%length+1,next_period:next.toLocaleDateString(),note:'Estimates only; not a diagnosis or fertility tool.'};render();return}
  if(id==='shadow'){state.result={suggestions:['What is one boundary I need today?','Where could I show myself compassion?','What belief am I ready to question?','What might restore my energy?']};render();return}
- if(!state.online&&id==='life'){const n=fallbackLifePath(y,m,d);state.result={life_path_number:n,description:'Life Path '+n+' is a numerology symbol for reflection. The full interpretation library loads when the backend is connected.'};render();return}
- if(!state.online){state.error='This feature needs the connected Spiritual Vibz backend. The interactive web design is working, but precise data is not available in the standalone preview.';render();return}
  const routes={bazi:()=>post('/astrology/bazi',{birth_year:y,birth_month:m,birth_day:d,birth_hour:Number(birthTime.slice(0,2))}),houses:()=>api('/astrology/houses'),asteroids:()=>api('/astrology/asteroids'),life:()=>post('/synastry/life-path',{birth_year:y,birth_month:m,birth_day:d}),numbers:()=>post('/synastry/life-path',{birth_year:y,birth_month:m,birth_day:d}),love:()=>post('/synastry/compatibility',{partner_a_sign:val('sign-a'),partner_b_sign:val('sign-b')}),rituals:()=>api('/rituals/search?category='+encodeURIComponent(val('ritual-category'))+'&query='+encodeURIComponent(val('search'))),runes:()=>post('/divination/runes/cast',{rune_count:3}),pendulum:()=>post('/divination/pendulum',{question:val('search')||'What matters next?'}),oracle:()=>post('/oracle/chat',{message:val('search')||'What is a useful reflection today?'})};
  try{state.result=await routes[id]()}catch(ex){state.error=ex.message}render();}
 function quizFallback(){const c=state.cards[Math.floor(Math.random()*state.cards.length)];const good=c.upright.split(',')[0].trim();state.quiz={card_id:c.id,card_name:c.name,correct_answer:good,options:[good,'Stagnation','Certainty','Avoidance'].sort(()=>Math.random()-.5)};}
@@ -349,4 +359,5 @@ window.addEventListener('hashchange',()=>{const [p,sub]=hashRouteParts(),tool=p=
 window.addEventListener('resize',syncHomeLayout);
 window.addEventListener('beforeunload',stopAudio);
 async function boot(){const [p,sub]=hashRouteParts();if(['home','spreads','learn','cosmos','explore','journal','sales','register','login','checkout','account'].includes(p)){state.page=p;state.tool=p==='explore'&&allTools.some(t=>t[0]===sub)?sub:null}render();if(typeof Membership!=='undefined'&&Membership.blocked())return;try{const data=await Promise.all([api('/tarot/cards'),api('/tarot/spreads')]);if(data[0].cards?.length===78&&data[1].spreads?.length){state.cards=data[0].cards;state.spreads=normalizeSpreads(data[1].spreads);state.online=true}}catch{/* Local preview fallback is intentionally usable. */}render();if(state.page==='cosmos')fetchDailySky()}
+window.addEventListener('online',()=>{if(!state.online&&['home','spreads','learn'].includes(state.page)&&(typeof Membership==='undefined'||!Membership.blocked()))boot()});
 if(typeof Membership!=='undefined')Membership.initialize().then(boot);else boot();

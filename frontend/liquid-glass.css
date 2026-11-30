@@ -458,3 +458,11 @@ body[data-page="home"] .bottomdock{border:1px solid #fff9;box-shadow:inset 1px 1
 
 
 .metadata-chart{max-width:1000px;margin:20px auto}.metadata-chart svg{display:block;width:100%;height:auto}.metadata-report{overflow-wrap:anywhere}.metadata-report dt{font-weight:800;margin-top:12px}.metadata-report dd{margin:4px 0 14px}.metadata-reading{margin:28px 0;padding-top:12px;border-top:1px solid #b993ce88}.metadata-method{margin-top:24px}.metadata-y{display:flex;align-items:center;gap:10px;margin:12px 0}.metadata-y input{width:22px;height:22px}
+
+/* Sound sanctuary artwork is scoped to this tool only. */
+body[data-page="explore"][data-tool="sound"]{background:#281735 url('assets/sound-sanctuary.webp') center center/cover fixed no-repeat}
+body[data-page="explore"][data-tool="sound"]:before{background:#160b2844}
+body[data-page="explore"][data-tool="sound"] .glass{background:rgba(39,19,60,.86);color:#fff3fb;border-color:#d9b8dd88}
+body[data-page="explore"][data-tool="sound"] main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+body[data-tool="sound"] .sound-explanation p{color:#fff3fb;line-height:1.65}
+@media(max-width:650px){body[data-page="explore"][data-tool="sound"]{background-attachment:scroll}}

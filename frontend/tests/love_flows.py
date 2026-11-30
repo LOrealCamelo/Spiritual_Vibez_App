@@ -12,7 +12,7 @@ def exercise(base, screenshots):
   page=browser.new_page(viewport={'width':1440,'height':1000})
   errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
   page.goto(base+'/#explore/love',wait_until='networkidle')
-  try:page.wait_for_selector('#love-country option[value="US"]',state='attached',timeout=10000)
+  try:page.wait_for_selector('#love-city-query',timeout=10000)
   except Exception:
    print('Love page errors:',errors,flush=True)
    print('Love status:',page.locator('#love-status').all_text_contents(),flush=True)
@@ -27,15 +27,15 @@ def exercise(base, screenshots):
   assert 'do not measure whether' in page.locator('#love-analysis').inner_text()
   page.locator('[data-love=save]').click()
   assert 'Our connection reflections' in page.evaluate('localStorage.getItem("sv_private_journal")')
-  page.locator('#love-country').select_option('US')
-  page.wait_for_selector('#love-region option[value="NY"]',state='attached')
-  page.locator('#love-region').select_option('NY')
-  page.locator('#love-city-query').fill('Utica')
-  page.wait_for_selector('#love-city option[value="5142056"]',state='attached')
-  page.locator('#love-city').select_option('5142056')
-  page.locator('#love-category').select_option('Restaurants')
+  page.locator('#love-city-query').fill('Utica, New York')
+  page.wait_for_selector('[data-love-place="5142056"]')
+  page.locator('[data-love-place="5142056"]').click()
+  assert page.locator('#love-category').count()==0
+  page.locator('#love-start-date').fill('2026-12-01')
+  page.locator('#love-end-date').fill('2026-12-05')
   def listing(route):
    assert 'place_id=5142056' in route.request.url
+   assert 'category=all' in route.request.url and 'start_date=2026-12-01' in route.request.url and 'end_date=2026-12-05' in route.request.url
    route.fulfill(content_type='application/json',body=json.dumps({'place':'Utica, New York, United States','category':'Restaurants','checked_at':'2026-11-17T12:00:00Z','notices':['Test provider fixture; mapped places are not live events.'],'events':[],'places':[{'name':'Test café','url':'https://www.openstreetmap.org/node/123','hours':''}],'search_links':[{'label':'Search more local ideas','url':'https://www.google.com/search?q=Utica'}]}))
   page.route('**/api/love/activities?*',listing)
   page.locator('[data-love=places]').click()

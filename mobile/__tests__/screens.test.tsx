@@ -217,13 +217,15 @@ test('actual tarot PNGs appear in a reveal, a lesson and a study quiz',async()=>
  await act(async()=>back.props.onPress());await press('Quiz Me');expect(tree.root.findAllByType(Image).some(x=>x.props.style?.width===180)).toBe(true);
 });
 
-test('daily sky loads on entry, switches sign and requests the selected date',async()=>{
- const planets=['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'].map(planet=>({planet,glyph:'',formatted:'Scorpio 2°',motion:'Direct'}));
- globalThis.fetch=jest.fn().mockImplementation(async(url:string)=>({ok:true,json:async()=>url.includes('/moon-calendar')?require('./fixtures/moonCalendar.json'):({date:'2026-11-08',as_of:'2026-11-08T12:00:00',selected_sign:url.includes('sign=Pisces')?'Pisces':'Scorpio',moon_phase:'Waning Crescent in Scorpio',moon:{waxing:false,next_phase:'New Moon',next_phase_at:'2026-11-09T07:02:00Z'},planets,forecast:{details:[],method:'Solar houses',note:'Symbolic'}})}));
- await render(<CosmosScreen navigation={{goBack:jest.fn()}}/>);expect(text()).toContain('Waning Crescent');expect(text()).toContain('Neptune');
- await press('Pisces');expect(text().replace(/\s+/g,' ')).toContain('Your Pisces daily reflection');
- await act(async()=>tree.root.findAllByType(TextInput).find(x=>x.props.accessibilityLabel==='Date YYYY-MM-DD (blank = today)')!.props.onChangeText('2026-11-07'));await press('Refresh my cosmic weather');
- expect(String((globalThis.fetch as jest.Mock).mock.calls.at(-1)![0])).toContain('date=2026-11-07');
+test('daily sky shows current Moon and planetary signs without personal horoscope controls',async()=>{
+ const planets=['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'].map(planet=>({planet,sign:'Scorpio',glyph:'',formatted:'Scorpio 2°',motion:'Direct'}));
+ globalThis.fetch=jest.fn().mockImplementation(async(url:string)=>({ok:true,json:async()=>url.includes('/moon-calendar')?require('./fixtures/moonCalendar.json'):({date:'2026-11-08',as_of:'2026-11-08T12:00:00',selected_sign:'Scorpio',moon_phase:'Waning Crescent',moon:{waxing:false,next_phase:'New Moon',next_phase_at:'2026-11-09T07:02:00Z'},planets,forecast:{details:[],method:'Solar houses',note:'Symbolic'}})}));
+ await render(<CosmosScreen navigation={{goBack:jest.fn()}}/>);
+ expect(text()).toContain('Waning Crescent');expect(text().replace(/\s+/g,' ')).toContain('Moon in Scorpio');expect(text()).toContain('Neptune');
+ expect(text()).not.toContain('Your zodiac sign');expect(text()).not.toContain('daily reflection');expect(text()).not.toContain('Sidereal');
+ await press('Refresh current sky');
+ const requests=(globalThis.fetch as jest.Mock).mock.calls.map(c=>String(c[0])).filter(u=>u.includes('/daily-transits'));
+ expect(requests.length).toBe(2);expect(requests.every(u=>!u.includes('sign=')&&!u.includes('date='))).toBe(true);
 });
 
 
