@@ -167,7 +167,7 @@ export function LearnScreen({route}:any){const [all,setAll]=useState<any[]>(exte
  </>}</>}
  {mode==='home'?<><PlanetLessons/><TarotNumberLessons/></>:null}</Screen>
 }
-export function CosmosScreen({navigation}:any){const [data,setData]=useState<any>(null);return <Screen route="cosmos" title="Moon cycles & daily reflection" value={data}><TouchableOpacity accessibilityRole="button" accessibilityLabel="Back to previous screen" onPress={()=>navigation.goBack()}><Text style={st.back}>← Back</Text></TouchableOpacity><Header label="Cosmos" subtitle="YOUR DAILY COSMIC CHECK-IN"/><NativeDailySky onResult={setData}/></Screen>}
+export function CosmosScreen({navigation}:any){const [data,setData]=useState<any>(null);return <Screen route="cosmos" title="Current Moon and planetary sky" value={data}><TouchableOpacity accessibilityRole="button" accessibilityLabel="Back to previous screen" onPress={()=>navigation.goBack()}><Text style={st.back}>← Back</Text></TouchableOpacity><Header label="Cosmos" subtitle="YOUR DAILY COSMIC CHECK-IN"/><NativeDailySky onResult={setData}/></Screen>}
 const toolMap=Object.fromEntries(exploreGroups.flatMap(g=>g.items.map((item:any)=>[item[0],item])));
 
 const SHADOW_PATHS=[

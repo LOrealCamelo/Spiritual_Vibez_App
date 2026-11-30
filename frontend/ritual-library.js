@@ -37,7 +37,7 @@
   const tabs=letters.map(v=>'<button type="button" data-action="ritual-letter" data-letter="'+v+'" aria-label="Browse countries beginning with '+v+'" aria-pressed="'+(letter===v?'true':'false')+'" class="sv-ritual-letter'+(letter===v?' is-current':'')+'" '+(!available.has(v)?'disabled':'')+'>'+v+'</button>').join('');
   const items=countries.filter(n=>countryFirst(n)===letter).map(n=>'<li class="sv-ritual-country"><span>'+escape(n)+'</span><small>Historical chapter being researched</small></li>').join('');
   return '<section class="sv-ritual-world" id="sv-ritual-world"><div class="sv-ritual-section-heading"><div><span class="sv-ritual-eyebrow">03 · Explore the globe</span><h2>Rituals Around the World — A–Z</h2></div><p>Browse 249 countries and territories. Future entries will distinguish documented traditions, women’s contributions, living religious customs and modern adaptations.</p></div>'+
-   '<nav class="sv-ritual-letters" aria-label="Alphabetical country directory">'+tabs+'</nav>'+
+   '<label>Find a country or territory<input type="search" id="ritual-country-query" placeholder="Type a country name" autocomplete="off"></label><nav class="sv-ritual-letters" aria-label="Alphabetical country directory">'+tabs+'</nav>'+
    '<h3>'+escape(letter)+' · '+(items?String(countries.filter(n=>countryFirst(n)===letter).length)+' places':'No entries yet')+'</h3><ul class="sv-ritual-countries">'+items+'</ul>'+
    '<p class="sv-ritual-world-note">The directory is open for browsing; individual historical articles are not yet published. Indigenous nations, territories and diaspora traditions will receive their own researched entries rather than being folded into unrelated national histories.</p></section>';
  }
@@ -59,5 +59,6 @@
     '<p class="sv-ritual-footer-note">✦ The featured reflections are contemporary personal practices. Historical books and worldwide research will be clearly sourced before publication. No community chat is active here yet.</p>'+
    '</div>';
  }
+ document.addEventListener('input',event=>{if(event.target.id!=='ritual-country-query')return;const q=event.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();const section=event.target.closest('.sv-ritual-world');if(!section)return;const selected=section.querySelector('[aria-pressed="true"]')?.dataset.letter||'A';const matches=(root.SV_RITUAL_COUNTRIES||[]).filter(n=>q?n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q):countryFirst(n)===selected);section.querySelector('h3').textContent=(q?'Search results':selected)+' · '+matches.length+' places';section.querySelector('.sv-ritual-countries').innerHTML=matches.map(n=>'<li class="sv-ritual-country"><span>'+escape(n)+'</span><small>Historical chapter being researched</small></li>').join('')||'<li>No matching countries. Try a different spelling.</li>';});
  root.SpiritualRitualLibrary={render,bookmarks};
 })(window);

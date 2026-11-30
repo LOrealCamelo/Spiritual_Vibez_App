@@ -53,6 +53,7 @@ def exercise(base, screenshots):
     customer.wait_for_function('Membership.user.expires>'+str(previous+364*86400))
    else:
     customer.wait_for_function('Membership.user.lifetime===1')
+    customer.wait_for_selector('[data-member-form="payment"]',state='detached')
     assert customer.locator('[data-member-form="payment"]').count()==0
 
   customer.locator('[data-member-action="close"]').click() if customer.locator('[data-member-action="close"]').count() else None
@@ -60,7 +61,7 @@ def exercise(base, screenshots):
    customer.set_viewport_size({'width':width,'height':900});customer.evaluate('transition("home")');assert customer.locator('.home-feature').count()==6
    assert not customer.evaluate('document.documentElement.scrollWidth>innerWidth'),width
   customer.evaluate('transition("explore","love")')
-  customer.wait_for_selector('#love-country option[value="US"]',state='attached')
+  customer.wait_for_selector('#love-city-query')
   assert customer.locator('.love-experience').count()==1
   for select in customer.locator('.love-question select').all():select.select_option('0')
   customer.locator('[data-love=analyze]').click();customer.locator('[data-love=save]').click()

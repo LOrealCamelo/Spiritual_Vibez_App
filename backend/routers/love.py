@@ -2,11 +2,12 @@
 import asyncio
 import os
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, time as civil_time, timedelta, timezone
+from zoneinfo import ZoneInfo
 from urllib.parse import urlencode, urlparse
 import httpx
 from fastapi import APIRouter, HTTPException, Query
-from ..services.birth_locations import city_records, place_record
+from ..services.birth_locations import city_records, place_record, normalized
 
 router = APIRouter(prefix='/api/love', tags=['Love and shared activities'])
 CATEGORIES = {
@@ -54,20 +55,46 @@ def categories():
     return [{'id': key, 'label': value[0]} for key, value in CATEGORIES.items()]
 
 
+@router.get('/locations')
+def locations(query: str = Query(min_length=2, max_length=100)):
+    parts = [normalized(p.strip()) for p in query.split(',') if p.strip()]
+    if not parts or len(parts[0]) < 2:
+        return {'places': []}
+    found = []
+    for city in city_records().values():
+        name = normalized(city['name'])
+        if not name.startswith(parts[0]) and not any(parts[0] == normalized(n) for n in city.get('alternatenames', [])):
+            continue
+        place = place_record(city)
+        if any(part not in normalized(place['label']) and part != normalized(place['country_code']) for part in parts[1:]):
+            continue
+        found.append((name != parts[0], -city['population'], place))
+    found.sort(key=lambda row: row[:2])
+    return {'places': [row[2] for row in found[:15]]}
+
+
 @router.get('/activities')
-async def activities(place_id: str = Query(max_length=30), category: str = 'food'):
+async def activities(place_id: str = Query(max_length=30), category: str = 'food', start_date: date | None = None, end_date: date | None = None):
     city = city_records().get(place_id)
     if city is None:
         # GeoNames cache versions may use integer keys.
         city = next((c for c in city_records().values() if str(c['geonameid']) == place_id), None)
-    if city is None or category not in CATEGORIES:
+    if city is None or category not in {*CATEGORIES, 'all'}:
         raise HTTPException(422, 'Choose a listed city and activity category.')
-    key = (place_id, category)
+    if end_date and not start_date:
+        raise HTTPException(422, 'Choose a start date too.')
+    if start_date and end_date and (end_date < start_date or (end_date-start_date).days > 366):
+        raise HTTPException(422, 'Choose an end date within one year after the start date.')
+    key = (place_id, category, str(start_date), str(end_date))
     if key in _cache and _cache[key][0] > time.time()-900:
         return _cache[key][1]
     place = place_record(city)
-    label, tag, values, keyword = CATEGORIES[category]
+    label, tag, values, keyword = CATEGORIES[category] if category != 'all' else ('Activities, places and events', '', '', '')
+    local_zone = ZoneInfo(place['timezone'])
+    event_start = max(datetime.now(timezone.utc), datetime.combine(start_date, civil_time.min, local_zone).astimezone(timezone.utc)) if start_date else datetime.now(timezone.utc)
+    event_end = datetime.combine((end_date or start_date)+timedelta(days=1), civil_time.min, local_zone).astimezone(timezone.utc)-timedelta(seconds=1) if start_date else None
     result = {'place':place['label'], 'category':label, 'events':[], 'places':[], 'notices':[],
+        'date_range': {'start': str(start_date or ''), 'end': str(end_date or start_date or '')},
         'checked_at':datetime.now(timezone.utc).isoformat(),
         'search_links':[
           {'label':'Search more local ideas', 'url':'https://www.google.com/search?'+urlencode({'q':label+' near '+place['label']})},
@@ -78,13 +105,13 @@ async def activities(place_id: str = Query(max_length=30), category: str = 'food
         if key in _cache and _cache[key][0] > time.time()-900:
             return _cache[key][1]
         async with httpx.AsyncClient(timeout=15, follow_redirects=False) as client:
-            selectors=[(tag,values), *EXTRA_TAGS.get(category,[])]
+            selectors=list(dict.fromkeys([(v[1],v[2]) for v in CATEGORIES.values()]+[pair for pairs in EXTRA_TAGS.values() for pair in pairs])) if category=='all' else [(tag,values), *EXTRA_TAGS.get(category,[])]
             clauses=''.join(f'nwr(around:15000,{city["latitude"]},{city["longitude"]})["{k}"~"^({v})$"]["name"];' for k,v in selectors)
-            query=f'[out:json][timeout:10];({clauses});out center 20;'
+            query=f'[out:json][timeout:10];({clauses});out center 60;'
             try:
                 response=await client.post('https://overpass-api.de/api/interpreter',data={'data':query},headers={'User-Agent':'SpiritualVibz/1.0 (local activity discovery)'})
                 response.raise_for_status()
-                for item in response.json().get('elements',[])[:20]:
+                for item in response.json().get('elements',[])[:60]:
                     tags=item.get('tags',{});oid=item.get('id');kind=item.get('type')
                     if kind not in ('node','way','relation') or not isinstance(oid,int):continue
                     result['places'].append({'name':str(tags.get('name',''))[:300],
@@ -98,8 +125,9 @@ async def activities(place_id: str = Query(max_length=30), category: str = 'food
                 try:
                     response=await client.get('https://app.ticketmaster.com/discovery/v2/events.json',params={
                         'apikey':token,'latlong':f'{city["latitude"]},{city["longitude"]}',
-                        'radius':'50','unit':'km','countryCode':city['countrycode'], 'keyword':keyword,
-                        'startDateTime':datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+                        'radius':'50','unit':'km','countryCode':city['countrycode'], **({'keyword':keyword} if keyword else {}),
+                        **({'endDateTime': event_end.strftime('%Y-%m-%dT%H:%M:%SZ')} if event_end else {}),
+                        'startDateTime':event_start.strftime('%Y-%m-%dT%H:%M:%SZ'),
                         'sort':'date,asc','size':'20'})
                     response.raise_for_status()
                     for item in response.json().get('_embedded',{}).get('events',[]):
