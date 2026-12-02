@@ -73,3 +73,4 @@ body:is([data-page="sales"],[data-page="register"],[data-page="login"],[data-pag
 .checkout-footer a{display:inline-flex;min-height:44px;align-items:center}
 .checkout-footer button{border:0;background:none;padding:8px 0}
 @media(max-width:370px){.membership-checkout .checkout-plan{gap:8px;padding:8px}}
+body[data-page="checkout"] .bottomdock{background:#f5e9fa}
