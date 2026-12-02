@@ -37,8 +37,8 @@ body:is([data-page="sales"],[data-page="register"],[data-page="login"],[data-pag
 .membership-invitation h2{font-size:clamp(1.25rem,3vw,1.7rem);margin:0 0 6px;color:inherit}
 .membership-invitation p{margin:0 0 14px;color:inherit}
 .home-membership-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px)}
-.home-membership-links a{display:grid;place-items:center;width:clamp(84px,26vw,164px);min-height:56px;border-radius:8px}
-.home-membership-links img{display:block;width:100%;height:clamp(62px,18vw,110px);object-fit:contain}
+.home-membership-links a{min-height:44px;scroll-margin-bottom:var(--home-dock-clearance,24px)}
+.home-subscribe-link{display:inline-flex;align-items:center;justify-content:center;min-width:148px;padding:11px 24px;background:#532a68;color:#fff;border:1px solid #532a68;border-radius:24px;font-weight:800;text-decoration:none}
 .home-membership-links a:hover{filter:brightness(1.07)}
 .home-membership-links a:focus-visible,.membership-invitation h2:focus-visible,.home-account-link:focus-visible{outline:2px solid #702d89;outline-offset:4px}
 .home-account-link{min-height:44px;padding:8px 16px;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:.2em}
@@ -73,8 +73,6 @@ body:is([data-page="sales"],[data-page="register"],[data-page="login"],[data-pag
 body[data-page="checkout"] .bottomdock{background:#f5e9fa}
 
 .checkout-cart-icon{line-height:1;display:inline-block;margin-inline-end:.25em}
-.home-membership-links .home-checkout-link{display:flex;flex-direction:column;justify-content:center;gap:4px;color:#4f2269;font-weight:800;text-decoration:none}
-.home-checkout-link .checkout-cart-icon{font-size:clamp(1.6rem,6vw,2.5rem);margin:0}
 .access-code{margin-top:20px;padding-top:16px;border-top:1px solid #e4cfe6}
 .access-code h2{margin:0;font-size:1.12rem}
 .membership-panel .access-code form{margin:12px 0 6px}
@@ -106,3 +104,6 @@ body:is([data-page="checkout"],[data-page="register"],[data-page="login"]) main 
  body:is([data-page="checkout"],[data-page="register"],[data-page="login"]) main{padding-top:clamp(102px,42vw,250px)}
 }
 @media(max-width:370px){.membership-panel .checkout-plan{gap:8px;padding:8px}}
+
+.membership-sales .membership-options .home-subscribe-link{background:#532a68;color:#fff;border-color:#532a68;border-radius:24px;text-decoration:none}
+.checkout-step form{max-width:100%}
