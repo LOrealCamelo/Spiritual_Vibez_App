@@ -56,21 +56,27 @@ def main():
     browser=p.chromium.launch(executable_path=os.getenv('BROWSER_EXECUTABLE','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
     errors=[]
     ineligible_sdk="window.spiritualPayPal={FUNDING:{CARD:'card'},Buttons:opts=>{if(opts.fundingSource!=='card')throw Error('Wrong funding type');return {isEligible:()=>false,render:()=>{throw Error('Ineligible card button rendered')}}}}"
-    def customer(email,width,sdk=ineligible_sdk,contexts=None):
+    def customer(email,width,sdk=ineligible_sdk,contexts=None,plan="month"):
      page=browser.new_context(viewport={'width':width,'height':900}).new_page()
      page.route('https://www.paypal.com/sdk/js?*',lambda r:r.fulfill(content_type='text/javascript',body=sdk))
      if contexts is not None:
       page.on('request',lambda r:contexts.append(r.post_data_json) if r.method=='POST' and r.url.endswith('/paypal/context') else None)
      page.on('pageerror',lambda e:errors.append(str(e)))
-     page.goto(base+'/#register',wait_until='networkidle')
+     page.goto(base+'/#checkout',wait_until='networkidle')
+     assert page.locator('[data-member-form]').count()==0
+     page.locator(f'[data-member-plan][value="{plan}"]').check()
+     page.get_by_role('button',name='Continue to payment',exact=True).click()
      form=page.locator('[data-member-form=register]');form.locator('[name=email]').fill(email);form.locator('[name=password]').fill(password);form.locator('button').click()
-     page.wait_for_selector('[data-member-form=login]')
-     form=page.locator('[data-member-form=login]');form.locator('[name=email]').fill(email);form.locator('[name=password]').fill(password);form.locator('button').click();page.wait_for_selector('.membership-checkout')
+     page.wait_for_selector('.checkout-payment[aria-labelledby="checkout-pay-heading"]')
+     assert page.evaluate('location.hash')=='#checkout'
+     assert page.locator('[data-member-form=login]').count()==0
+     assert page.locator(f'[data-member-plan][value="{plan}"]').is_checked()
      return page
     visitor=browser.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
     for width in [320,375,390,430,1280,1440,1920]:
      visitor.set_viewport_size({'width':width,'height':844})
      visitor.goto(base+'/#home',wait_until='networkidle')
+     visitor.evaluate('document.fonts.ready')
      visitor.evaluate('window.scrollTo({top:0,behavior:"instant"})')
      invitation=visitor.locator('#home-membership')
      assert visitor.locator('.topbar [data-member-action="open"]').count()==0
@@ -85,33 +91,33 @@ def main():
       assert visitor.evaluate('location.hash')=='#home'
       assert visitor.evaluate('document.activeElement.id')=='home-membership-title'
      assert invitation.evaluate('getComputedStyle(document.querySelector("#home-membership")).backgroundImage')=='none'
-     for label in ['Sign up','Checkout','Log in']:
-      link=invitation.get_by_role('link',name=label,exact=True)
-      bounds=link.bounding_box()
-      limit=visitor.locator('.bottomdock').bounding_box()['y'] if width<960 else 844
-      assert bounds['y']>=0 and bounds['y']+bounds['height']<=limit,(width,label,bounds,limit)
-      if label!='Checkout':visitor.wait_for_function('(alt)=>{const image=document.querySelector(`#home-membership img[alt="${alt}"]`);return image?.complete&&image.naturalWidth>0}',arg=label)
+     assert invitation.get_by_role('link').all_text_contents()==['Subscribe']
+     link=invitation.get_by_role('link',name='Subscribe',exact=True)
+     visitor.wait_for_function('''()=>{const link=document.querySelector('#home-membership a'),dock=document.querySelector('.bottomdock');const bounds=link.getBoundingClientRect(),limit=getComputedStyle(dock).display==='none'?innerHeight:dock.getBoundingClientRect().top;return bounds.top>=0&&bounds.bottom<=limit}''')
+     bounds=link.bounding_box()
+     limit=visitor.locator('.bottomdock').bounding_box()['y'] if width<960 else 844
+     assert bounds['y']>=0 and bounds['y']+bounds['height']<=limit,(width,bounds,limit)
      assert not visitor.evaluate('document.documentElement.scrollWidth>innerWidth'),width
-    visitor.locator('#home-membership').get_by_role('link',name='Checkout',exact=True).click()
-    visitor.wait_for_selector('[data-member-form=login]')
+    visitor.locator('#home-membership').get_by_role('link',name='Subscribe',exact=True).click()
+    visitor.wait_for_selector('.checkout-plans')
     assert visitor.evaluate('location.hash')=='#checkout'
-    visitor.goto(base+'/#home',wait_until='networkidle')
-    visitor.locator('#home-membership').get_by_role('link',name='Log in',exact=True).click()
+    plan_text=visitor.locator('.checkout-plans').inner_text()
+    assert all(price in plan_text for price in ['$5.99','$45.00','$60.00'])
+    assert visitor.locator('[data-member-form]').count()==0
+    visitor.get_by_role('button',name='Already have access? Log in',exact=True).click()
     visitor.wait_for_selector('[data-member-form=login]')
-    visitor.goto(base+'/#home',wait_until='networkidle')
-    visitor.locator('#home-membership').get_by_role('link',name='Sign up',exact=True).click()
-    visitor.wait_for_selector('[data-member-form=register]')
-    assert visitor.get_by_role('heading',name='Create your account',exact=True).is_visible()
+    visitor.get_by_role('button',name='Back to plans',exact=True).click()
+    assert visitor.locator('[data-member-form]').count()==0
     for width in [390,1440]:
      visitor.set_viewport_size({'width':width,'height':900})
      for route in ['register','login','checkout']:
       visitor.goto(base+'/#'+route,wait_until='networkidle')
-      visitor.wait_for_selector('main .membership-panel input[name=email]')
+      visitor.wait_for_selector('main .checkout-plans' if route=='checkout' else 'main .membership-panel input[name=email]')
       assert 'unlock-key-and-lock.webp' in visitor.evaluate('getComputedStyle(document.body,"::before").backgroundImage')
       assert visitor.locator('main .membership-panel').evaluate('el=>{const style=getComputedStyle(el);return style.backgroundColor==="rgba(0, 0, 0, 0)"&&style.backgroundImage==="none"&&style.borderTopWidth==="0px"}')
       assert not visitor.evaluate('document.documentElement.scrollWidth>innerWidth'),(route,width)
 
-    print('PASS: membership-free hero, keyboard focus on footer, protected tabs, and three access links at mobile and desktop widths.')
+    print('PASS: membership-free hero, keyboard focus on footer, protected tabs, and one Subscribe link at mobile and desktop widths.')
     visitor.close()
     page=customer('stripe-buyer@example.test',390)
     assert page.locator('[data-member-action=stripe]').count()==0
@@ -160,7 +166,7 @@ def main():
     print('PASS: Stripe checkout is absent from customer UI; existing signed fulfillment remains valid; 7 viewport widths.',flush=True)
     contexts=[]
     sdk="window.spiritualPayPal={FUNDING:{CARD:'card'},Buttons:opts=>({isEligible:()=>opts.fundingSource==='card',render:async target=>{const b=document.createElement('button');b.textContent='Debit or Credit Card';b.onclick=async()=>{const id=await opts.createSubscription({}, {subscription:{create:window.recordPaypalFixture}});await opts.onApprove({subscriptionID:id})};target.append(b)}})}"
-    page=customer('paypal-year-buyer@example.test',1440,sdk,contexts)
+    page=customer('paypal-year-buyer@example.test',1440,sdk,contexts,plan='year')
     def created(data):
      objects['/v1/billing/subscriptions/I-BROWSER']={'id':'I-BROWSER','custom_id':data['custom_id'],'plan_id':data['plan_id'],'create_time':datetime.now(timezone.utc).isoformat(),'status':'ACTIVE'}
      return 'I-BROWSER'
@@ -168,10 +174,8 @@ def main():
     pay=page.get_by_role('button',name='Debit or Credit Card',exact=True)
     pay.wait_for()
     assert contexts==[]
-    page.locator('[data-member-plan][value=year]').check()
-    pay.wait_for()
+    assert page.locator('[data-member-plan][value=year]').is_checked()
     assert contexts==[] and page.locator('.checkout-payment button').count()==1
-    assert page.evaluate('document.activeElement.value')=='year'
     pay.click()
     page.wait_for_function('document.body.innerText.includes("Payment approval received")')
     assert contexts==[{'plan':'year'}]

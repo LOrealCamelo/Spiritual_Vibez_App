@@ -12,10 +12,9 @@ def exercise(base, screenshots):
   browser=playwright.chromium.launch(executable_path=os.getenv('BROWSER_EXECUTABLE','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
   owner=browser.new_page(viewport={'width':1440,'height':1000})
   errors=[];owner.on('pageerror',lambda error:errors.append(str(error)))
-  owner.goto(base,wait_until='networkidle')
-  owner.locator('#home-membership').get_by_role('link',name='Log in',exact=True).click()
+  owner.goto(base+'/#login',wait_until='networkidle')
   def login(page,email):
-   form=page.locator('[data-member-form="login"]');form.locator('[name="email"]').fill(email);form.locator('[name="password"]').fill('cloud garden test password 88');form.get_by_role('button',name='Log in',exact=True).click();page.wait_for_selector('[data-member-action="logout"],.membership-checkout')
+   form=page.locator('[data-member-form="login"]');form.locator('[name="email"]').fill(email);form.locator('[name="password"]').fill('cloud garden test password 88');form.get_by_role('button',name='Log in',exact=True).click();page.wait_for_function("Membership.user && !document.querySelector('[data-member-form=login]')")
   login(owner,'owner@example.test')
   assert owner.get_by_role('heading',name='Owner dashboard').count()==1
   customer=browser.new_context(viewport={'width':390,'height':844}).new_page()
@@ -94,11 +93,13 @@ def exercise(base, screenshots):
   owner.wait_for_function('(old)=>document.querySelector(".membership-secret")?.textContent!==old',arg=code)
   guest_code=owner.locator('.membership-secret').inner_text()
   guest=browser.new_page(viewport={'width':390,'height':844})
-  guest.goto(base+'/#register',wait_until='networkidle')
+  guest.goto(base+'/#checkout',wait_until='networkidle')
+  guest.get_by_role('button',name='Redeem an access code',exact=True).click()
   form=guest.locator('[data-member-form="register"]')
   form.locator('[name="email"]').fill('gift-buyer@example.test');form.locator('[name="password"]').fill('cloud garden test password 88')
   form.get_by_role('button',name='Create account').click()
-  login(guest,'gift-buyer@example.test')
+  guest.wait_for_selector('[data-member-form=redeem]')
+  assert guest.locator('[data-member-form=login],#membership-paypal-button').count()==0
   assert guest.evaluate('location.hash')=='#checkout'
   form=guest.locator('[data-member-form="redeem"]');form.locator('[name="code"]').fill(guest_code)
   form.get_by_role('button',name='Redeem code').click()
@@ -106,6 +107,13 @@ def exercise(base, screenshots):
   guest.get_by_role('link',name='Open your tools').click()
   assert guest.locator('body').get_attribute('data-page')=='explore'
   guest.close()
+  returning=browser.new_page(viewport={'width':390,'height':844})
+  returning.goto(base+'/#checkout',wait_until='networkidle')
+  returning.get_by_role('button',name='Already have access? Log in',exact=True).click()
+  login(returning,'gift-buyer@example.test')
+  returning.get_by_role('link',name='Open your tools').click()
+  assert returning.locator('body').get_attribute('data-page')=='explore'
+  returning.close()
   screenshots.mkdir(parents=True,exist_ok=True)
   for width in [320,390,1440]:
    customer.set_viewport_size({'width':width,'height':900});customer.screenshot(path=str(screenshots/f'account-{width}.png'),full_page=True)
