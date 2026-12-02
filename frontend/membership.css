@@ -28,10 +28,24 @@ body:is([data-page="sales"],[data-page="register"],[data-page="login"],[data-pag
 body:is([data-page="sales"],[data-page="register"],[data-page="login"],[data-page="checkout"],[data-page="account"]) .bottomdock button{color:#39104f!important}
 
 .membership-panel stripe-pricing-table{display:block;width:100%;max-width:100%;min-width:0;margin:1rem 0}.membership-panel #membership-paypal-button{max-width:100%;min-width:0;margin:1rem 0}
-.membership-invitation{margin:16px 0;padding:18px;border:1px solid #c9a4d6;border-radius:20px;background:linear-gradient(135deg,#f7eaff,#f7dfee);color:#35174d;overflow-wrap:anywhere}
-.membership-invitation h2,.membership-invitation p{color:inherit;margin:0 0 12px}
-.membership-invitation .membership-options{margin-bottom:12px}
-.membership-invitation .membership-options a{display:inline-flex;align-items:center;text-decoration:none}
+.membership-invitation,.home-membership-account{
+ padding:24px 16px 32px;
+ background-color:#f1dff5;
+ color:#35174d;
+ text-align:center;
+}
+.membership-invitation h2{font-size:clamp(1.25rem,3vw,1.7rem);margin:0 0 6px;color:inherit}
+.membership-invitation p{margin:0 0 14px;color:inherit}
+.home-membership-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px)}
+.home-membership-links a{display:grid;place-items:center;width:clamp(84px,26vw,164px);min-height:56px;border-radius:8px}
+.home-membership-links img{display:block;width:100%;height:clamp(62px,18vw,110px);object-fit:contain}
+.home-membership-links a:hover{filter:brightness(1.07)}
+.home-membership-links a:focus-visible,.membership-invitation h2:focus-visible,.home-account-link:focus-visible{outline:2px solid #702d89;outline-offset:4px}
+.home-account-link{min-height:44px;padding:8px 16px;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:959px){
+ .home-light-portal:has(+ :is(.membership-invitation,.home-membership-account)){padding-bottom:16px}
+ .membership-invitation,.home-membership-account{background-color:#eee5f7;padding-bottom:var(--home-dock-clearance)}
+}
 .membership-provider{margin-block:18px;padding:16px;border:1px solid #c9a4d6;border-radius:16px}
 .membership-panel button:disabled{cursor:not-allowed;opacity:.65}
 body:is([data-page="sales"],[data-page="register"],[data-page="login"],[data-page="checkout"],[data-page="account"]) main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}

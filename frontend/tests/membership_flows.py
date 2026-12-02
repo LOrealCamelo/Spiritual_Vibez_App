@@ -13,7 +13,7 @@ def exercise(base, screenshots):
   owner=browser.new_page(viewport={'width':1440,'height':1000})
   errors=[];owner.on('pageerror',lambda error:errors.append(str(error)))
   owner.goto(base,wait_until='networkidle')
-  owner.get_by_role('button',name='Account',exact=True).click()
+  owner.locator('#home-membership').get_by_role('link',name='Log in',exact=True).click()
   def login(page,email):
    form=page.locator('[data-member-form="login"]');form.locator('[name="email"]').fill(email);form.locator('[name="password"]').fill('cloud garden test password 88');form.get_by_role('button',name='Log in',exact=True).click();page.wait_for_selector('[data-member-action="logout"]')
   login(owner,'owner@example.test')
@@ -60,6 +60,11 @@ def exercise(base, screenshots):
   for width in [320,375,390,430,1440]:
    customer.set_viewport_size({'width':width,'height':900});customer.evaluate('transition("home")');assert customer.locator('.home-feature').count()==6
    assert not customer.evaluate('document.documentElement.scrollWidth>innerWidth'),width
+  assert customer.locator('#home-membership').count()==0
+  customer.get_by_role('button',name='Account',exact=True).click()
+  customer.locator('[data-member-action="close"]').click()
+  customer.locator('.topbar .nav [data-action="nav:explore"]').click()
+  assert customer.locator('body').get_attribute('data-page')=='explore'
   customer.evaluate('transition("explore","love")')
   customer.wait_for_selector('#love-city-query')
   assert customer.locator('.love-experience').count()==1

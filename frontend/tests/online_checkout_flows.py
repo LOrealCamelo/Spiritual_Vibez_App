@@ -63,14 +63,41 @@ def main():
      page.wait_for_selector('[data-member-form=login]')
      form=page.locator('[data-member-form=login]');form.locator('[name=email]').fill(email);form.locator('[name=password]').fill(password);form.locator('button').click();page.wait_for_selector('[data-member-action=logout]')
      return page
-    visitor=browser.new_page(viewport={'width':390,'height':844})
+    visitor=browser.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
+    for width in [320,375,390,430,1280,1440,1920]:
+     visitor.set_viewport_size({'width':width,'height':844})
+     visitor.goto(base+'/#home',wait_until='networkidle')
+     visitor.evaluate('window.scrollTo({top:0,behavior:"instant"})')
+     invitation=visitor.locator('#home-membership')
+     assert visitor.locator('.topbar [data-member-action="open"]').count()==0
+     assert visitor.locator('.home-feature').count()==6
+     assert invitation.evaluate('el=>el.getBoundingClientRect().top')>844
+     if width>=960:
+      assert visitor.evaluate('Math.abs(document.querySelector(".topbar").getBoundingClientRect().bottom-document.querySelector(".home-room-scene").getBoundingClientRect().top)')<=1
+     nav=visitor.locator('.topbar .nav' if width>=960 else '.bottomdock')
+     targets=['spreads','learn','cosmos','explore','journal'] if width in [390,1440] else ['explore']
+     for route in targets:
+      nav.locator(f'[data-action="nav:{route}"]').click()
+      assert visitor.evaluate('location.hash')=='#home'
+      assert visitor.evaluate('document.activeElement.id')=='home-membership-title'
+     assert invitation.evaluate('getComputedStyle(document.querySelector("#home-membership")).backgroundImage')=='none'
+     for label in ['Sign up','Subscribe','Log in']:
+      link=invitation.get_by_role('link',name=label,exact=True)
+      bounds=link.bounding_box()
+      limit=visitor.locator('.bottomdock').bounding_box()['y'] if width<960 else 844
+      assert bounds['y']>=0 and bounds['y']+bounds['height']<=limit,(width,label,bounds,limit)
+      visitor.wait_for_function('(alt)=>{const image=document.querySelector(`#home-membership img[alt="${alt}"]`);return image?.complete&&image.naturalWidth>0}',arg=label)
+     assert not visitor.evaluate('document.documentElement.scrollWidth>innerWidth'),width
+    visitor.locator('#home-membership').get_by_role('link',name='Subscribe',exact=True).click()
+    visitor.wait_for_selector('.membership-sales')
     visitor.goto(base+'/#home',wait_until='networkidle')
-    assert visitor.locator('.membership-invitation').is_visible()
-    assert visitor.locator('.membership-invitation a[href="#register"]').inner_text()=='Sign up and subscribe'
-    assert visitor.locator('.home-feature').count()==6
-    visitor.locator('.membership-invitation a[href="#register"]').click()
+    visitor.locator('#home-membership').get_by_role('link',name='Log in',exact=True).click()
+    visitor.wait_for_selector('[data-member-form=login]')
+    visitor.goto(base+'/#home',wait_until='networkidle')
+    visitor.locator('#home-membership').get_by_role('link',name='Sign up',exact=True).click()
     visitor.wait_for_selector('[data-member-form=register]')
     assert visitor.get_by_role('heading',name='Sign up and subscribe',exact=True).is_visible()
+    print('PASS: membership-free hero, keyboard focus on footer, protected tabs, and three artwork links at mobile and desktop widths.')
     visitor.close()
     page=customer('stripe-buyer@example.test',390)
     assert page.locator('[data-member-action=stripe]').count()==0

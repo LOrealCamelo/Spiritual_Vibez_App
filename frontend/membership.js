@@ -31,8 +31,19 @@ const Membership=(()=>{
  const planFor=id=>plans().find(p=>p.id===id)||plans()[0];
  const planSummary=()=>{const plan=planFor(selectedPlan);return plan.label+' · '+money(plan.price_cents)+(plan.id==='year'?' for one calendar year. Save $26.88 compared with 12 monthly payments.':plan.id==='lifetime'?' once, for access while SpiritualVibz operates.':' for one calendar month. No ongoing commitment.')+' No automatic renewal with Cash App or Venmo.'};
  function invitation(){
-  if(!config.required||user?.active)return '';
-  return '<aside class="membership-invitation" aria-label="Membership"><h2>Sign up and subscribe</h2><p>Monthly $5.99 · Yearly $45 · Lifetime $60.</p><div class="membership-options">'+(user?'<a href="#checkout">Choose your membership</a>':'<a href="#register">Sign up and subscribe</a><a href="#login">Already a member? Log in</a>')+'</div><p>The homepage is a preview. Membership unlocks the tools. PayPal subscriptions renew automatically until cancelled; Cash App and Venmo are one-time payments.</p></aside>';
+  const account='<button type="button" class="home-account-link" data-member-action="open">Account</button>';
+  if(!config.required||user?.active){
+   return config.accounts_configured===false?'':'<div class="home-membership-account">'+account+'</div>';
+  }
+  const links=user?[['checkout','subscribe','Subscribe']]:[
+   ['register','sign-up','Sign up'],['sales','subscribe','Subscribe'],['login','login','Log in']
+  ];
+  const artworks=links.map(([route,asset,label])=>
+   '<a href="#'+route+'" data-action="nav:'+route+'"><img src="assets/membership/'+asset+'.png" alt="'+label+'" loading="lazy" decoding="async"></a>'
+  ).join('');
+  return '<aside id="home-membership" class="membership-invitation" aria-labelledby="home-membership-title">'+
+   '<h2 id="home-membership-title" tabindex="-1">Spiritual Vibz membership</h2><p>Unlock the tools with a membership.</p>'+
+   '<div class="home-membership-links">'+artworks+'</div>'+(user?account:'')+'</aside>';
  }
  function screen(){
   let html='<section class="membership-panel" aria-labelledby="account-heading"><h1 id="account-heading">'+(!user&&mode==='register'?'Sign up and subscribe':lastPage==='checkout'?'Membership and checkout':'Your Spiritual Vibz account')+'</h1>';
