@@ -49,3 +49,27 @@ body:is([data-page="sales"],[data-page="register"],[data-page="login"],[data-pag
 .membership-provider{margin-block:18px;padding:16px;border:1px solid #c9a4d6;border-radius:16px}
 .membership-panel button:disabled{cursor:not-allowed;opacity:.65}
 body:is([data-page="sales"],[data-page="register"],[data-page="login"],[data-page="checkout"],[data-page="account"]) main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+
+/* Checkout guides the purchase. Account tools are available from My account. */
+.membership-checkout{max-width:620px;background:#fff9fc;color:#35174d}
+.membership-checkout h1{margin:0 0 22px;font-size:clamp(1.6rem,5vw,2.15rem);line-height:1.15}
+.checkout-plans{display:grid;gap:8px;min-width:0;margin:0;padding:0;border:0}
+.checkout-plans legend,.checkout-payment h2{margin:0 0 12px;padding:0;font-size:1.12rem;font-weight:800}
+.membership-checkout .checkout-plan{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:60px;padding:9px 12px;border:1px solid #d6b8d9;border-radius:12px;cursor:pointer}
+.checkout-plan:has(input:checked){border-color:#79458d;background:#f6eaf8;box-shadow:inset 0 0 0 1px #79458d}
+.membership-checkout .checkout-plan input{width:18px;min-height:18px;height:18px;margin:0;padding:0;accent-color:#79458d}
+.checkout-plan small{display:block;margin-top:2px;color:#61496a}
+.checkout-plan b{font-size:.91rem;white-space:nowrap}
+.checkout-payment{margin:22px 0 0;padding:18px 0 0;border-top:1px solid #e4cfe6}
+.checkout-pay-choice{margin:0 0 13px}
+.checkout-pay-choice p,.checkout-manual p{margin:7px 0;font-size:.9rem;line-height:1.45}
+.checkout-pay-choice>button:first-child{width:100%;background:#532a68;border-color:#532a68;color:#fff;font-weight:750}
+.checkout-pay-choice .membership-options button{flex:1 1 100px}
+.checkout-manual h3{margin:14px 0 0;font-size:1rem}
+.membership-checkout .checkout-manual form{margin:14px 0}
+.membership-checkout-link{font-weight:750;color:#592765;text-underline-offset:.18em}
+.checkout-footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:14px}
+.checkout-footer a,.checkout-footer button{font-size:.87rem;color:#592765;text-decoration:underline;text-underline-offset:.18em}
+.checkout-footer a{display:inline-flex;min-height:44px;align-items:center}
+.checkout-footer button{border:0;background:none;padding:8px 0}
+@media(max-width:370px){.membership-checkout .checkout-plan{gap:8px;padding:8px}}

@@ -15,7 +15,7 @@ def exercise(base, screenshots):
   owner.goto(base,wait_until='networkidle')
   owner.locator('#home-membership').get_by_role('link',name='Log in',exact=True).click()
   def login(page,email):
-   form=page.locator('[data-member-form="login"]');form.locator('[name="email"]').fill(email);form.locator('[name="password"]').fill('cloud garden test password 88');form.get_by_role('button',name='Log in',exact=True).click();page.wait_for_selector('[data-member-action="logout"]')
+   form=page.locator('[data-member-form="login"]');form.locator('[name="email"]').fill(email);form.locator('[name="password"]').fill('cloud garden test password 88');form.get_by_role('button',name='Log in',exact=True).click();page.wait_for_selector('[data-member-action="logout"],.membership-checkout')
   login(owner,'owner@example.test')
   assert owner.get_by_role('heading',name='Owner dashboard').count()==1
   customer=browser.new_context(viewport={'width':390,'height':844}).new_page()
@@ -25,6 +25,9 @@ def exercise(base, screenshots):
   form=customer.locator('[data-member-form="register"]');form.locator('[name="email"]').fill('buyer@example.test');form.locator('[name="password"]').fill('cloud garden test password 88');form.get_by_role('button',name='Create account').click()
   customer.wait_for_selector('[data-member-form="login"]');login(customer,'buyer@example.test')
   assert not customer.evaluate('Membership.user.active')
+  assert customer.evaluate('location.hash')=='#checkout'
+  assert customer.locator('[data-member-form="redeem"],[data-member-action="export"],[data-member-action="logout"]').count()==0
+  customer.get_by_role('button',name='Cash App',exact=True).click()
   form=customer.locator('[data-member-form="payment"]');form.locator('[name="handle"]').fill('$testbuyer');form.get_by_role('button',name='Submit payment for verification').click()
   customer.wait_for_function('document.body.innerText.includes("Access begins only after")')
   assert not customer.evaluate('Membership.user.active')
@@ -35,10 +38,11 @@ def exercise(base, screenshots):
   customer.locator('[data-member-action="refresh"]').click();customer.wait_for_function('Membership.user.active===true')
   for plan,amount,reference in [('year','45.00','TEST-YEAR-RECEIPT'),('lifetime','60.00','TEST-LIFETIME-RECEIPT')]:
    previous=customer.evaluate('Membership.user.expires')
-   form=customer.locator('[data-member-form="payment"]');form.locator('[name="plan"]').select_option(plan)
-   assert amount in customer.locator('[data-plan-summary]').inner_text()
-   assert ('save $26.88' in form.locator('[name="plan"]').inner_text())
-   form.locator('[name="provider"]').select_option('venmo')
+   customer.locator(f'[data-member-plan][value="{plan}"]').check()
+   customer.get_by_role('button',name='Venmo',exact=True).click()
+   form=customer.locator('[data-member-form="payment"]')
+   assert amount in customer.locator('#checkout-manual-title').inner_text()
+   assert 'Save $26.88' in customer.locator('.checkout-plans').inner_text()
    form.locator('[name="handle"]').fill('@testbuyer')
    form.get_by_role('button',name='Submit payment for verification').click()
    customer.wait_for_function('document.body.innerText.includes("Access begins only after")')
