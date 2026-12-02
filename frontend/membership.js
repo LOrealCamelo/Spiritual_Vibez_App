@@ -42,10 +42,11 @@ const Membership=(()=>{
  function subscribeLink(){
   return '<a class="home-subscribe-link" href="#checkout" data-action="nav:checkout">Subscribe</a>';
  }
+ const manualLabel=provider=>provider==='cashapp'?'Cash App':'Venmo';
  function manualPayment(plan){
   if(!manualProvider||!config[manualProvider])return '';
   const cash=manualProvider==='cashapp';
-  const label=cash?'Cash App':'Venmo';
+  const label=manualLabel(manualProvider);
   const recipient=cash?'$lvcenterprise':'@lvcenterprise';
   return '<section class="checkout-manual" aria-labelledby="checkout-manual-title">'+
    '<h3 id="checkout-manual-title" tabindex="-1">Pay '+money(plan.price_cents)+' with '+label+'</h3>'+
@@ -69,12 +70,25 @@ const Membership=(()=>{
    field('code','Access code','text','autocomplete="off" autocapitalize="characters" spellcheck="false" minlength="8" maxlength="200"')+
    '<button '+(busy?'disabled':'')+'>Redeem code</button></form></section>';
  }
+ const manualAvailable=()=>config.owner_ready&&(config.cashapp||config.venmo);
+ function manualButtons(){
+  return '<div class="membership-options">'+
+   (config.cashapp?button('Cash App','manual:cashapp'):'')+(config.venmo?button('Venmo','manual:venmo'):'')+'</div>';
+ }
  function manualOptions(){
-  if(!config.owner_ready||(!config.cashapp&&!config.venmo))return '';
+  if(!manualAvailable())return '';
   return '<details class="account-manual" '+(manualOpen?'open':'')+'><summary>Pay with Cash App or Venmo</summary>'+
-   planChoices('Choose your access',true)+'<div class="membership-options">'+
-   (config.cashapp?button('Cash App','manual:cashapp'):'')+(config.venmo?button('Venmo','manual:venmo'):'')+
-   '</div>'+manualPayment(planFor(selectedPlan))+'</details>';
+   planChoices('Choose your access',true)+manualButtons()+manualPayment(planFor(selectedPlan))+'</details>';
+ }
+ function manualTerms(plan){
+  const duration={month:'One month',year:'One year',lifetime:'Lifetime'}[plan.id];
+  return duration+' of access for '+money(plan.price_cents)+'. No automatic renewal.';
+ }
+ function checkoutManual(plan){
+  if(!manualAvailable())return '';
+  return '<section class="checkout-payment" aria-labelledby="checkout-one-time-heading"><h2 id="checkout-one-time-heading">One-time payment</h2>'+
+   '<div class="checkout-pay-choice"><p>'+manualTerms(plan)+'</p>'+manualButtons()+'</div>'+
+   (user?manualPayment(plan):'')+'</section>';
  }
  function paymentTerms(plan){
   const price=money(plan.price_cents);
@@ -83,20 +97,22 @@ const Membership=(()=>{
  }
  function checkoutGuest(plan){
   if(checkoutStep){
-   const heading=checkoutStep==='code'?'Redeem an access code':checkoutStep==='restore'?'Restore your access':'Continue to payment';
+   const heading={code:'Redeem an access code',restore:'Restore your access',payment:'Continue to payment',manual:'Pay with '+manualLabel(manualProvider)}[checkoutStep];
    const description=checkoutStep==='code'?'Use your email to save the access from your code.':
     checkoutStep==='restore'?'Log in with the email you used to unlock access.':'Use your email to save your access so you can restore it later.';
    let html='<section class="checkout-step"><h2>'+heading+'</h2>'+
     (checkoutStep==='payment'?'<p><strong>'+esc(plan.label)+' access</strong> · '+esc(paymentTerms(plan))+'</p>':'')+
+    (checkoutStep==='manual'?'<p>'+manualTerms(plan)+'</p>':'')+
     '<p>'+description+'</p>'+authForm();
    if(mode==='register')html+='<p>Already have an account? '+button('Log in','mode:login')+'</p>';
    else if(mode==='login')html+='<div class="membership-options">'+button('Create account','mode:register')+button('Forgot password','mode:forgot')+button('Reset password','mode:reset')+'</div>';
    else html+='<p>'+button('Back to login','mode:login')+(mode==='forgot'?button('Enter a reset code','mode:reset'):'')+'</p>';
    return html+'<div class="checkout-footer">'+button('Back to plans','checkout-step:plans')+'</div></section>';
   }
-  return planChoices('Choose your access')+'<div class="checkout-payment checkout-pay-choice"><p>'+esc(paymentTerms(plan))+'</p>'+
+  return planChoices('Choose your access')+'<section class="checkout-payment" aria-labelledby="checkout-pay-heading"><h2 id="checkout-pay-heading">Debit or credit card</h2>'+
+   '<div class="checkout-pay-choice"><p>'+esc(paymentTerms(plan))+'</p>'+
    (config.owner_ready?button('Continue to payment','checkout-step:payment'):'<p role="status">Checkout is temporarily unavailable.</p>')+
-   '</div><div class="checkout-footer">'+button('Already have access? Log in','checkout-step:restore')+button('Redeem an access code','checkout-step:code')+'</div>';
+   '</div></section>'+checkoutManual(plan)+'<div class="checkout-footer">'+button('Already have access? Log in','checkout-step:restore')+button('Redeem an access code','checkout-step:code')+'</div>';
  }
  function checkout(){
   let html='<section class="membership-panel membership-checkout" aria-labelledby="account-heading"><h1 id="account-heading">Unlock access</h1>';
@@ -118,7 +134,7 @@ const Membership=(()=>{
     '<div id="membership-paypal-button" data-plan="'+esc(plan.id)+'" aria-live="polite" aria-busy="true"><p>Loading card checkout…</p></div>':
     button(cartIcon+' Checkout','paypal-lifetime')+'<p>Available card options are shown on the secure payment page.</p>')+'</div>';
   }else html+='<p role="status">Card checkout is temporarily unavailable for this option.</p>';
-  return html+'</section>'+redeemForm('Have an access code?')+'<div class="checkout-footer">'+(user.active?'<a href="#explore" data-action="nav:explore">Open your tools</a>':'')+account+button('Refresh payment status','refresh')+'</div></section>';
+  return html+'</section>'+checkoutManual(plan)+redeemForm('Have an access code?')+'<div class="checkout-footer">'+(user.active?'<a href="#explore" data-action="nav:explore">Open your tools</a>':'')+account+button('Refresh payment status','refresh')+'</div></section>';
  }
  function authForm(){
   let html='<form id="membership-form" data-member-form="'+mode+'">';
@@ -170,7 +186,7 @@ const Membership=(()=>{
  }
  function focusPanel(panel){
   if(!panel)return;
-  const target=panel.querySelector('stripe-pricing-table')||panel.querySelector('[role="status"],[role="alert"]')||panel.querySelector('input')||panel.querySelector('h1');
+  const target=panel.querySelector('stripe-pricing-table')||panel.querySelector('[role="status"],[role="alert"]')||panel.querySelector('.membership-checkout #checkout-manual-title')||panel.querySelector('input')||panel.querySelector('h1');
   if(target){if(!target.matches('input,button,a'))target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});}
  }
  function show(){document.querySelector('#membership-overlay')?.remove();const existing=document.querySelector('main .membership-panel');if(existing){existing.outerHTML=screen(document.body.dataset.page);mountPayments();focusPanel(document.querySelector('main .membership-panel'));return;}const overlay=document.createElement('div');overlay.id='membership-overlay';overlay.className='membership-overlay';overlay.innerHTML='<div class="membership-dialog" role="dialog" aria-modal="true" aria-label="Account and membership">'+button('Close','close')+screen()+'</div>';document.body.append(overlay);mountPayments();focusPanel(overlay.querySelector('.membership-panel'));}
@@ -190,13 +206,14 @@ const Membership=(()=>{
  });
  async function signIn(values){
   const route=document.body.dataset.page;
-  const plan=selectedPlan,step=checkoutStep;
+  const plan=selectedPlan,step=checkoutStep,provider=manualProvider;
   const result=await request('/login',values);
   token=result.token;user=result.user;
   try{sessionStorage.setItem('sv_session',token)}catch{}
   cleanPrivateState();
   if(route==='checkout'){
    selectedPlan=plan;checkoutStep=step;message='';
+   if(step==='manual')manualProvider=provider;
   }else if(['register','login'].includes(route)&&!user.active&&!user.admin){
    history.replaceState(history.state,'','#checkout');
   }else message='You are signed in.';
@@ -237,11 +254,16 @@ const Membership=(()=>{
   if(name==='mode'){mode=value;message='';show();return}
   if(name==='checkout-step'&&['plans','payment','code','restore'].includes(value)&&!busy){
    checkoutStep=value==='plans'?'':value;
+   if(!user)manualProvider='';
    mode=value==='restore'?'login':'register';message='';show();return;
   }
   if(name==='manual'&&['cashapp','venmo'].includes(value)&&config[value]&&!busy){
    if(manualProvider!==value)manualHandle='';
-   manualProvider=value;manualOpen=true;message='';render();
+   manualProvider=value;message='';
+   if(!user&&document.body.dataset.page==='checkout'){
+    checkoutStep='manual';mode='register';show();return;
+   }
+   manualOpen=true;render();
    const target=document.getElementById('checkout-manual-title');
    target?.focus({preventScroll:true});target?.scrollIntoView({block:'nearest'});
    return;
