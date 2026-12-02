@@ -19,17 +19,21 @@ def exercise(base, screenshots):
   assert owner.get_by_role('heading',name='Owner dashboard').count()==1
   customer=browser.new_context(viewport={'width':390,'height':844}).new_page()
   customer.on('pageerror',lambda error:errors.append(str(error)))
-  customer.goto(base+'/#register',wait_until='networkidle')
-  assert customer.locator('[data-member-form="register"]').count()==1
+  customer.goto(base+'/#checkout',wait_until='networkidle')
+  assert customer.locator('[data-member-form="register"]').count()==0
+  one_time=customer.get_by_role('region',name='One-time payment')
+  assert 'One month of access for $5.99 USD. No automatic renewal.' in one_time.inner_text()
+  assert one_time.get_by_role('button',name='Venmo',exact=True).is_visible()
+  one_time.get_by_role('button',name='Cash App',exact=True).click()
+  assert customer.get_by_role('heading',name='Pay with Cash App',exact=True).is_visible()
   form=customer.locator('[data-member-form="register"]');form.locator('[name="email"]').fill('buyer@example.test');form.locator('[name="password"]').fill('cloud garden test password 88');form.get_by_role('button',name='Create account').click()
-  customer.wait_for_selector('[data-member-form="login"]');login(customer,'buyer@example.test')
+  customer.wait_for_selector('[data-member-form="payment"]')
+  assert customer.locator('[data-member-form="login"]').count()==0
   assert not customer.evaluate('Membership.user.active')
   assert customer.evaluate('location.hash')=='#checkout'
   assert customer.locator('[data-member-form="redeem"]').is_visible()
   assert customer.locator('[data-member-action="export"],[data-member-action="logout"]').count()==0
-  customer.get_by_role('link',name='My account').click()
-  customer.get_by_text('Pay with Cash App or Venmo',exact=True).click()
-  customer.get_by_role('button',name='Cash App',exact=True).click()
+  assert one_time.get_by_role('link',name='Open Cash App').get_attribute('href')=='https://cash.app/$lvcenterprise'
   form=customer.locator('[data-member-form="payment"]');form.locator('[name="handle"]').fill('$testbuyer');form.get_by_role('button',name='Submit payment for verification').click()
   customer.wait_for_function('document.body.innerText.includes("Access begins only after")')
   assert not customer.evaluate('Membership.user.active')
@@ -40,11 +44,14 @@ def exercise(base, screenshots):
   customer.locator('[data-member-action="refresh"]').click();customer.wait_for_function('Membership.user.active===true')
   for plan,amount,reference in [('year','45.00','TEST-YEAR-RECEIPT'),('lifetime','60.00','TEST-LIFETIME-RECEIPT')]:
    previous=customer.evaluate('Membership.user.expires')
-   customer.locator(f'[data-member-manual-plan][value="{plan}"]').check()
-   customer.get_by_role('button',name='Venmo',exact=True).click()
+   customer.locator(f'[data-member-plan][value="{plan}"]').check()
+   duration='One year' if plan=='year' else 'Lifetime'
+   assert f'{duration} of access for ${amount} USD. No automatic renewal.' in one_time.inner_text()
+   one_time.get_by_role('button',name='Venmo',exact=True).click()
    form=customer.locator('[data-member-form="payment"]')
    assert amount in customer.locator('#checkout-manual-title').inner_text()
    assert 'Save $26.88' in customer.locator('.checkout-plans').inner_text()
+   assert one_time.get_by_role('link',name='Open Venmo').get_attribute('href')=='https://venmo.com/lvcenterprise'
    form.locator('[name="handle"]').fill('@testbuyer')
    form.get_by_role('button',name='Submit payment for verification').click()
    customer.wait_for_function('document.body.innerText.includes("Access begins only after")')
@@ -123,7 +130,7 @@ def exercise(base, screenshots):
   assert '$26.88' in customer.locator('.membership-sales').inner_text()
   assert not errors,errors
   browser.close()
-  print('PASS: signup/login, all three manual plans, exact-price owner approval, yearly extension, lifetime access, gifts, private saves, logout and responsive paid tools.')
+  print('PASS: inline Cash App signup, all three one-time plans on checkout, Venmo, exact-price owner approval, yearly extension, lifetime access, gifts, private saves, logout and responsive paid tools.')
 
 
 if __name__=='__main__':

@@ -126,10 +126,11 @@ def main():
     plan_text=page.locator('.checkout-plans').inner_text()
     assert all(price in plan_text for price in ['$5.99','$45.00','$60.00'])
     assert page.get_by_role('button',name='Checkout',exact=True).count()==0
-    assert 'Debit or credit card' in page.locator('.checkout-payment').inner_text()
+    card=page.get_by_role('region',name='Debit or credit card')
+    assert card.is_visible()
     assert 'PayPal' not in page.locator('.membership-checkout').inner_text()
     assert 'subscription' not in page.locator('.membership-checkout').inner_text().lower()
-    assert 'Renews monthly at $5.99' in page.locator('.checkout-payment').inner_text()
+    assert 'Renews monthly at $5.99' in card.inner_text()
     assert page.locator('[data-member-action=export],[data-member-form=payment]').count()==0
     assert page.locator('[data-member-form=redeem]').is_visible()
     assert 'unlock-key-and-lock.webp' in page.evaluate('getComputedStyle(document.body,"::before").backgroundImage')
@@ -175,7 +176,7 @@ def main():
     pay.wait_for()
     assert contexts==[]
     assert page.locator('[data-member-plan][value=year]').is_checked()
-    assert contexts==[] and page.locator('.checkout-payment button').count()==1
+    assert contexts==[] and page.get_by_role('region',name='Debit or credit card').get_by_role('button').count()==1
     pay.click()
     page.wait_for_function('document.body.innerText.includes("Payment approval received")')
     assert contexts==[{'plan':'year'}]

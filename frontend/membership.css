@@ -98,7 +98,7 @@ body:is([data-page="checkout"],[data-page="register"],[data-page="login"]) main 
 .membership-checkout :is(.checkout-payment,.access-code){border-color:#bd94c580}
 .membership-checkout .checkout-pay-choice>button{border-color:#e0b4e5}
 body:is([data-page="checkout"],[data-page="register"],[data-page="login"]) main .membership-panel input:not([type="radio"]){background:#261331;color:#fff6fd;border-color:#bd94c5}
-.membership-checkout .checkout-footer :is(a,button),body:is([data-page="checkout"],[data-page="register"],[data-page="login"]) main .membership-panel>p a{color:#ffe0a8}
+.membership-checkout .checkout-manual a,.membership-checkout .checkout-footer :is(a,button),body:is([data-page="checkout"],[data-page="register"],[data-page="login"]) main .membership-panel>p a{color:#ffe0a8}
 @media(max-width:760px){
  body:is([data-page="checkout"],[data-page="register"],[data-page="login"]):before{position:absolute;min-height:100%;inset:var(--site-header-height) 0 0;background-position:center top;background-size:100% auto}
  body:is([data-page="checkout"],[data-page="register"],[data-page="login"]) main{padding-top:clamp(102px,42vw,250px)}
