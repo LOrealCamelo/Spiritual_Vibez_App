@@ -13,9 +13,9 @@ def exercise(base, screenshots):
   owner=browser.new_page(viewport={'width':1440,'height':1000})
   errors=[];owner.on('pageerror',lambda error:errors.append(str(error)))
   owner.goto(base,wait_until='networkidle')
-  owner.get_by_role('button',name='Account',exact=True).click()
+  owner.locator('#home-membership').get_by_role('link',name='Log in',exact=True).click()
   def login(page,email):
-   form=page.locator('[data-member-form="login"]');form.locator('[name="email"]').fill(email);form.locator('[name="password"]').fill('cloud garden test password 88');form.get_by_role('button',name='Log in',exact=True).click();page.wait_for_selector('[data-member-action="logout"]')
+   form=page.locator('[data-member-form="login"]');form.locator('[name="email"]').fill(email);form.locator('[name="password"]').fill('cloud garden test password 88');form.get_by_role('button',name='Log in',exact=True).click();page.wait_for_selector('[data-member-action="logout"],.membership-checkout')
   login(owner,'owner@example.test')
   assert owner.get_by_role('heading',name='Owner dashboard').count()==1
   customer=browser.new_context(viewport={'width':390,'height':844}).new_page()
@@ -25,6 +25,12 @@ def exercise(base, screenshots):
   form=customer.locator('[data-member-form="register"]');form.locator('[name="email"]').fill('buyer@example.test');form.locator('[name="password"]').fill('cloud garden test password 88');form.get_by_role('button',name='Create account').click()
   customer.wait_for_selector('[data-member-form="login"]');login(customer,'buyer@example.test')
   assert not customer.evaluate('Membership.user.active')
+  assert customer.evaluate('location.hash')=='#checkout'
+  assert customer.locator('[data-member-form="redeem"]').is_visible()
+  assert customer.locator('[data-member-action="export"],[data-member-action="logout"]').count()==0
+  customer.get_by_role('link',name='My account').click()
+  customer.get_by_text('Pay with Cash App or Venmo',exact=True).click()
+  customer.get_by_role('button',name='Cash App',exact=True).click()
   form=customer.locator('[data-member-form="payment"]');form.locator('[name="handle"]').fill('$testbuyer');form.get_by_role('button',name='Submit payment for verification').click()
   customer.wait_for_function('document.body.innerText.includes("Access begins only after")')
   assert not customer.evaluate('Membership.user.active')
@@ -35,10 +41,11 @@ def exercise(base, screenshots):
   customer.locator('[data-member-action="refresh"]').click();customer.wait_for_function('Membership.user.active===true')
   for plan,amount,reference in [('year','45.00','TEST-YEAR-RECEIPT'),('lifetime','60.00','TEST-LIFETIME-RECEIPT')]:
    previous=customer.evaluate('Membership.user.expires')
-   form=customer.locator('[data-member-form="payment"]');form.locator('[name="plan"]').select_option(plan)
-   assert amount in customer.locator('[data-plan-summary]').inner_text()
-   assert ('save $26.88' in form.locator('[name="plan"]').inner_text())
-   form.locator('[name="provider"]').select_option('venmo')
+   customer.locator(f'[data-member-manual-plan][value="{plan}"]').check()
+   customer.get_by_role('button',name='Venmo',exact=True).click()
+   form=customer.locator('[data-member-form="payment"]')
+   assert amount in customer.locator('#checkout-manual-title').inner_text()
+   assert 'Save $26.88' in customer.locator('.checkout-plans').inner_text()
    form.locator('[name="handle"]').fill('@testbuyer')
    form.get_by_role('button',name='Submit payment for verification').click()
    customer.wait_for_function('document.body.innerText.includes("Access begins only after")')
@@ -60,6 +67,11 @@ def exercise(base, screenshots):
   for width in [320,375,390,430,1440]:
    customer.set_viewport_size({'width':width,'height':900});customer.evaluate('transition("home")');assert customer.locator('.home-feature').count()==6
    assert not customer.evaluate('document.documentElement.scrollWidth>innerWidth'),width
+  assert customer.locator('#home-membership').count()==0
+  customer.get_by_role('button',name='Account',exact=True).click()
+  customer.locator('[data-member-action="close"]').click()
+  customer.locator('.topbar .nav [data-action="nav:explore"]').click()
+  assert customer.locator('body').get_attribute('data-page')=='explore'
   customer.evaluate('transition("explore","love")')
   customer.wait_for_selector('#love-city-query')
   assert customer.locator('.love-experience').count()==1
@@ -71,11 +83,29 @@ def exercise(base, screenshots):
   customer.get_by_role('button',name='Account',exact=True).click()
   customer.evaluate('Membership.storage.setItem("sv_private_journal", JSON.stringify([{title:"Private buyer note",text:"Keep this safe"}]))')
   form=owner.locator('[data-member-form="gift"]');form.locator('[name="kind"]').select_option('lifetime');form.get_by_role('button',name='Generate new gift code').click();owner.wait_for_selector('.membership-secret');code=owner.locator('.membership-secret').inner_text()
-  form=customer.locator('[data-member-form="redeem"]');form.locator('[name="code"]').fill(code);form.get_by_role('button',name='Redeem gift').click();customer.wait_for_function('Membership.user.lifetime===1')
+  form=customer.locator('[data-member-form="redeem"]');form.locator('[name="code"]').fill(code);form.get_by_role('button',name='Redeem code').click();customer.wait_for_function('Membership.user.lifetime===1')
   customer.locator('[data-member-action="logout"]').click();customer.wait_for_function('typeof Membership!=="undefined" && Membership.user===null');customer.wait_for_load_state('networkidle')
   assert customer.evaluate('sessionStorage.getItem("sv_session")') is None
   customer.get_by_role('button',name='Account',exact=True).click();login(customer,'buyer@example.test')
   assert 'Keep this safe' in customer.evaluate('Membership.storage.getItem("sv_private_journal")')
+  form=owner.locator('[data-member-form="gift"]')
+  form.locator('[name="kind"]').select_option('month')
+  form.get_by_role('button',name='Generate new gift code').click()
+  owner.wait_for_function('(old)=>document.querySelector(".membership-secret")?.textContent!==old',arg=code)
+  guest_code=owner.locator('.membership-secret').inner_text()
+  guest=browser.new_page(viewport={'width':390,'height':844})
+  guest.goto(base+'/#register',wait_until='networkidle')
+  form=guest.locator('[data-member-form="register"]')
+  form.locator('[name="email"]').fill('gift-buyer@example.test');form.locator('[name="password"]').fill('cloud garden test password 88')
+  form.get_by_role('button',name='Create account').click()
+  login(guest,'gift-buyer@example.test')
+  assert guest.evaluate('location.hash')=='#checkout'
+  form=guest.locator('[data-member-form="redeem"]');form.locator('[name="code"]').fill(guest_code)
+  form.get_by_role('button',name='Redeem code').click()
+  guest.wait_for_function('Membership.user.active===true')
+  guest.get_by_role('link',name='Open your tools').click()
+  assert guest.locator('body').get_attribute('data-page')=='explore'
+  guest.close()
   screenshots.mkdir(parents=True,exist_ok=True)
   for width in [320,390,1440]:
    customer.set_viewport_size({'width':width,'height':900});customer.screenshot(path=str(screenshots/f'account-{width}.png'),full_page=True)

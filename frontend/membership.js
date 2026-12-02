@@ -2,7 +2,8 @@
    Session tokens stay in this tab's sessionStorage; passwords never persist. */
 'use strict';
 const Membership=(()=>{
- let config={required:false},user=null,token='',ready=false,mode='login',message='',busy=false,adminPayments=[],adminGifts=[],adminMembers=[],oneTime='',lastPage='',selectedPlan='month',stripeContext=null,paypalContext=null;
+ const cartIcon='<span class="checkout-cart-icon" aria-hidden="true">🛒</span>';
+ let config={required:false},user=null,token='',ready=false,mode='login',message='',busy=false,adminPayments=[],adminGifts=[],adminMembers=[],oneTime='',lastPage='',selectedPlan='month',manualProvider='',manualHandle='',manualOpen=false,stripeContext=null,paypalContext=null;
  const raw=window.localStorage;
  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const apiBase=()=>((location.hostname.endsWith('.netlify.app')||location.hostname==='app.neurospicymystic.com')?'https://spiritual-vibez-app.onrender.com/api':'/api');
@@ -29,19 +30,78 @@ const Membership=(()=>{
  const money=cents=>'$'+(cents/100).toFixed(2)+' USD';
  const plans=()=>config.plans||[{id:'month',label:'Monthly',price_cents:599}];
  const planFor=id=>plans().find(p=>p.id===id)||plans()[0];
- const planSummary=()=>{const plan=planFor(selectedPlan);return plan.label+' · '+money(plan.price_cents)+(plan.id==='year'?' for one calendar year. Save $26.88 compared with 12 monthly payments.':plan.id==='lifetime'?' once, for access while SpiritualVibz operates.':' for one calendar month. No ongoing commitment.')+' No automatic renewal with Cash App or Venmo.'};
  function invitation(){
-  if(!config.required||user?.active)return '';
-  return '<aside class="membership-invitation" aria-label="Membership"><h2>Sign up and subscribe</h2><p>Monthly $5.99 · Yearly $45 · Lifetime $60.</p><div class="membership-options">'+(user?'<a href="#checkout">Choose your membership</a>':'<a href="#register">Sign up and subscribe</a><a href="#login">Already a member? Log in</a>')+'</div><p>The homepage is a preview. Membership unlocks the tools. PayPal subscriptions renew automatically until cancelled; Cash App and Venmo are one-time payments.</p></aside>';
+  const account='<button type="button" class="home-account-link" data-member-action="open">Account</button>';
+  if(!config.required||user?.active){
+   return config.accounts_configured===false?'':'<div class="home-membership-account">'+account+'</div>';
+  }
+  const cardLink='<a class="home-checkout-link" href="#checkout" data-action="nav:checkout">'+cartIcon+'<span>Checkout</span></a>';
+  const artworks=user?cardLink:
+   '<a href="#register" data-action="nav:register"><img src="assets/membership/sign-up.png" alt="Sign up" loading="lazy" decoding="async"></a>'+cardLink+
+   '<a href="#login" data-action="nav:login"><img src="assets/membership/login.png" alt="Log in" loading="lazy" decoding="async"></a>';
+  return '<aside id="home-membership" class="membership-invitation" aria-labelledby="home-membership-title">'+
+   '<h2 id="home-membership-title" tabindex="-1">Unlock access</h2><div class="home-membership-links">'+artworks+'</div>'+(user?account:'')+'</aside>';
  }
- function screen(){
-  let html='<section class="membership-panel" aria-labelledby="account-heading"><h1 id="account-heading">'+(!user&&mode==='register'?'Sign up and subscribe':lastPage==='checkout'?'Membership and checkout':'Your Spiritual Vibz account')+'</h1>';
+ function manualPayment(plan){
+  if(!manualProvider||!config[manualProvider])return '';
+  const cash=manualProvider==='cashapp';
+  const label=cash?'Cash App':'Venmo';
+  const recipient=cash?'$lvcenterprise':'@lvcenterprise';
+  return '<section class="checkout-manual" aria-labelledby="checkout-manual-title">'+
+   '<h3 id="checkout-manual-title" tabindex="-1">Pay '+money(plan.price_cents)+' with '+label+'</h3>'+
+   '<p>Send the exact amount to <strong>'+recipient+'</strong>. Then enter the handle you paid from so we can verify your payment.</p>'+
+   '<p><a class="membership-checkout-link" href="'+esc(config[manualProvider])+'" target="_blank" rel="noopener noreferrer">Open '+label+'</a></p>'+
+   '<form data-member-form="payment"><input type="hidden" name="plan" value="'+esc(plan.id)+'"><input type="hidden" name="provider" value="'+manualProvider+'">'+
+   field('handle',cash?'Your Cash App $Cashtag':'Your Venmo @username','text','autocomplete="off" maxlength="50" value="'+esc(manualHandle)+'"')+
+   '<button '+(busy?'disabled':'')+'>Submit payment for verification</button></form>'+
+   '<p>Access begins after the owner verifies payment. This one-time payment does not cancel an existing subscription.</p></section>';
+ }
+ function planChoices(legend,manual=false){
+  const plan=planFor(selectedPlan);
+  const options=plans().map(p=>{
+   const term=p.id==='year'?'Save $26.88 a year':p.id==='lifetime'?'One payment':'One month';
+   return '<label class="checkout-plan"><input type="radio" name="'+(manual?'manual-plan':'checkout-plan')+'" value="'+esc(p.id)+'" '+(manual?'data-member-manual-plan':'data-member-plan')+' '+(p.id===plan.id?'checked':'')+' '+(busy?'disabled':'')+'><span><strong>'+esc(p.label)+' access</strong><small>'+term+'</small></span><b>'+money(p.price_cents)+'</b></label>';
+  }).join('');
+  return '<fieldset class="checkout-plans"><legend>'+legend+'</legend>'+options+'</fieldset>';
+ }
+ function redeemForm(label){
+  return '<section class="access-code"><h2>'+label+'</h2><form data-member-form="redeem">'+
+   field('code','Access code','text','autocomplete="off" autocapitalize="characters" spellcheck="false" minlength="8" maxlength="200"')+
+   '<button '+(busy?'disabled':'')+'>Redeem code</button></form></section>';
+ }
+ function manualOptions(){
+  if(!config.owner_ready||(!config.cashapp&&!config.venmo))return '';
+  return '<details class="account-manual" '+(manualOpen?'open':'')+'><summary>Pay with Cash App or Venmo</summary>'+
+   planChoices('Choose your access',true)+'<div class="membership-options">'+
+   (config.cashapp?button('Cash App','manual:cashapp'):'')+(config.venmo?button('Venmo','manual:venmo'):'')+
+   '</div>'+manualPayment(planFor(selectedPlan))+'</details>';
+ }
+ function checkout(){
+  let html='<section class="membership-panel membership-checkout" aria-labelledby="account-heading"><h1 id="account-heading">Unlock access</h1>';
+  if(message)html+='<p role="status">'+esc(message)+'</p>';
+  const account='<a href="#account" data-action="nav:account">My account</a>';
+  if(user.admin||user.lifetime)return html+'<p>'+(user.admin?'Your owner account already has access.':'You already have lifetime access.')+'</p><p>'+account+'</p></section>';
+  const plan=planFor(selectedPlan);
+  const recurring=plan.id!=='lifetime';
+  const online=config.owner_ready?(recurring?(config.paypal_api_enabled?'paypal-api:'+plan.id:''):(config.paypal_lifetime_enabled?'paypal-lifetime':'')):'';
+  const price=money(plan.price_cents);
+  const terms=recurring?price+' due today. Renews '+(plan.id==='year'?'yearly':'monthly')+' at '+price+' until you cancel.':'One payment of '+price+' for access while SpiritualVibz operates.';
+  html+=planChoices('Choose your access');
+  html+='<section class="checkout-payment" aria-labelledby="checkout-pay-heading"><h2 id="checkout-pay-heading">Debit or credit card</h2>';
+  html+=online?'<div class="checkout-pay-choice">'+button(cartIcon+' Checkout',online)+'<p>'+terms+'</p>'+(!recurring?'<p>Available card options are shown on the secure payment page.</p>':'')+'</div>':'<p role="status">Card checkout is temporarily unavailable for this option.</p>';
+  if(paypalContext?.plan===plan.id&&online)html+='<div id="membership-paypal-button"></div>';
+  return html+'</section>'+redeemForm('Have an access code?')+'<div class="checkout-footer">'+(user.active?'<a href="#explore" data-action="nav:explore">Open your tools</a>':'')+account+button('Refresh payment status','refresh')+'</div></section>';
+ }
+ function screen(route='account'){
+  if(route==='checkout'&&user&&!config.unavailable&&config.accounts_configured!==false)return checkout();
+  let html='<section class="membership-panel" aria-labelledby="account-heading"><h1 id="account-heading">'+(!user&&mode==='register'?'Create your account':route==='checkout'?'Unlock access':'Your Spiritual Vibz account')+'</h1>';
   if(config.accounts_configured===false)return html+'<p>Account setup is not active yet. Please contact the owner before sending payment.</p></section>';
   if(config.unavailable)return html+'<p role="alert">'+esc(message)+'</p>'+button('Retry','retry')+'</section>';
   if(message)html+='<p role="status">'+esc(message)+'</p>';
   if(!user){
    html+='<div class="membership-options">'+button('Log in','mode:login')+button('Sign up','mode:register')+button('Forgot password','mode:forgot')+button('Reset password','mode:reset')+'</div>';
-   if(mode==='register')html+='<p>Create your account, then log in to choose your membership and payment method.</p>';
+   if(mode==='register')html+='<p>Create an account to pay for access or redeem a code.</p>';
+   else if(route==='checkout'&&mode==='login')html+='<p>Log in to pay for access or redeem an access code.</p>';
    html+='<form id="membership-form" data-member-form="'+mode+'">';
    if(mode==='reset')html+=field('token','Private reset code','text','autocomplete="off" minlength="20" maxlength="200"');
    else html+=field('email','Email','email','autocomplete="email" maxlength="254"');
@@ -49,20 +109,12 @@ const Membership=(()=>{
    html+='<button '+(busy?'disabled':'')+'>'+({login:'Log in',register:'Create account',forgot:'Request recovery',reset:'Set new password'}[mode])+'</button></form>';
    if(mode==='forgot'&&!config.password_reset_email)html+='<p>Email recovery is not configured yet. Contact support for verified recovery.</p>';
   }else{
-   html+='<p>Signed in as '+esc(user.email)+'</p><p>Membership: <strong>'+(user.admin?'Administrator':user.lifetime?'Lifetime access':user.active?'Active until '+new Date(user.expires*1000).toLocaleDateString():'Not active')+'</strong></p>'+button('Log out','logout');
-   if(!user.lifetime&&!user.admin){
-    html+='<h2>Sign up and subscribe</h2><p>Monthly $5.99 USD or yearly $45 USD with automatic renewal until cancelled. Lifetime access is $60 USD once.</p>';
-    if(!config.owner_ready)html+='<p role="status">Membership checkout is not available yet. Please contact support before sending payment.</p>';
-    if(!config.paypal_api_enabled&&!config.paypal_enabled)html+='<section class="membership-provider" aria-label="PayPal checkout"><h3>PayPal subscriptions</h3><p>Monthly and yearly subscriptions.</p>'+button('PayPal checkout is not available yet','paypal-api:month',true)+'</section>';
-   }
-   if(config.owner_ready&&!user.lifetime&&!user.admin&&config.paypal_enabled&&!config.paypal_api_enabled)html+='<h2>$5.99 USD monthly</h2><p>PayPal automatically renews monthly until you cancel. Cancel anytime in PayPal Automatic Payments to prevent future charges. Your first payment is due at checkout. Access starts after payment verification and lasts through your paid period.</p>'+button('Subscribe monthly · $5.99','paypal')+'<p><a href="https://www.paypal.com/myaccount/autopay/" target="_blank" rel="noopener noreferrer">Manage or cancel in PayPal</a></p><p>Returning from PayPal does not activate access. Wait for payment verification, then refresh your membership status.</p>';;
-   if(config.owner_ready&&!user.lifetime&&!user.admin&&config.paypal_api_enabled)html+='<h2>PayPal subscriptions</h2><p>Monthly and yearly subscriptions renew until cancelled. Cancel anytime in PayPal Automatic Payments; paid access lasts through its paid period.</p>'+button('$5.99 monthly','paypal-api:month')+button('$45 yearly','paypal-api:year')+(paypalContext?'<p>Continue with '+(paypalContext.plan==='year'?'yearly':'monthly')+' PayPal checkout:</p><div id="membership-paypal-button"></div>':'');
-   if(config.owner_ready&&!user.lifetime&&!user.admin&&config.paypal_lifetime_enabled)html+='<h2>Lifetime access · $60 once</h2><p>Access while SpiritualVibz operates. This does not start recurring billing.</p>'+button('Buy lifetime access','paypal-lifetime');
-   if(config.owner_ready&&!user.lifetime&&!user.admin)html+='<h2>Cash App or Venmo · no ongoing commitment</h2><p>One month · $5.99 USD · no automatic renewal. Choose your access plan below before paying. Pay using either service, then submit the handle you paid from so the owner can find and verify your payment.</p><form data-member-form="payment"><label>Membership plan<select name="plan" data-member-plan>'+plans().map(p=>'<option value="'+esc(p.id)+'" '+(p.id===selectedPlan?'selected':'')+'>'+esc(p.label)+' — '+money(p.price_cents)+(p.id==='year'?' · save $26.88':p.id==='lifetime'?' · one time':'')+'</option>').join('')+'</select></label><p data-plan-summary>'+esc(planSummary())+'</p><div class="membership-options"><a href="'+esc(config.cashapp)+'" target="_blank" rel="noopener noreferrer">Pay Cash App · $lvcenterprise</a><a href="'+esc(config.venmo)+'" target="_blank" rel="noopener noreferrer">Pay Venmo · @lvcenterprise</a></div><p>Confirm the recipient and exact plan amount before paying. Your handle identifies the sender; it is not proof of payment. Access starts only after the owner verifies the completed payment. A Cash App or Venmo payment does not cancel an existing automatic subscription. Cancel that subscription separately to stop future charges.</p><label>Payment service<select name="provider"><option value="cashapp">Cash App</option><option value="venmo">Venmo</option></select></label>'+field('handle','Your Cash App $Cashtag or Venmo @username','text','autocomplete="off" minlength="1" maxlength="50" placeholder="$yourcashtag or @yourusername"')+'<button '+(busy?'disabled':'')+'>Submit payment for verification</button></form>';
-   if(!config.paypal_enabled&&user.active&&!user.admin&&!user.lifetime&&user.expires*1000-Date.now()<7*86400000)html+='<p role="status">Your membership expires within seven days. Renew manually if you want to continue; there will be no automatic charge.</p>';
+   html+='<p>Signed in as '+esc(user.email)+'</p><p>Access: <strong>'+(user.admin?'Administrator':user.lifetime?'Lifetime access':user.active?'Active until '+new Date(user.expires*1000).toLocaleDateString():'Not active')+'</strong></p>'+button('Log out','logout');
+   if(!user.lifetime&&!user.admin)html+='<p><a class="membership-checkout-link" href="#checkout" data-action="nav:checkout">Unlock access</a></p>'+manualOptions();
+   if(!user.paypal_billing&&!user.stripe_billing&&user.active&&!user.admin&&!user.lifetime&&user.expires*1000-Date.now()<7*86400000)html+='<p role="status">Your membership expires within seven days. Renew manually if you want to continue; there will be no automatic charge.</p>';
    if(config.paypal_enabled||config.paypal_api_enabled||user.paypal_billing)html+='<p><a href="https://www.paypal.com/myaccount/autopay/" target="_blank" rel="noopener noreferrer">Manage or cancel existing PayPal billing</a></p>';
    if(user.stripe_billing)html+='<h2>Stripe billing</h2><p>Stop future renewals while keeping access through your paid period.</p>'+button('Cancel automatic Stripe renewal','stripe-cancel');
-   html+='<h2>Redeem your gift</h2><p>Each code works once. Gifts grant one month or lifetime access and never start automatic billing. If you already subscribe with PayPal, cancel that billing in PayPal separately to stop future charges.</p><form data-member-form="redeem">'+field('code','Gift code','text','autocomplete="off" minlength="8" maxlength="200"')+'<button '+(busy?'disabled':'')+'>Redeem gift</button></form>'+button('Refresh membership and payment status','refresh')+button('Download my data','export');
+   html+=redeemForm('Redeem an access code')+button('Refresh access and payment status','refresh')+button('Download my data','export');
    if(raw.getItem('sv_private_journal')||raw.getItem('sv_moods')||raw.getItem('sv_ritual_page_bookmarks'))html+='<details><summary>Existing entries on this device</summary><p>Old browser entries remain untouched. Import them only if they belong to you. Import copies them into this account on this browser; it does not upload them or delete originals.</p>'+button('Copy my old entries into this account','import')+'</details>';
    html+='<p>New browser saves are separate for each account on this device. They do not synchronize to other devices.</p>';
    if(user.admin)html+=adminScreen();
@@ -77,7 +129,7 @@ const Membership=(()=>{
    '<h3>Account recovery and access</h3><p>Issue a recovery code only after privately verifying the account owner. Suspending access or granting a gift does not cancel existing PayPal billing; manage that separately in PayPal.</p>'+adminMembers.map(u=>'<article>'+esc(u.email)+' · '+(u.active?'Active':'Inactive')+button('Issue private recovery code','recover:'+u.id)+(u.admin?'':button(u.disabled?'Restore account access':'Suspend account access',(u.disabled?'restore:':'suspend:')+u.id))+'</article>').join('')+'</section>';
  }
  function cleanPrivateState(){
-  selectedPlan='month';stripeContext=null;paypalContext=null;
+  selectedPlan='month';manualProvider='';manualHandle='';manualOpen=false;stripeContext=null;paypalContext=null;
   if(typeof stopAudio==='function')stopAudio();
   if(typeof LovePage!=='undefined')LovePage.clear();
   window.SpiritualLoveExperience?.clear();
@@ -90,7 +142,7 @@ const Membership=(()=>{
   const target=panel.querySelector('stripe-pricing-table,#membership-paypal-button')||panel.querySelector('[role="status"],[role="alert"]')||panel.querySelector('input')||panel.querySelector('h1');
   if(target){if(!target.matches('input,button,a'))target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});}
  }
- function show(){document.querySelector('#membership-overlay')?.remove();const existing=document.querySelector('main .membership-panel');if(existing){existing.outerHTML=screen();mountPayments();focusPanel(document.querySelector('main .membership-panel'));return;}const overlay=document.createElement('div');overlay.id='membership-overlay';overlay.className='membership-overlay';overlay.innerHTML='<div class="membership-dialog" role="dialog" aria-modal="true" aria-label="Account and membership">'+button('Close','close')+screen()+'</div>';document.body.append(overlay);mountPayments();focusPanel(overlay.querySelector('.membership-panel'));}
+ function show(){document.querySelector('#membership-overlay')?.remove();const existing=document.querySelector('main .membership-panel');if(existing){existing.outerHTML=screen(document.body.dataset.page);mountPayments();focusPanel(document.querySelector('main .membership-panel'));return;}const overlay=document.createElement('div');overlay.id='membership-overlay';overlay.className='membership-overlay';overlay.innerHTML='<div class="membership-dialog" role="dialog" aria-modal="true" aria-label="Account and membership">'+button('Close','close')+screen()+'</div>';document.body.append(overlay);mountPayments();focusPanel(overlay.querySelector('.membership-panel'));}
  async function refresh(){user=await request('/me');}
  function accessDenied(status){if(status===403&&user)user.active=false;if(status===401){token='';user=null;try{sessionStorage.removeItem('sv_session')}catch{}cleanPrivateState();location.reload();}show();}
  async function loadAdmin(){[adminPayments,adminGifts,adminMembers]=await Promise.all([request('/admin/payments'),request('/admin/gifts'),request('/admin/members')]);}
@@ -109,29 +161,59 @@ const Membership=(()=>{
   const form=event.target.closest('[data-member-form]');if(!form)return;event.preventDefault();
   const values=Object.fromEntries(new FormData(form)),kind=form.dataset.memberForm;
   action(async()=>{
-   if(kind==='login'){const result=await request('/login',values);token=result.token;user=result.user;try{sessionStorage.setItem('sv_session',token)}catch{}cleanPrivateState();message='You are signed in.';if(user.admin)await loadAdmin();if(typeof boot==='function')await boot();}
+   if(kind==='login'){
+    const checkoutEntry=['register','login','checkout'].includes(document.body.dataset.page);
+    const result=await request('/login',values);token=result.token;user=result.user;
+    try{sessionStorage.setItem('sv_session',token)}catch{}
+    cleanPrivateState();
+    if(checkoutEntry&&!user.active&&!user.admin)history.replaceState(history.state,'','#checkout');
+    else message='You are signed in.';
+    if(user.admin)await loadAdmin();if(typeof boot==='function')await boot();
+   }
    if(kind==='register'){message=(await request('/register',values)).message;mode='login';}
    if(kind==='forgot'){message=(await request('/forgot-password',values)).message;}
    if(kind==='reset'){message=(await request('/reset-password',values)).message;mode='login';}
-   if(kind==='payment'){message=(await request('/payments',values)).message;}
+   if(kind==='payment'){message=(await request('/payments',values)).message;manualHandle='';manualProvider='';}
    if(kind==='redeem'){message=(await request('/redeem',values)).message;await refresh();if(typeof boot==='function')await boot();}
    if(kind==='gift'){const result=await request('/admin/gifts',{...values,valid_days:Number(values.valid_days)});oneTime=result.code;await loadAdmin();message=result.message;}
   });
  });
- document.addEventListener('change',event=>{if(event.target.matches('[data-member-plan]')){selectedPlan=event.target.value;document.querySelectorAll('[data-plan-summary]').forEach(p=>p.textContent=planSummary());}});
+ document.addEventListener('input',event=>{
+  if(event.target.matches('.checkout-manual input[name="handle"]'))manualHandle=event.target.value;
+ });
+ document.addEventListener('change',event=>{
+  const manual=event.target.matches('[data-member-manual-plan]');
+  if((!manual&&!event.target.matches('[data-member-plan]'))||busy)return;
+  if(manual)manualOpen=true;
+  selectedPlan=event.target.value;paypalContext=null;manualHandle='';message='';render();
+  document.querySelector(manual?'[data-member-manual-plan]:checked':'[data-member-plan]:checked')?.focus({preventScroll:true});
+ });
  document.addEventListener('click',event=>{
   const control=event.target.closest('[data-member-action]');if(!control)return;
   const [name,value]=control.dataset.memberAction.split(':');
-  if(name==='open'){message='';show();return}
+  if(name==='open'){message='';if(['checkout','login','register','sales'].includes(document.body.dataset.page))transition('account');else show();return}
   if(name==='close'){document.querySelector('#membership-overlay')?.remove();return}
   if(name==='mode'){mode=value;message='';show();return}
+  if(name==='manual'&&['cashapp','venmo'].includes(value)&&config[value]&&!busy){
+   if(manualProvider!==value)manualHandle='';
+   manualProvider=value;manualOpen=true;paypalContext=null;message='';render();
+   const target=document.getElementById('checkout-manual-title');
+   target?.focus({preventScroll:true});target?.scrollIntoView({block:'nearest'});
+   return;
+  }
   action(async()=>{
    if(name==='stripe'){stripeContext=await request('/stripe/context',{});message='Choose your plan in Stripe. Access starts after verified payment.';return;}
    if(name==='stripe-cancel'){if(!confirm('Cancel future Stripe renewals and keep access through the current paid period?'))return;message=(await request('/stripe/cancel',{})).message;await refresh();return;}
-   if(name==='paypal-api'){paypalContext={...await request('/paypal/context',{plan:value}),plan:value};stripeContext=null;message='Continue with secure PayPal checkout below.';return;}
+   if(name==='paypal-api'){
+    try{paypalContext={...await request('/paypal/context',{plan:value}),plan:value};stripeContext=null;}
+    catch{throw Error('Card checkout could not start. Please try again.');}
+    return;
+   }
    if(name==='paypal'||name==='paypal-lifetime'){
-    if(!confirm(name==='paypal'?'Subscribe for $5.99 USD now and every month until cancelled in PayPal?':'Buy lifetime access for $60 USD once, for access while SpiritualVibz operates?'))return;
-    const checkout=await request(name==='paypal'?'/paypal/checkout':'/paypal/lifetime-checkout',{});
+    if(!confirm(name==='paypal'?'Subscribe for $5.99 USD now and every month until cancelled in PayPal?':'Continue to checkout for one $60 USD payment for lifetime access?'))return;
+    let checkout;
+    try{checkout=await request(name==='paypal'?'/paypal/checkout':'/paypal/lifetime-checkout',{});}
+    catch{throw Error('Checkout could not start. Please try again.');}
     if(checkout.action!=='https://www.paypal.com/cgi-bin/webscr')throw Error('Unexpected checkout address.');
     const form=document.createElement('form');form.method='POST';form.action=checkout.action;
     for(const [name,value] of Object.entries(checkout.fields)){const input=document.createElement('input');input.type='hidden';input.name=name;input.value=value;form.append(input)}
@@ -167,9 +249,9 @@ const Membership=(()=>{
   });
  });
  function page(route){
-  if(route==='sales')return '<section class="membership-panel membership-sales"><img class="membership-sales-logo" src="assets/optimized/spiritual-vibz-logo-compact.webp" alt="Spiritual Vibz" width="600" height="240"><h1>Explore your Spiritual Vibz</h1><p>Tarot, lunar guidance, birth charts, rituals and a space for your reflections.</p><ul class="membership-benefits"><li>Daily readings and Tarot</li><li>Moon cycles and lunar guidance</li><li>Birth charts and Your Metadata</li><li>Rituals and reflective practices</li><li>Love Match and shared activity ideas</li><li>Your personal Journal</li></ul><h2>Choose your membership</h2><ul class="membership-benefits"><li>Monthly: $5.99 USD</li><li>Yearly: $45.00 USD — save $26.88 compared with 12 monthly payments</li><li>Lifetime: $60.00 USD once, for access while SpiritualVibz operates</li></ul><p>Your first payment is due at checkout. Monthly and yearly subscriptions renew automatically until cancelled. Cancel anytime through PayPal. Cash App and Venmo offer one month for $5.99 with no ongoing commitment or automatic renewal, plus yearly and lifetime options with owner-verified payments. Choose an available payment option at checkout. Lifetime access is a one-time payment.</p><div class="membership-options"><a href="#register">Sign up and subscribe</a><a href="#login">Log in</a><a href="#checkout">Membership and checkout</a></div><p>No App Store download needed. Use the app in your browser or add it to your Home Screen.</p></section>';
-  if(route!==lastPage){if(route==='register'||route==='login')mode=route;lastPage=route}
-  return screen();
+  if(route==='sales')return '<section class="membership-panel membership-sales"><img class="membership-sales-logo" src="assets/optimized/spiritual-vibz-logo-compact.webp" alt="Spiritual Vibz" width="600" height="240"><h1>Explore your Spiritual Vibz</h1><p>Tarot, lunar guidance, birth charts, rituals and a space for your reflections.</p><ul class="membership-benefits"><li>Daily readings and Tarot</li><li>Moon cycles and lunar guidance</li><li>Birth charts and Your Metadata</li><li>Rituals and reflective practices</li><li>Love Match and shared activity ideas</li><li>Your personal Journal</li></ul><h2>Choose your access</h2><ul class="membership-benefits"><li>Monthly: $5.99 USD</li><li>Yearly: $45.00 USD — save $26.88 compared with 12 monthly payments</li><li>Lifetime: $60.00 USD once, for access while SpiritualVibz operates</li></ul><p>Monthly and yearly access renew automatically until you cancel. Lifetime access is a one-time payment. You can also redeem an access code at checkout.</p><div class="membership-options"><a href="#checkout" data-action="nav:checkout">'+cartIcon+' Checkout</a><a href="#register">Sign up</a><a href="#login">Log in</a></div><p>No App Store download needed. Use the app in your browser or add it to your Home Screen.</p></section>';
+  if(route!==lastPage){if(route==='register'||route==='login')mode=route;else if(route==='checkout'&&!user)mode='login';lastPage=route}
+  return screen(route);
  }
  let stripeScript=null,paypalScript=null;
  function loadScript(id,src){return new Promise((resolve,reject)=>{const script=document.createElement('script');script.id=id;script.src=src;script.async=true;script.onload=resolve;script.onerror=()=>{script.remove();reject(Error('Payment checkout could not load. Please try again.'))};document.head.append(script)})}
@@ -178,8 +260,32 @@ const Membership=(()=>{
   if(table&&!table.dataset.mounted){table.dataset.mounted='true';if(!stripeScript)stripeScript=loadScript('spiritual-stripe-table','https://js.stripe.com/v3/pricing-table.js').catch(error=>{stripeScript=null;throw error});stripeScript.catch(()=>{if(table.isConnected)table.replaceWith(document.createTextNode('Stripe checkout could not load. Refresh or choose another payment option.'))})}
   const target=document.getElementById('membership-paypal-button'),context=paypalContext;
   if(!target||!context||target.dataset.mounted)return;target.dataset.mounted='true';
-  if(!paypalScript){const src='https://www.paypal.com/sdk/js?'+new URLSearchParams({'client-id':context.client_id,vault:'true',intent:'subscription',currency:'USD'});paypalScript=new Promise((resolve,reject)=>{const script=document.createElement('script');script.async=true;script.src=src;script.dataset.namespace='spiritualPayPal';script.onload=resolve;script.onerror=()=>{script.remove();paypalScript=null;reject(Error('PayPal checkout could not load.'))};document.head.append(script)})}
-  paypalScript.then(()=>{if(!target.isConnected)return;let first=context;return window.spiritualPayPal.Buttons({style:{shape:'rect',color:'gold',layout:'vertical',label:'subscribe'},createSubscription:async(data,actions)=>{const current=first||await request('/paypal/context',{plan:context.plan});first=null;return actions.subscription.create({plan_id:current.plan_id,custom_id:current.custom_id})},onApprove:async(data)=>action(async()=>{message=(await request('/paypal/confirm',{subscription_id:data.subscriptionID})).message;paypalContext=null;await refresh()}),onCancel:()=>action(async()=>{message='PayPal checkout cancelled. No access was granted by this browser return.';paypalContext=null}),onError:()=>action(async()=>{message='PayPal checkout could not complete. Check your PayPal account before attempting another payment.';paypalContext=null})}).render(target)}).catch(()=>{if(target.isConnected)target.textContent='PayPal checkout could not load. Refresh or choose another payment option.'});
+  if(!paypalScript){const src='https://www.paypal.com/sdk/js?'+new URLSearchParams({'client-id':context.client_id,vault:'true',intent:'subscription',currency:'USD','enable-funding':'card'});paypalScript=new Promise((resolve,reject)=>{const script=document.createElement('script');script.async=true;script.src=src;script.dataset.namespace='spiritualPayPal';script.onload=resolve;script.onerror=()=>{script.remove();paypalScript=null;reject(Error('Card checkout could not load.'))};document.head.append(script)})}
+  paypalScript.then(()=>{
+   if(!target.isConnected)return;
+   const sdk=window.spiritualPayPal;
+   let first=context;
+   const card=sdk.Buttons({
+    fundingSource:sdk.FUNDING.CARD,
+    style:{shape:'rect',layout:'vertical',color:'black'},
+    createSubscription:async(data,actions)=>{
+     const current=first||await request('/paypal/context',{plan:context.plan});first=null;
+     return actions.subscription.create({plan_id:current.plan_id,custom_id:current.custom_id});
+    },
+    onApprove:async(data)=>action(async()=>{
+     await request('/paypal/confirm',{subscription_id:data.subscriptionID});
+     message='Payment approval received. Access starts after we verify the payment.';
+     paypalContext=null;await refresh();
+    }),
+    onCancel:()=>action(async()=>{message='Checkout cancelled.';paypalContext=null;}),
+    onError:()=>action(async()=>{message='Checkout could not complete. Check your payment status before trying again.';paypalContext=null;})
+   });
+   if(!card.isEligible()){
+    target.textContent='Debit or credit card checkout is unavailable for this purchase. You can check the other payment options in My account.';
+    target.setAttribute('role','status');return;
+   }
+   return card.render(target);
+  }).catch(()=>{if(target.isConnected)target.textContent='Card checkout could not load. Please try again.';});
  }
  return {invitation,mountPayments,page,initialize,headers,blocked,screen,show,storage,accessDenied,get user(){return user},get required(){return config.required}};
 })();
