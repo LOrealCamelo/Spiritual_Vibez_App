@@ -57,9 +57,15 @@ def lifetime_enabled():
     return flag('PAYPAL_LIFETIME_ENABLED') and flag('PAYPAL_SUBSCRIPTIONS_ENABLED')
 
 
+def paypal_client_id():
+    return os.getenv('PAYPAL_CLIENT_ID', '').strip() or PAYPAL_CLIENT
+
+
 def public_config():
-    return {'stripe_enabled': stripe_enabled(), 'paypal_api_enabled': paypal_enabled(),
-            'paypal_lifetime_enabled': lifetime_enabled()}
+    paypal_ready = paypal_enabled()
+    return {'stripe_enabled': stripe_enabled(), 'paypal_api_enabled': paypal_ready,
+            'paypal_lifetime_enabled': lifetime_enabled(),
+            'paypal_card_client_id': paypal_client_id() if paypal_ready else None}
 
 
 def cents(value):
@@ -297,7 +303,7 @@ async def paypal_plan(plan):
 async def paypal_context(account,plan):
     if not paypal_enabled():raise HTTPException(503,'PayPal subscription checkout is not configured yet.')
     identifier=await paypal_plan(plan)
-    return {'client_id':(os.getenv('PAYPAL_CLIENT_ID') or PAYPAL_CLIENT),'plan_id':identifier,
+    return {'client_id':paypal_client_id(),'plan_id':identifier,
             'custom_id':prepare(account,'paypal',plan)}
 
 

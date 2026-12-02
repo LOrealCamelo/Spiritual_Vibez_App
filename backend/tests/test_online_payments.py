@@ -220,10 +220,13 @@ def test_paypal_lifetime_verified_ipn_and_full_refund_preserve_manual_gift(onlin
 
 def test_checkout_flags_and_merchant_headers_fail_closed(online,monkeypatch):
     client,_,customer=online
+    monkeypatch.setenv('PAYPAL_CLIENT_ID','fixture-public-card-client')
     config=client.get('/api/account/config').json()
     assert config['stripe_enabled'] and config['paypal_api_enabled'] and config['paypal_lifetime_enabled']
+    assert config['paypal_card_client_id'] == 'fixture-public-card-client'
     assert 'private-fixture' not in str(config) and os.environ['STRIPE_SECRET_KEY'] not in str(config) and 'whsec_fixture' not in str(config)
     monkeypatch.setenv('MEMBERSHIP_REQUIRED','false')
+    assert client.get('/api/account/config').json()['paypal_card_client_id'] is None
     assert client.post('/api/account/stripe/context',headers=customer,json={}).status_code==503
     assert client.post('/api/account/paypal/context',headers=customer,json={'plan':'year'}).status_code==503
     assert client.post('/api/account/paypal/lifetime-checkout',headers=customer,json={}).status_code==503

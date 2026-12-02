@@ -55,8 +55,12 @@ def main():
    with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv('BROWSER_EXECUTABLE','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
     errors=[]
-    def customer(email,width):
+    ineligible_sdk="window.spiritualPayPal={FUNDING:{CARD:'card'},Buttons:opts=>{if(opts.fundingSource!=='card')throw Error('Wrong funding type');return {isEligible:()=>false,render:()=>{throw Error('Ineligible card button rendered')}}}}"
+    def customer(email,width,sdk=ineligible_sdk,contexts=None):
      page=browser.new_context(viewport={'width':width,'height':900}).new_page()
+     page.route('https://www.paypal.com/sdk/js?*',lambda r:r.fulfill(content_type='text/javascript',body=sdk))
+     if contexts is not None:
+      page.on('request',lambda r:contexts.append(r.post_data_json) if r.method=='POST' and r.url.endswith('/paypal/context') else None)
      page.on('pageerror',lambda e:errors.append(str(e)))
      page.goto(base+'/#register',wait_until='networkidle')
      form=page.locator('[data-member-form=register]');form.locator('[name=email]').fill(email);form.locator('[name=password]').fill(password);form.locator('button').click()
@@ -98,6 +102,15 @@ def main():
     visitor.locator('#home-membership').get_by_role('link',name='Sign up',exact=True).click()
     visitor.wait_for_selector('[data-member-form=register]')
     assert visitor.get_by_role('heading',name='Create your account',exact=True).is_visible()
+    for width in [390,1440]:
+     visitor.set_viewport_size({'width':width,'height':900})
+     for route in ['register','login','checkout']:
+      visitor.goto(base+'/#'+route,wait_until='networkidle')
+      visitor.wait_for_selector('main .membership-panel input[name=email]')
+      assert 'unlock-key-and-lock.webp' in visitor.evaluate('getComputedStyle(document.body,"::before").backgroundImage')
+      assert visitor.locator('main .membership-panel').evaluate('el=>{const style=getComputedStyle(el);return style.backgroundColor==="rgba(0, 0, 0, 0)"&&style.backgroundImage==="none"&&style.borderTopWidth==="0px"}')
+      assert not visitor.evaluate('document.documentElement.scrollWidth>innerWidth'),(route,width)
+
     print('PASS: membership-free hero, keyboard focus on footer, protected tabs, and three access links at mobile and desktop widths.')
     visitor.close()
     page=customer('stripe-buyer@example.test',390)
@@ -106,7 +119,7 @@ def main():
     assert page.locator('[data-member-plan][value="month"]').is_checked()
     plan_text=page.locator('.checkout-plans').inner_text()
     assert all(price in plan_text for price in ['$5.99','$45.00','$60.00'])
-    assert page.get_by_role('button',name='Checkout',exact=True).is_enabled()
+    assert page.get_by_role('button',name='Checkout',exact=True).count()==0
     assert 'Debit or credit card' in page.locator('.checkout-payment').inner_text()
     assert 'PayPal' not in page.locator('.membership-checkout').inner_text()
     assert 'subscription' not in page.locator('.membership-checkout').inner_text().lower()
@@ -114,8 +127,6 @@ def main():
     assert page.locator('[data-member-action=export],[data-member-form=payment]').count()==0
     assert page.locator('[data-member-form=redeem]').is_visible()
     assert 'unlock-key-and-lock.webp' in page.evaluate('getComputedStyle(document.body,"::before").backgroundImage')
-    page.route('https://www.paypal.com/sdk/js?*',lambda r:r.fulfill(content_type='text/javascript',body="window.spiritualPayPal={FUNDING:{CARD:'card'},Buttons:opts=>{if(opts.fundingSource!=='card')throw Error('Wrong funding type');return {isEligible:()=>false,render:()=>{throw Error('Ineligible card button rendered')}}}}"))
-    page.get_by_role('button',name='Checkout',exact=True).click()
     page.get_by_text('Debit or credit card checkout is unavailable for this purchase.',exact=False).wait_for()
     switches=['STRIPE_CHECKOUT_ENABLED','PAYPAL_API_ENABLED','PAYPAL_SUBSCRIPTIONS_ENABLED']
     for switch in switches:os.environ[switch]='false'
@@ -147,19 +158,23 @@ def main():
     r=httpx.post(base+'/api/account/stripe/webhook',content=raw,headers={'stripe-signature':f't={timestamp},v1={signature}'});assert r.status_code==200,r.text
     page.locator('[data-member-action=refresh]').click();page.wait_for_function('Membership.user.lifetime===1 && Membership.user.active===true')
     print('PASS: Stripe checkout is absent from customer UI; existing signed fulfillment remains valid; 7 viewport widths.',flush=True)
-    page=customer('paypal-year-buyer@example.test',1440)
+    contexts=[]
+    sdk="window.spiritualPayPal={FUNDING:{CARD:'card'},Buttons:opts=>({isEligible:()=>opts.fundingSource==='card',render:async target=>{const b=document.createElement('button');b.textContent='Debit or Credit Card';b.onclick=async()=>{const id=await opts.createSubscription({}, {subscription:{create:window.recordPaypalFixture}});await opts.onApprove({subscriptionID:id})};target.append(b)}})}"
+    page=customer('paypal-year-buyer@example.test',1440,sdk,contexts)
     def created(data):
      objects['/v1/billing/subscriptions/I-BROWSER']={'id':'I-BROWSER','custom_id':data['custom_id'],'plan_id':data['plan_id'],'create_time':datetime.now(timezone.utc).isoformat(),'status':'ACTIVE'}
      return 'I-BROWSER'
     page.expose_function('recordPaypalFixture',created)
-    sdk="window.spiritualPayPal={FUNDING:{CARD:'card'},Buttons:opts=>({isEligible:()=>opts.fundingSource==='card',render:target=>{const b=document.createElement('button');b.textContent='Fixture PayPal approve';b.onclick=async()=>{const id=await opts.createSubscription({}, {subscription:{create:window.recordPaypalFixture}});await opts.onApprove({subscriptionID:id})};target.append(b)}})}"
-    page.route('https://www.paypal.com/sdk/js?*',lambda r:r.fulfill(content_type='text/javascript',body=sdk))
+    pay=page.get_by_role('button',name='Debit or Credit Card',exact=True)
+    pay.wait_for()
+    assert contexts==[]
     page.locator('[data-member-plan][value=year]').check()
-    page.locator('[data-member-action="paypal-api:year"]').click()
-    page.wait_for_selector('#membership-paypal-button')
-    assert page.evaluate("document.activeElement.id==='membership-paypal-button'")
-    page.get_by_role('button',name='Fixture PayPal approve').click()
+    pay.wait_for()
+    assert contexts==[] and page.locator('.checkout-payment button').count()==1
+    assert page.evaluate('document.activeElement.value')=='year'
+    pay.click()
     page.wait_for_function('document.body.innerText.includes("Payment approval received")')
+    assert contexts==[{'plan':'year'}]
     assert objects['/v1/billing/subscriptions/I-BROWSER']['plan_id']==o.PAYPAL_PLANS['year']
     assert not page.evaluate('Membership.user.active')
     event={'event_type':'PAYMENT.SALE.COMPLETED','resource':{'id':'BROWSER123','billing_agreement_id':'I-BROWSER','state':'completed','create_time':datetime.now(timezone.utc).isoformat(),'amount':{'total':'45.00','currency':'USD'}}}
@@ -169,7 +184,9 @@ def main():
     assert page.get_by_role('link',name='Manage or cancel existing PayPal billing').count()==1
     assert page.locator('[data-member-form=redeem]').count()==1
     print('PASS: yearly SDK uses confirmed plan ID and opaque account binding; browser approval alone stays unpaid; verified sale activates yearly access.',flush=True)
-    page=customer('paypal-lifetime-buyer@example.test',390);page.on('dialog',lambda d:d.accept())
+    page=customer('paypal-lifetime-buyer@example.test',390)
+    dialogs=[]
+    page.on('dialog',lambda d:(dialogs.append(d.type),d.dismiss()))
     posted={}
     def form(route):
      posted.update({key:value[0] for key,value in parse_qs(route.request.post_data).items()})
@@ -178,6 +195,7 @@ def main():
     page.locator('[data-member-plan][value=lifetime]').check()
     page.locator('[data-member-action=paypal-lifetime]').click();page.wait_for_url('https://www.paypal.com/cgi-bin/webscr')
     assert posted['hosted_button_id']==o.LIFETIME_BUTTON and posted['custom']
+    assert not dialogs,dialogs
     event={'receiver_id':old.MERCHANT,'receiver_email':old.EMAIL,'txn_type':'web_accept','txn_id':'LIFEBROWSER','custom':posted['custom'],'payment_status':'Completed','mc_currency':'USD','mc_gross':'60.00','payment_date':datetime.now(timezone.utc).isoformat()}
     r=httpx.post(base+'/api/account/paypal/ipn',content=urlencode(event),headers={'content-type':'application/x-www-form-urlencoded'});assert r.status_code==200,r.text
     page.goto(base+'/#account',wait_until='networkidle');page.wait_for_function('Membership.user.lifetime===1 && Membership.user.active===true')
