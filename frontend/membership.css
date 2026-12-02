@@ -61,7 +61,7 @@ body:is([data-page="sales"],[data-page="register"],[data-page="login"],[data-pag
 .checkout-payment{margin:22px 0 0;padding:18px 0 0;border-top:1px solid #e4cfe6}
 .checkout-pay-choice{margin:0 0 13px}
 .checkout-pay-choice p,.checkout-manual p{margin:7px 0;font-size:.9rem;line-height:1.45}
-.checkout-pay-choice>button:first-child{width:100%;background:#532a68;border-color:#532a68;color:#fff;font-weight:750}
+.checkout-pay-choice>button{width:100%;background:#532a68;border-color:#532a68;color:#fff;font-weight:750}
 .checkout-pay-choice .membership-options button{flex:1 1 100px}
 .checkout-manual h3{margin:14px 0 0;font-size:1rem}
 .membership-checkout .checkout-manual form{margin:14px 0}
@@ -84,25 +84,25 @@ body[data-page="checkout"] .bottomdock{background:#f5e9fa}
 .membership-panel .checkout-plan{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:60px;padding:9px 12px;border:1px solid #d6b8d9;border-radius:12px;cursor:pointer}
 .membership-panel .checkout-plan:has(input:checked){border-color:#79458d}
 .membership-panel .checkout-plan input{width:18px;min-height:18px;height:18px;margin:0;padding:0;accent-color:#79458d}
-body[data-page="checkout"]{background:#210e2f}
-body[data-page="checkout"]:before{background:#210e2f url('assets/membership/unlock-key-and-lock.webp') center center/cover no-repeat}
-body[data-page="checkout"] main .membership-panel{
+body:is([data-page="checkout"],[data-page="register"],[data-page="login"]){background:#210e2f}
+body:is([data-page="checkout"],[data-page="register"],[data-page="login"]):before{background:#210e2f url('assets/membership/unlock-key-and-lock.webp') center center/cover no-repeat}
+body:is([data-page="checkout"],[data-page="register"],[data-page="login"]) main .membership-panel{
  background:none;
  border:0;
  border-radius:0;
  box-shadow:none;
  color:#fff6fd;
 }
-body[data-page="checkout"] main .membership-panel :is(h1,h2,h3,p,small){color:inherit}
+body:is([data-page="checkout"],[data-page="register"],[data-page="login"]) main .membership-panel :is(h1,h2,h3,p,small){color:inherit}
 .membership-checkout .checkout-plan{background:#260e32c9;border-color:#bd94c5}
 .membership-checkout .checkout-plan:has(input:checked){background:#482056;border-color:#ffd88a;box-shadow:inset 0 0 0 1px #ffd88a}
 .membership-checkout .checkout-plan input{accent-color:#ffd88a}
 .membership-checkout :is(.checkout-payment,.access-code){border-color:#bd94c580}
-.membership-checkout .checkout-pay-choice>button:first-child{border-color:#e0b4e5}
-.membership-checkout .access-code input{background:#261331;color:#fff6fd;border-color:#bd94c5}
-.membership-checkout .checkout-footer :is(a,button),body[data-page="checkout"] main .membership-panel>p a{color:#ffe0a8}
+.membership-checkout .checkout-pay-choice>button{border-color:#e0b4e5}
+body:is([data-page="checkout"],[data-page="register"],[data-page="login"]) main .membership-panel input:not([type="radio"]){background:#261331;color:#fff6fd;border-color:#bd94c5}
+.membership-checkout .checkout-footer :is(a,button),body:is([data-page="checkout"],[data-page="register"],[data-page="login"]) main .membership-panel>p a{color:#ffe0a8}
 @media(max-width:760px){
- body[data-page="checkout"]:before{position:absolute;min-height:100%;inset:var(--site-header-height) 0 0;background-position:center top;background-size:100% auto}
- body[data-page="checkout"] main{padding-top:clamp(102px,42vw,250px)}
+ body:is([data-page="checkout"],[data-page="register"],[data-page="login"]):before{position:absolute;min-height:100%;inset:var(--site-header-height) 0 0;background-position:center top;background-size:100% auto}
+ body:is([data-page="checkout"],[data-page="register"],[data-page="login"]) main{padding-top:clamp(102px,42vw,250px)}
 }
 @media(max-width:370px){.membership-panel .checkout-plan{gap:8px;padding:8px}}

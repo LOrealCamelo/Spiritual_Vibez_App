@@ -3,7 +3,7 @@
 'use strict';
 const Membership=(()=>{
  const cartIcon='<span class="checkout-cart-icon" aria-hidden="true">🛒</span>';
- let config={required:false},user=null,token='',ready=false,mode='login',message='',busy=false,adminPayments=[],adminGifts=[],adminMembers=[],oneTime='',lastPage='',selectedPlan='month',manualProvider='',manualHandle='',manualOpen=false,stripeContext=null,paypalContext=null;
+ let config={required:false},user=null,token='',ready=false,mode='login',message='',busy=false,adminPayments=[],adminGifts=[],adminMembers=[],oneTime='',lastPage='',selectedPlan='month',manualProvider='',manualHandle='',manualOpen=false,stripeContext=null;
  const raw=window.localStorage;
  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const apiBase=()=>((location.hostname.endsWith('.netlify.app')||location.hostname==='app.neurospicymystic.com')?'https://spiritual-vibez-app.onrender.com/api':'/api');
@@ -83,13 +83,17 @@ const Membership=(()=>{
   if(user.admin||user.lifetime)return html+'<p>'+(user.admin?'Your owner account already has access.':'You already have lifetime access.')+'</p><p>'+account+'</p></section>';
   const plan=planFor(selectedPlan);
   const recurring=plan.id!=='lifetime';
-  const online=config.owner_ready?(recurring?(config.paypal_api_enabled?'paypal-api:'+plan.id:''):(config.paypal_lifetime_enabled?'paypal-lifetime':'')):'';
+  const cardAvailable=config.owner_ready&&(recurring?
+   Boolean(config.paypal_api_enabled&&config.paypal_card_client_id):config.paypal_lifetime_enabled);
   const price=money(plan.price_cents);
   const terms=recurring?price+' due today. Renews '+(plan.id==='year'?'yearly':'monthly')+' at '+price+' until you cancel.':'One payment of '+price+' for access while SpiritualVibz operates.';
   html+=planChoices('Choose your access');
   html+='<section class="checkout-payment" aria-labelledby="checkout-pay-heading"><h2 id="checkout-pay-heading">Debit or credit card</h2>';
-  html+=online?'<div class="checkout-pay-choice">'+button(cartIcon+' Checkout',online)+'<p>'+terms+'</p>'+(!recurring?'<p>Available card options are shown on the secure payment page.</p>':'')+'</div>':'<p role="status">Card checkout is temporarily unavailable for this option.</p>';
-  if(paypalContext?.plan===plan.id&&online)html+='<div id="membership-paypal-button"></div>';
+  if(cardAvailable){
+   html+='<div class="checkout-pay-choice"><p>'+terms+'</p>'+(recurring?
+    '<div id="membership-paypal-button" data-plan="'+esc(plan.id)+'" aria-live="polite" aria-busy="true"><p>Loading card checkout…</p></div>':
+    button(cartIcon+' Checkout','paypal-lifetime')+'<p>Available card options are shown on the secure payment page.</p>')+'</div>';
+  }else html+='<p role="status">Card checkout is temporarily unavailable for this option.</p>';
   return html+'</section>'+redeemForm('Have an access code?')+'<div class="checkout-footer">'+(user.active?'<a href="#explore" data-action="nav:explore">Open your tools</a>':'')+account+button('Refresh payment status','refresh')+'</div></section>';
  }
  function screen(route='account'){
@@ -129,7 +133,7 @@ const Membership=(()=>{
    '<h3>Account recovery and access</h3><p>Issue a recovery code only after privately verifying the account owner. Suspending access or granting a gift does not cancel existing PayPal billing; manage that separately in PayPal.</p>'+adminMembers.map(u=>'<article>'+esc(u.email)+' · '+(u.active?'Active':'Inactive')+button('Issue private recovery code','recover:'+u.id)+(u.admin?'':button(u.disabled?'Restore account access':'Suspend account access',(u.disabled?'restore:':'suspend:')+u.id))+'</article>').join('')+'</section>';
  }
  function cleanPrivateState(){
-  selectedPlan='month';manualProvider='';manualHandle='';manualOpen=false;stripeContext=null;paypalContext=null;
+  selectedPlan='month';manualProvider='';manualHandle='';manualOpen=false;stripeContext=null;
   if(typeof stopAudio==='function')stopAudio();
   if(typeof LovePage!=='undefined')LovePage.clear();
   window.SpiritualLoveExperience?.clear();
@@ -139,7 +143,7 @@ const Membership=(()=>{
  }
  function focusPanel(panel){
   if(!panel)return;
-  const target=panel.querySelector('stripe-pricing-table,#membership-paypal-button')||panel.querySelector('[role="status"],[role="alert"]')||panel.querySelector('input')||panel.querySelector('h1');
+  const target=panel.querySelector('stripe-pricing-table')||panel.querySelector('[role="status"],[role="alert"]')||panel.querySelector('input')||panel.querySelector('h1');
   if(target){if(!target.matches('input,button,a'))target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});}
  }
  function show(){document.querySelector('#membership-overlay')?.remove();const existing=document.querySelector('main .membership-panel');if(existing){existing.outerHTML=screen(document.body.dataset.page);mountPayments();focusPanel(document.querySelector('main .membership-panel'));return;}const overlay=document.createElement('div');overlay.id='membership-overlay';overlay.className='membership-overlay';overlay.innerHTML='<div class="membership-dialog" role="dialog" aria-modal="true" aria-label="Account and membership">'+button('Close','close')+screen()+'</div>';document.body.append(overlay);mountPayments();focusPanel(overlay.querySelector('.membership-panel'));}
@@ -185,7 +189,7 @@ const Membership=(()=>{
   const manual=event.target.matches('[data-member-manual-plan]');
   if((!manual&&!event.target.matches('[data-member-plan]'))||busy)return;
   if(manual)manualOpen=true;
-  selectedPlan=event.target.value;paypalContext=null;manualHandle='';message='';render();
+  selectedPlan=event.target.value;manualHandle='';message='';render();
   document.querySelector(manual?'[data-member-manual-plan]:checked':'[data-member-plan]:checked')?.focus({preventScroll:true});
  });
  document.addEventListener('click',event=>{
@@ -196,7 +200,7 @@ const Membership=(()=>{
   if(name==='mode'){mode=value;message='';show();return}
   if(name==='manual'&&['cashapp','venmo'].includes(value)&&config[value]&&!busy){
    if(manualProvider!==value)manualHandle='';
-   manualProvider=value;manualOpen=true;paypalContext=null;message='';render();
+   manualProvider=value;manualOpen=true;message='';render();
    const target=document.getElementById('checkout-manual-title');
    target?.focus({preventScroll:true});target?.scrollIntoView({block:'nearest'});
    return;
@@ -204,13 +208,8 @@ const Membership=(()=>{
   action(async()=>{
    if(name==='stripe'){stripeContext=await request('/stripe/context',{});message='Choose your plan in Stripe. Access starts after verified payment.';return;}
    if(name==='stripe-cancel'){if(!confirm('Cancel future Stripe renewals and keep access through the current paid period?'))return;message=(await request('/stripe/cancel',{})).message;await refresh();return;}
-   if(name==='paypal-api'){
-    try{paypalContext={...await request('/paypal/context',{plan:value}),plan:value};stripeContext=null;}
-    catch{throw Error('Card checkout could not start. Please try again.');}
-    return;
-   }
    if(name==='paypal'||name==='paypal-lifetime'){
-    if(!confirm(name==='paypal'?'Subscribe for $5.99 USD now and every month until cancelled in PayPal?':'Continue to checkout for one $60 USD payment for lifetime access?'))return;
+    if(name==='paypal'&&!confirm('Continue to checkout for $5.99 USD monthly until cancelled?'))return;
     let checkout;
     try{checkout=await request(name==='paypal'?'/paypal/checkout':'/paypal/lifetime-checkout',{});}
     catch{throw Error('Checkout could not start. Please try again.');}
@@ -258,34 +257,51 @@ const Membership=(()=>{
  function mountPayments(){
   const table=document.querySelector('stripe-pricing-table');
   if(table&&!table.dataset.mounted){table.dataset.mounted='true';if(!stripeScript)stripeScript=loadScript('spiritual-stripe-table','https://js.stripe.com/v3/pricing-table.js').catch(error=>{stripeScript=null;throw error});stripeScript.catch(()=>{if(table.isConnected)table.replaceWith(document.createTextNode('Stripe checkout could not load. Refresh or choose another payment option.'))})}
-  const target=document.getElementById('membership-paypal-button'),context=paypalContext;
-  if(!target||!context||target.dataset.mounted)return;target.dataset.mounted='true';
-  if(!paypalScript){const src='https://www.paypal.com/sdk/js?'+new URLSearchParams({'client-id':context.client_id,vault:'true',intent:'subscription',currency:'USD','enable-funding':'card'});paypalScript=new Promise((resolve,reject)=>{const script=document.createElement('script');script.async=true;script.src=src;script.dataset.namespace='spiritualPayPal';script.onload=resolve;script.onerror=()=>{script.remove();paypalScript=null;reject(Error('Card checkout could not load.'))};document.head.append(script)})}
+  const target=document.getElementById('membership-paypal-button');
+  if(!target||target.dataset.mounted)return;
+  const plan=target.dataset.plan;
+  target.dataset.mounted='true';
+  const endLoading=text=>{
+   if(!target.isConnected)return;
+   target.textContent=text;
+   target.setAttribute('aria-busy','false');
+  };
+  if(!paypalScript){
+   const src='https://www.paypal.com/sdk/js?'+new URLSearchParams({
+    'client-id':config.paypal_card_client_id,vault:'true',intent:'subscription',currency:'USD','enable-funding':'card'
+   });
+   paypalScript=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.async=true;script.src=src;script.dataset.namespace='spiritualPayPal';script.onload=resolve;
+    script.onerror=()=>{script.remove();paypalScript=null;reject(Error('Card checkout could not load.'));};
+    document.head.append(script);
+   });
+  }
   paypalScript.then(()=>{
    if(!target.isConnected)return;
    const sdk=window.spiritualPayPal;
-   let first=context;
    const card=sdk.Buttons({
     fundingSource:sdk.FUNDING.CARD,
     style:{shape:'rect',layout:'vertical',color:'black'},
     createSubscription:async(data,actions)=>{
-     const current=first||await request('/paypal/context',{plan:context.plan});first=null;
-     return actions.subscription.create({plan_id:current.plan_id,custom_id:current.custom_id});
+     const context=await request('/paypal/context',{plan});
+     return actions.subscription.create({plan_id:context.plan_id,custom_id:context.custom_id});
     },
     onApprove:async(data)=>action(async()=>{
      await request('/paypal/confirm',{subscription_id:data.subscriptionID});
      message='Payment approval received. Access starts after we verify the payment.';
-     paypalContext=null;await refresh();
+     await refresh();
     }),
-    onCancel:()=>action(async()=>{message='Checkout cancelled.';paypalContext=null;}),
-    onError:()=>action(async()=>{message='Checkout could not complete. Check your payment status before trying again.';paypalContext=null;})
+    onCancel:()=>action(async()=>{message='Checkout cancelled.';}),
+    onError:()=>action(async()=>{message='Checkout could not complete. Check your payment status before trying again.';})
    });
    if(!card.isEligible()){
-    target.textContent='Debit or credit card checkout is unavailable for this purchase. You can check the other payment options in My account.';
-    target.setAttribute('role','status');return;
+    endLoading('Debit or credit card checkout is unavailable for this purchase. You can check the other payment options in My account.');
+    return;
    }
-   return card.render(target);
-  }).catch(()=>{if(target.isConnected)target.textContent='Card checkout could not load. Please try again.';});
+   target.replaceChildren();
+   return card.render(target).then(()=>{if(target.isConnected)target.setAttribute('aria-busy','false');});
+  }).catch(()=>endLoading('Card checkout could not load. Refresh the page to try again.'));
  }
  return {invitation,mountPayments,page,initialize,headers,blocked,screen,show,storage,accessDenied,get user(){return user},get required(){return config.required}};
 })();
