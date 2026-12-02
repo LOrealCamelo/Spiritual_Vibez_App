@@ -55,9 +55,7 @@ body:is([data-page="sales"],[data-page="register"],[data-page="login"],[data-pag
 .membership-checkout h1{margin:0 0 22px;font-size:clamp(1.6rem,5vw,2.15rem);line-height:1.15}
 .checkout-plans{display:grid;gap:8px;min-width:0;margin:0;padding:0;border:0}
 .checkout-plans legend,.checkout-payment h2{margin:0 0 12px;padding:0;font-size:1.12rem;font-weight:800}
-.membership-checkout .checkout-plan{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:60px;padding:9px 12px;border:1px solid #d6b8d9;border-radius:12px;cursor:pointer}
 .checkout-plan:has(input:checked){border-color:#79458d;background:#f6eaf8;box-shadow:inset 0 0 0 1px #79458d}
-.membership-checkout .checkout-plan input{width:18px;min-height:18px;height:18px;margin:0;padding:0;accent-color:#79458d}
 .checkout-plan small{display:block;margin-top:2px;color:#61496a}
 .checkout-plan b{font-size:.91rem;white-space:nowrap}
 .checkout-payment{margin:22px 0 0;padding:18px 0 0;border-top:1px solid #e4cfe6}
@@ -72,5 +70,24 @@ body:is([data-page="sales"],[data-page="register"],[data-page="login"],[data-pag
 .checkout-footer a,.checkout-footer button{font-size:.87rem;color:#592765;text-decoration:underline;text-underline-offset:.18em}
 .checkout-footer a{display:inline-flex;min-height:44px;align-items:center}
 .checkout-footer button{border:0;background:none;padding:8px 0}
-@media(max-width:370px){.membership-checkout .checkout-plan{gap:8px;padding:8px}}
 body[data-page="checkout"] .bottomdock{background:#f5e9fa}
+
+.checkout-cart-icon{line-height:1;display:inline-block;margin-inline-end:.25em}
+.home-membership-links .home-checkout-link{display:flex;flex-direction:column;justify-content:center;gap:4px;color:#4f2269;font-weight:800;text-decoration:none}
+.home-checkout-link .checkout-cart-icon{font-size:clamp(1.6rem,6vw,2.5rem);margin:0}
+.access-code{margin-top:20px;padding-top:16px;border-top:1px solid #e4cfe6}
+.access-code h2{margin:0;font-size:1.12rem}
+.membership-panel .access-code form{margin:12px 0 6px}
+.access-code form button{justify-self:start}
+.account-manual summary{cursor:pointer;color:#592765;font-weight:700}
+.account-manual .checkout-plans,.account-manual .membership-options{margin:12px 0}
+.membership-panel .checkout-plan{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:60px;padding:9px 12px;border:1px solid #d6b8d9;border-radius:12px;cursor:pointer}
+.membership-panel .checkout-plan:has(input:checked){border-color:#79458d}
+.membership-panel .checkout-plan input{width:18px;min-height:18px;height:18px;margin:0;padding:0;accent-color:#79458d}
+body[data-page="checkout"]{background:#210e2f}
+body[data-page="checkout"]:before{background:#210e2f url('assets/membership/unlock-key-and-lock.webp') center center/cover no-repeat}
+@media(max-width:760px){
+ body[data-page="checkout"]:before{position:absolute;min-height:100%;inset:var(--site-header-height) 0 0;background-position:center top;background-size:100% auto}
+ body[data-page="checkout"] main{padding-top:clamp(102px,42vw,250px)}
+}
+@media(max-width:370px){.membership-panel .checkout-plan{gap:8px;padding:8px}}

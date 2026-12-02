@@ -81,23 +81,24 @@ def main():
       assert visitor.evaluate('location.hash')=='#home'
       assert visitor.evaluate('document.activeElement.id')=='home-membership-title'
      assert invitation.evaluate('getComputedStyle(document.querySelector("#home-membership")).backgroundImage')=='none'
-     for label in ['Sign up','Subscribe','Log in']:
+     for label in ['Sign up','Checkout','Log in']:
       link=invitation.get_by_role('link',name=label,exact=True)
       bounds=link.bounding_box()
       limit=visitor.locator('.bottomdock').bounding_box()['y'] if width<960 else 844
       assert bounds['y']>=0 and bounds['y']+bounds['height']<=limit,(width,label,bounds,limit)
-      visitor.wait_for_function('(alt)=>{const image=document.querySelector(`#home-membership img[alt="${alt}"]`);return image?.complete&&image.naturalWidth>0}',arg=label)
+      if label!='Checkout':visitor.wait_for_function('(alt)=>{const image=document.querySelector(`#home-membership img[alt="${alt}"]`);return image?.complete&&image.naturalWidth>0}',arg=label)
      assert not visitor.evaluate('document.documentElement.scrollWidth>innerWidth'),width
-    visitor.locator('#home-membership').get_by_role('link',name='Subscribe',exact=True).click()
-    visitor.wait_for_selector('.membership-sales')
+    visitor.locator('#home-membership').get_by_role('link',name='Checkout',exact=True).click()
+    visitor.wait_for_selector('[data-member-form=login]')
+    assert visitor.evaluate('location.hash')=='#checkout'
     visitor.goto(base+'/#home',wait_until='networkidle')
     visitor.locator('#home-membership').get_by_role('link',name='Log in',exact=True).click()
     visitor.wait_for_selector('[data-member-form=login]')
     visitor.goto(base+'/#home',wait_until='networkidle')
     visitor.locator('#home-membership').get_by_role('link',name='Sign up',exact=True).click()
     visitor.wait_for_selector('[data-member-form=register]')
-    assert visitor.get_by_role('heading',name='Sign up and subscribe',exact=True).is_visible()
-    print('PASS: membership-free hero, keyboard focus on footer, protected tabs, and three artwork links at mobile and desktop widths.')
+    assert visitor.get_by_role('heading',name='Create your account',exact=True).is_visible()
+    print('PASS: membership-free hero, keyboard focus on footer, protected tabs, and three access links at mobile and desktop widths.')
     visitor.close()
     page=customer('stripe-buyer@example.test',390)
     assert page.locator('[data-member-action=stripe]').count()==0
@@ -105,20 +106,30 @@ def main():
     assert page.locator('[data-member-plan][value="month"]').is_checked()
     plan_text=page.locator('.checkout-plans').inner_text()
     assert all(price in plan_text for price in ['$5.99','$45.00','$60.00'])
-    assert page.get_by_role('button',name='Continue with PayPal').is_enabled()
+    assert page.get_by_role('button',name='Checkout',exact=True).is_enabled()
+    assert 'Debit or credit card' in page.locator('.checkout-payment').inner_text()
+    assert 'PayPal' not in page.locator('.membership-checkout').inner_text()
+    assert 'subscription' not in page.locator('.membership-checkout').inner_text().lower()
     assert 'Renews monthly at $5.99' in page.locator('.checkout-payment').inner_text()
-    assert page.locator('[data-member-form=redeem],[data-member-action=export],[data-member-form=payment]').count()==0
-    page.get_by_role('button',name='Cash App',exact=True).click()
-    assert page.get_by_role('link',name='Open Cash App').is_visible()
-    page.get_by_role('button',name='Venmo',exact=True).click()
-    assert page.get_by_role('link',name='Open Venmo').is_visible()
+    assert page.locator('[data-member-action=export],[data-member-form=payment]').count()==0
+    assert page.locator('[data-member-form=redeem]').is_visible()
+    assert 'unlock-key-and-lock.webp' in page.evaluate('getComputedStyle(document.body,"::before").backgroundImage')
+    page.route('https://www.paypal.com/sdk/js?*',lambda r:r.fulfill(content_type='text/javascript',body="window.spiritualPayPal={FUNDING:{CARD:'card'},Buttons:opts=>{if(opts.fundingSource!=='card')throw Error('Wrong funding type');return {isEligible:()=>false,render:()=>{throw Error('Ineligible card button rendered')}}}}"))
+    page.get_by_role('button',name='Checkout',exact=True).click()
+    page.get_by_text('Debit or credit card checkout is unavailable for this purchase.',exact=False).wait_for()
     switches=['STRIPE_CHECKOUT_ENABLED','PAYPAL_API_ENABLED','PAYPAL_SUBSCRIPTIONS_ENABLED']
     for switch in switches:os.environ[switch]='false'
     page.reload(wait_until='networkidle')
     assert page.locator('[data-member-action=stripe],[data-member-action^=paypal-api]').count()==0
+    assert page.locator('[data-member-form=redeem]').is_visible()
+    page.get_by_role('link',name='My account').click()
+    page.get_by_text('Pay with Cash App or Venmo',exact=True).click()
     page.get_by_role('button',name='Cash App',exact=True).click()
-    assert page.locator('[data-member-form=payment]').count()==1
+    assert page.get_by_role('link',name='Open Cash App').is_visible()
+    page.get_by_role('button',name='Venmo',exact=True).click()
+    assert page.get_by_role('link',name='Open Venmo').is_visible()
     for switch in switches:os.environ[switch]='true'
+    page.goto(base+'/#checkout',wait_until='networkidle')
     page.reload(wait_until='networkidle')
     # Preserve existing Stripe payment verification without advertising new Stripe checkout.
     context=page.evaluate("""async()=>{const response=await fetch('/api/account/stripe/context',{method:'POST',headers:{'Content-Type':'application/json',...Membership.headers()},body:'{}'});if(!response.ok)throw Error('Fixture checkout context failed');return response.json()}""")
@@ -141,14 +152,14 @@ def main():
      objects['/v1/billing/subscriptions/I-BROWSER']={'id':'I-BROWSER','custom_id':data['custom_id'],'plan_id':data['plan_id'],'create_time':datetime.now(timezone.utc).isoformat(),'status':'ACTIVE'}
      return 'I-BROWSER'
     page.expose_function('recordPaypalFixture',created)
-    sdk="window.spiritualPayPal={Buttons:opts=>({render:target=>{const b=document.createElement('button');b.textContent='Fixture PayPal approve';b.onclick=async()=>{const id=await opts.createSubscription({}, {subscription:{create:window.recordPaypalFixture}});await opts.onApprove({subscriptionID:id})};target.append(b)}})}"
+    sdk="window.spiritualPayPal={FUNDING:{CARD:'card'},Buttons:opts=>({isEligible:()=>opts.fundingSource==='card',render:target=>{const b=document.createElement('button');b.textContent='Fixture PayPal approve';b.onclick=async()=>{const id=await opts.createSubscription({}, {subscription:{create:window.recordPaypalFixture}});await opts.onApprove({subscriptionID:id})};target.append(b)}})}"
     page.route('https://www.paypal.com/sdk/js?*',lambda r:r.fulfill(content_type='text/javascript',body=sdk))
     page.locator('[data-member-plan][value=year]').check()
     page.locator('[data-member-action="paypal-api:year"]').click()
     page.wait_for_selector('#membership-paypal-button')
     assert page.evaluate("document.activeElement.id==='membership-paypal-button'")
     page.get_by_role('button',name='Fixture PayPal approve').click()
-    page.wait_for_function('document.body.innerText.includes("PayPal approval received")')
+    page.wait_for_function('document.body.innerText.includes("Payment approval received")')
     assert objects['/v1/billing/subscriptions/I-BROWSER']['plan_id']==o.PAYPAL_PLANS['year']
     assert not page.evaluate('Membership.user.active')
     event={'event_type':'PAYMENT.SALE.COMPLETED','resource':{'id':'BROWSER123','billing_agreement_id':'I-BROWSER','state':'completed','create_time':datetime.now(timezone.utc).isoformat(),'amount':{'total':'45.00','currency':'USD'}}}
