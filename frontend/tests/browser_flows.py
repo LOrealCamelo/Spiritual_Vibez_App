@@ -225,8 +225,16 @@ def exercise(base_url, screenshots):
   page.screenshot(path=str(screenshots/'web/desktop/tarot-reading.png'))
   page.locator('[data-action="interpret"]').click();page.wait_for_function('Boolean(state.reading)');page.locator('.complete-reading-share [data-action="content-journal"]').click();assert page.evaluate('JSON.parse(localStorage.getItem("sv_private_journal")).at(-1).text.includes(state.reading)')
   page.evaluate('transition("journal")');page.get_by_role('button',name="Today's Journal",exact=True).click();page.locator('#journal-text').fill('Connected flow verification');page.locator('[data-action="save-note"]').click();assert 'Connected flow verification' in page.locator('main').inner_text()
+  page.get_by_role('button',name='New page',exact=True).click()
+  paper=page.locator('canvas.journal-ink')
+  paper.evaluate('(canvas)=>canvas.scrollIntoView({block:"center"})')
+  paper.click(position={'x':60,'y':70})
+  page.get_by_role('button',name='Save reflection',exact=True).click()
+  assert page.evaluate('JSON.parse(localStorage.getItem("sv_private_journal")).at(-1).strokes.length')==1
   page.reload(wait_until='networkidle');page.wait_for_function('state.online===true')
   assert 'Connected flow verification' in page.locator('main').inner_text()
+  page.get_by_role('button',name='Open handwritten page',exact=True).click()
+  assert page.get_by_role('button',name='Undo',exact=True).is_enabled()
   page.get_by_role('button',name='Mood Check-In',exact=True).click();page.get_by_role('button',name='Log mood 😊').click();assert 'Latest check-in' in page.locator('main').inner_text()
   page.evaluate('transition("cosmos")');page.wait_for_function('state.transit!==null&&!skyUI.loading')
   assert page.evaluate('state.transit.planets.length')==10
@@ -271,7 +279,7 @@ def exercise(base_url, screenshots):
      assert page.locator('.home-room-scene').evaluate('(n)=>getComputedStyle(n).backgroundImage.includes("optimized/home-mystic-room-arabic.webp")'),(label,name,'room backdrop')
      assert page.locator('.mystic-tarot-art').count()==1,(label,name,'new tarot artwork')
     else:
-     backdrop={'cosmos':'cosmos-northern-lights.webp','explore':'explore-crystal-garden.webp'}.get(name,'cosmos-night-sky.png')
+     backdrop={'cosmos':'cosmos-northern-lights.webp','explore':'explore-crystal-garden.webp'}.get(name,'scenes/'+name+'.webp')
      assert page.evaluate('(file)=>getComputedStyle(document.body,"::before").backgroundImage.includes(file)',backdrop),(label,name,'scenic backdrop')
     if name not in ['cosmos','home']:assert page.locator('.fresh-panel').count()>0,(label,name)
     assert_clear_surfaces(page)
@@ -287,10 +295,14 @@ def exercise(base_url, screenshots):
      assert page.locator('.explore-card').count()==19
      assert page.locator('.explore-card .panel-illustration img').count()==19
      assert page.locator('.tooltile .emoji,.explore-card .emoji').count()==0
-     for tool in ['natal','moon','bazi','houses','asteroids','astro','calendar','life','numbers','love','sound','rituals','cycle','shadow','runes','pendulum','oracle','store']:
+     scenes=set()
+     for tool in page.evaluate('allTools.map(([id])=>id)'):
       page.locator('[data-action="tool:'+tool+'"]').click();assert page.evaluate('state.tool')==tool
-      if tool=='natal':
-       assert page.evaluate('getComputedStyle(document.body,"::before").backgroundImage.includes("natal-observatory.webp")')
+      scene=page.evaluate(r'''()=>[document.querySelector('main'),document.body].map(node=>getComputedStyle(node).backgroundImage)
+       .concat(getComputedStyle(document.body,'::before').backgroundImage)
+       .map(value=>value.match(/url\("([^"]+)"\)/)?.[1]).find(Boolean)''')
+      assert scene and 'cosmos-night-sky.png' not in scene and scene not in scenes,(tool,scene)
+      scenes.add(scene)
       page.get_by_role('button',name='← All features',exact=True).click()
     if name=='spreads':
      assert page.locator('.listbutton .glyph').count()==0

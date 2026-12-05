@@ -258,10 +258,14 @@ function renderResult(o){let s='';if(o.oracle_response)s='<p>'+e(o.oracle_respon
 function journalPage(){let saved=[],moods=[];try{saved=JSON.parse((typeof Membership!=='undefined'?Membership.storage:localStorage).getItem('sv_private_journal')||'[]');moods=JSON.parse((typeof Membership!=='undefined'?Membership.storage:localStorage).getItem('sv_moods')||'[]')}catch{}
  let out=artHeader('journal_header','My Journal — reflect, track your journey and explore more spiritual tools');
  out+=artButton('journal_today',"Today's Journal",'journal-entry');
- if(state.journalView==='entry')out+='<div class="glass" id="journal-entry"><h3>Today’s reflection</h3><label class="field">Your thoughts<textarea id="journal-text" placeholder="What came up for you today?"></textarea></label><p>'+btn('Save reflection','save-note')+'</p></div>';
+ if(['home','entry'].includes(state.journalView))out+=JournalNotebook.markup();
  out+='<div class="art-grid">'+artButton('journal_saved_readings','Saved Readings','journal-saved')+artButton('journal_mood_checkin','Mood Check-In','journal-mood')+artButton('journal_moon_phase','Moon Phase','nav:cosmos')+artButton('journal_numerology','Numerology','tool:numbers')+'</div>'+artButton('journal_rituals','Ritual Finder','tool:rituals');
  if(state.journalView==='mood')out+='<div class="glass"><h3>How are you feeling?</h3><div class="mood-options">'+['😊','🥰','😐','😔','😴'].map(m=>'<button data-action="save-mood" data-mood="'+m+'" aria-label="Log mood '+m+'">'+m+'</button>').join('')+'</div>'+(moods[0]?'<p>Latest check-in: '+e(moods[0].mood)+' · '+e(moods[0].date)+'</p>':'')+'</div>';
- if(state.journalView==='saved'||saved.length)out+='<div class="glass" id="saved-reflections"><h3>Saved reflections & readings</h3>'+(saved.length?saved.slice().reverse().map(x=>'<p><b>'+e(x.title)+'</b> <small> · '+e(x.date)+'</small><br>'+e(x.text)+'</p>').join(''):notice('No saved reflections yet.'))+'</div>';
+ if(state.journalView==='saved'||saved.length)out+='<div class="glass" id="saved-reflections"><h3>Saved reflections & readings</h3>'+
+  (saved.length?saved.slice().reverse().map(entry=>'<article class="journal-saved-entry"><p><b>'+e(entry.title)+'</b> <small> · '+e(entry.date)+'</small>'+
+   (entry.text?'<br>'+e(entry.text):'')+'</p>'+
+   (entry.id&&Array.isArray(entry.strokes)?btn(entry.strokes.length?'Open handwritten page':'Open notebook page','journal-open','',
+    'data-page-id="'+e(entry.id)+'"'):'')+'</article>').join(''):notice('No saved reflections yet.'))+'</div>';
  return out+notice('Your reflections are saved in this browser. Clearing site data removes them; entries do not sync between devices.');
 }
 function dailyCard(){if(state.cards.length){const card=state.cards[Math.floor(Math.random()*state.cards.length)];state.cardDetail=card;state.learningModule='all';transition('learn');document.querySelector('#selected-card')?.scrollIntoView({behavior:'smooth'});}}
@@ -273,7 +277,7 @@ function render(){
  const dock=menu.map(([id,icon,label])=>'<button class="'+(state.page===id?'current':'')+'" data-action="nav:'+id+'"><span>'+navIcon(id)+'</span>'+label+'</button>').join('');
  const pageContent={home,spreads:spreadsPage,learn:learningPage,cosmos:cosmosPage,explore:explorePage,journal:journalPage,sales:()=>Membership.page('sales'),register:()=>Membership.page('register'),login:()=>Membership.page('login'),checkout:()=>Membership.page('checkout'),account:()=>Membership.page('account')}[state.page]||home;
  $('#app').innerHTML=clearGlassFilter()+'<header class="topbar"><div class="topbar__inner"><div class="header-identity"><a href="#home" class="brand portrait-brand" aria-label="Spiritual Vibz Home"><img src="'+optimizedAsset('assets/cartoon_me_transparent1.png',240)+'" width="1254" height="1254" alt="Your tarot guide, shown from her headphones down to her hips."></a></div><nav class="nav" aria-label="Primary">'+nav+'</nav><div class="top-actions">'+(state.page==='home'?'':'<button class="membership-account-button" data-member-action="open">Account</button>')+'<button aria-label="Explore" data-action="nav:explore">'+navIcon('explore')+'<span class="feature-label">Explore</span></button></div></div></header><main class="container '+(state.page==='home'?'':'main-page')+'">'+(['spreads','learn','journal'].includes(state.page)?'<div class="art-page">'+(typeof Membership!=='undefined'&&Membership.blocked()?Membership.screen():pageContent())+'</div>':(typeof Membership!=='undefined'&&Membership.blocked()&&!['home','sales','register','login','checkout','account'].includes(state.page)?Membership.screen():pageContent()))+'</main><footer class="footer"><img class="creator-logo" src="'+optimizedAsset('assets/neurospicy-mystic-logo.png',400)+'" alt="NeuroSpicy Mystic" loading="lazy" decoding="async"></footer><nav class="bottomdock" aria-label="Mobile navigation">'+dock+'</nav>';
- if(document.body){Membership.mountPayments();installContentActions();RuneCasting.sync();window.requestAnimationFrame(syncHomeLayout);document.fonts?.ready.then(syncHomeLayout)}
+ if(document.body){Membership.mountPayments();installContentActions();RuneCasting.sync();if(state.page==='journal')JournalNotebook.mount();window.requestAnimationFrame(syncHomeLayout);document.fonts?.ready.then(syncHomeLayout)}
  if((typeof Membership==='undefined'||!Membership.blocked())&&['natal','moon','asteroids','astro'].includes(state.tool)){loadBirthDropdowns();if(!['moon','astro'].includes(state.tool))loadCurrentBirthSky();if(state.tool==='asteroids')loadAsteroidCatalog()}
 }
 function syncHomeLayout(){
@@ -337,6 +341,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ac
  if(a==='learn-module'){state.learningModule=b.dataset.module;state.filter=['all','reversed'].includes(b.dataset.module)?'all':b.dataset.module;state.cardDetail=null;return render()}
  if(a==='learn-back'){state.learningModule=null;state.cardDetail=null;return render()}
  if(a==='journal-entry'){state.journalView='entry';render();document.querySelector('#journal-entry')?.scrollIntoView({block:'center'});return}
+ if(a==='journal-open')return JournalNotebook.open(b.dataset.pageId);
  if(a==='journal-saved'){state.journalView='saved';render();document.querySelector('#saved-reflections')?.scrollIntoView({block:'center'});return}
  if(a==='journal-mood'){state.journalView='mood';return render()}
  if(a==='save-mood'){let moods=[];try{moods=JSON.parse((typeof Membership!=='undefined'?Membership.storage:localStorage).getItem('sv_moods')||'[]')}catch{}moods.unshift({mood:b.dataset.mood,date:new Date().toLocaleDateString()});(typeof Membership!=='undefined'?Membership.storage:localStorage).setItem('sv_moods',JSON.stringify(moods.slice(0,100)));return render()}
@@ -359,7 +364,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ac
  if(a==='tool-back')return transition('explore')
  if(a==='tool-run')return runTool()
  if(a==='share-result')return previewContentShare(currentContent())
- if(a==='save-note'){const t=val('journal-text').trim();if(!t)return alert('Write your reflection first.');save('Journal reflection',t);return render()}
+ if(a==='save-note')return JournalNotebook.save();
  if(a==='audio-play')return startAudio();if(a==='audio-stop')return stopAudio();});
 document.addEventListener('toggle',ev=>{if(ev.target.matches?.('.spread-search'))state.searchOpen=ev.target.open},true);
 document.addEventListener('input',ev=>{if(ev.target.id==='birth-date'&&['life','numbers'].includes(state.tool))state.numerologyDate=ev.target.value;if(ev.target.id==='spread-search'){state.searchOpen=$('.spread-search')?.open||false;state.search=ev.target.value;const pos=ev.target.selectionStart;render();const inp=$('#spread-search');inp?.focus();inp?.setSelectionRange(pos,pos)}});

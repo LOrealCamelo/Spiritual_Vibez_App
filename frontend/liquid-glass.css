@@ -42,6 +42,34 @@ body[data-page="explore"][data-tool="natal"]:before{
  background-image:linear-gradient(115deg,#21123d40,#1518461a),url('assets/natal-observatory.webp');
  background-position:center;
 }
+body[data-page="spreads"]{--page-scene:url('assets/scenes/spreads.webp')}
+body[data-page="learn"]{--page-scene:url('assets/scenes/learn.webp')}
+body[data-page="journal"]{--page-scene:url('assets/scenes/journal.webp')}
+body[data-page="explore"][data-tool="moon"]{--page-scene:url('assets/scenes/moon.webp')}
+body[data-page="explore"][data-tool="bazi"]{--page-scene:url('assets/scenes/bazi.webp')}
+body[data-page="explore"][data-tool="houses"]{--page-scene:url('assets/scenes/houses.webp')}
+body[data-page="explore"][data-tool="asteroids"]{--page-scene:url('assets/scenes/asteroids.webp')}
+body[data-page="explore"][data-tool="astro"]{--page-scene:url('assets/scenes/astro.webp')}
+body[data-page="explore"][data-tool="calendar"]{--page-scene:url('assets/scenes/calendar.webp')}
+body[data-page="explore"][data-tool="metadata"]{--page-scene:url('assets/scenes/metadata.webp')}
+body[data-page="explore"][data-tool="life"]{--page-scene:url('assets/scenes/life.webp')}
+body[data-page="explore"][data-tool="numbers"]{--page-scene:url('assets/scenes/numbers.webp')}
+body[data-page="explore"][data-tool="rituals"]{--page-scene:url('assets/scenes/rituals.webp')}
+body[data-page="explore"][data-tool="cycle"]{--page-scene:url('assets/scenes/cycle.webp')}
+body[data-page="explore"][data-tool="shadow"]{--page-scene:url('assets/scenes/shadow.webp')}
+body[data-page="explore"][data-tool="runes"]{--page-scene:url('assets/scenes/runes.webp')}
+body[data-page="explore"][data-tool="pendulum"]{--page-scene:url('assets/scenes/pendulum.webp')}
+body[data-page="explore"][data-tool="oracle"]{--page-scene:url('assets/scenes/oracle.webp')}
+body[data-page="explore"][data-tool="store"]{--page-scene:url('assets/scenes/store.webp')}
+body:is([data-page="spreads"],[data-page="learn"],[data-page="journal"]):before,
+body[data-page="explore"][data-tool]:not([data-tool=""],[data-tool="natal"],[data-tool="love"],[data-tool="sound"]):before{
+ background-image:linear-gradient(128deg,#23103980,#22113955),var(--page-scene);
+ background-position:var(--page-scene-position,center);
+}
+body[data-page="journal"]:before{background-image:linear-gradient(#421b4d21,#29143b4d),var(--page-scene)}
+body[data-page="explore"] .tool-heading :is(.page-title,.page-desc,.kicker){
+ text-shadow:0 1px 2px #231034,0 0 5px #231034cc;
+}
 body[data-page="explore"][data-tool=""] :is(.page-title,.page-desc,.kicker,.tool-group h2,.panel-title,.panel-description,.panel-meta,.panel-progress),
 body[data-page="explore"][data-tool="natal"] .natal-tool-heading :is(.page-title,.page-desc,.kicker){
  text-shadow:0 1px 2px #231034,0 0 5px #231034cc;
@@ -66,6 +94,9 @@ body[data-page="explore"][data-tool="natal"] .birth-input-layout>.glass{
 @media(max-width:750px){
  body[data-page="explore"][data-tool=""]:before{background-position:65% center}
  body[data-page="explore"][data-tool="natal"]:before{background-position:84% center}
+ body[data-page="journal"]{--page-scene-position:16% center}
+ body[data-page="explore"][data-tool="astro"]{--page-scene-position:25% center}
+ body[data-page="explore"][data-tool="pendulum"]{--page-scene-position:82% center}
 }
 @media print{body:before,body[data-page="cosmos"]:before{display:none}body{background:white!important}.birth-report{background:white!important;color:#222!important}}
 .natal-tool-heading .page-title{font-size:clamp(40px,4.2vw,62px);line-height:1.2;text-shadow:none}
