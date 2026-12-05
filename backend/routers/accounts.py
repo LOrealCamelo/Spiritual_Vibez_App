@@ -88,7 +88,7 @@ def config():
     return {'accounts_configured': configured, 'owner_ready': owner_ready, ** {'required': m.enabled(), 'price_cents': 599, 'plans': list(m.PLANS.values()), 'currency': 'USD', 'renewal': 'paypal' if paypal.enabled() else 'manual', 'paypal_enabled': paypal.enabled(), 'trial_hours': 0, **online.public_config(),
             'cashapp': 'https://cash.app/$lvcenterprise', 'venmo': 'https://venmo.com/lvcenterprise',
             'support_email': os.getenv('MEMBERSHIP_SUPPORT_EMAIL', ''),
-            'password_reset_email': bool(os.getenv('SMTP_HOST'))}}
+            'password_reset_email': bool(os.getenv('SMTP_HOST')), 'gift_plans': list(m.PLANS)}}
 
 
 @router.post('/register')
@@ -222,10 +222,7 @@ def redeem(body: CodeInput, request: Request, account=Depends(user)):
         if not code:
             raise HTTPException(400, 'This gift code is invalid, expired, revoked or already used.')
         db.execute('UPDATE gifts SET redeemed_by=?,redeemed=? WHERE hash=?', (account['id'], m.now(), code['hash']))
-        if code['kind'] == 'lifetime':
-            db.execute('UPDATE members SET lifetime=1 WHERE id=?', (account['id'],))
-        else:
-            m.grant_month(db, account['id'])
+        m.grant_plan(db, account['id'], code['kind'])
         m.audit(db, account['id'], 'gift-redeemed', code['hash'][:12])
     return {'message': 'Your gift membership is active. No automatic charges will occur.'}
 
@@ -264,8 +261,8 @@ def review(payment_id: int, body: ReviewInput, account=Depends(admin)):
 
 @router.post('/admin/gifts')
 def gift(body: GiftInput, account=Depends(admin)):
-    if body.kind not in ['month', 'lifetime']:
-        raise HTTPException(422, 'Choose month or lifetime.')
+    if body.kind not in m.PLANS:
+        raise HTTPException(422, 'Choose one month, one year, or lifetime access.')
     code = 'SV-' + m.secrets.token_hex(16).upper()
     with m.database() as db:
         db.execute('INSERT INTO gifts(hash,kind,created,created_by,expires) VALUES(?,?,?,?,?)',

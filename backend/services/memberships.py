@@ -192,12 +192,6 @@ def audit(db, actor, action, target):
     db.execute('INSERT INTO audit(actor,action,target,created) VALUES(?,?,?,?)', (actor, action, str(target), now()))
 
 
-def grant_month(db, user_id):
-    row = db.execute('SELECT * FROM members WHERE id=?', (user_id,)).fetchone()
-    expiry = public_user(row, db)['expires']
-    db.execute('UPDATE members SET expires=? WHERE id=?', (month_after(max(now(), expiry)), user_id))
-
-
 def create_reset(db, user_id):
     token = secrets.token_urlsafe(32)
     db.execute('DELETE FROM resets WHERE user_id=?', (user_id,))

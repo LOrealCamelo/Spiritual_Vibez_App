@@ -72,8 +72,8 @@ The disk instructions below are the alternative SQLite deployment option.
    `/api/tarot/cards` returns 401; an unpaid account returns 403; a verified/gifted
    account succeeds. The public homepage, health and account entry points remain
    available. Never enable this flag against incomplete/ephemeral storage.
-6. Verify register/login/logout/recovery, paid access, one-month/lifetime gifts,
-   duplicate receipt rejection, expiration, data export and owner recovery before
+6. Verify register/login/logout/recovery, paid access, one-month, one-year and
+   lifetime gifts, duplicate receipt rejection, expiration, data export and owner recovery before
    accepting real payments. Confirm HTTPS, Authorization CORS preflights from the
    actual Netlify/custom origin, browser storage behavior and phone layouts.
 
@@ -183,12 +183,13 @@ code or Netlify's public frontend build variables.
 
 Generate a **new unique gift code for every recipient**:
 
-- Choose one calendar month or lifetime access.
+- Choose one calendar month, one calendar year or lifetime access.
 - Choose the redemption window (default 30 days, configurable up to 365).
 - Copy the secret immediately and deliver it privately. Only its hash is stored;
   it cannot be retrieved later. Unused codes can be revoked.
 - Each code is consumed atomically once, even if two accounts submit it at the
-  same time. Redemption extends a monthly account or grants lifetime access.
+  same time. A timed gift adds its duration to any access the recipient already
+  has. A lifetime gift grants access without expiration.
 - A lifetime grant has no membership expiration; its unused code can still expire.
 - Gifts never enroll the customer in automatic billing.
 
