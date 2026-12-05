@@ -17,6 +17,7 @@ def exercise(base, screenshots):
    form=page.locator('[data-member-form="login"]');form.locator('[name="email"]').fill(email);form.locator('[name="password"]').fill('cloud garden test password 88');form.get_by_role('button',name='Log in',exact=True).click();page.wait_for_function("Membership.user && !document.querySelector('[data-member-form=login]')")
   login(owner,'owner@example.test')
   assert owner.get_by_role('heading',name='Owner dashboard').count()==1
+  assert owner.locator('[data-member-form="gift"] select option').all_text_contents()==['1 month access','1 year access','Lifetime access']
   customer=browser.new_context(viewport={'width':390,'height':844}).new_page()
   customer.on('pageerror',lambda error:errors.append(str(error)))
   customer.goto(base+'/#checkout',wait_until='networkidle')
@@ -95,7 +96,7 @@ def exercise(base, screenshots):
   customer.get_by_role('button',name='Account',exact=True).click();login(customer,'buyer@example.test')
   assert 'Keep this safe' in customer.evaluate('Membership.storage.getItem("sv_private_journal")')
   form=owner.locator('[data-member-form="gift"]')
-  form.locator('[name="kind"]').select_option('month')
+  form.locator('[name="kind"]').select_option('year')
   form.get_by_role('button',name='Generate new gift code').click()
   owner.wait_for_function('(old)=>document.querySelector(".membership-secret")?.textContent!==old',arg=code)
   guest_code=owner.locator('.membership-secret').inner_text()
@@ -111,6 +112,7 @@ def exercise(base, screenshots):
   form=guest.locator('[data-member-form="redeem"]');form.locator('[name="code"]').fill(guest_code)
   form.get_by_role('button',name='Redeem code').click()
   guest.wait_for_function('Membership.user.active===true')
+  assert guest.evaluate('!Membership.user.lifetime && Membership.user.expires * 1000 - Date.now() >= 364 * 86400000')
   guest.get_by_role('link',name='Open your tools').click()
   assert guest.locator('body').get_attribute('data-page')=='explore'
   guest.close()
@@ -130,7 +132,7 @@ def exercise(base, screenshots):
   assert '$26.88' in customer.locator('.membership-sales').inner_text()
   assert not errors,errors
   browser.close()
-  print('PASS: inline Cash App signup, all three one-time plans on checkout, Venmo, exact-price owner approval, yearly extension, lifetime access, gifts, private saves, logout and responsive paid tools.')
+  print('PASS: inline Cash App signup, all three one-time plans on checkout, Venmo, exact-price owner approval, yearly extension, lifetime access, yearly gift redemption, private saves, logout and responsive paid tools.')
 
 
 if __name__=='__main__':

@@ -50,6 +50,7 @@ def test_gate_rejects_anonymous_and_unpaid_and_prevents_privilege_escalation(set
     assert config['price_cents'] == 599 and config['renewal'] == 'manual'
     assert config['cashapp'] == 'https://cash.app/$lvcenterprise'
     assert config['venmo'] == 'https://venmo.com/lvcenterprise'
+    assert config['gift_plans'] == ['month', 'year', 'lifetime']
 
 
 def test_payment_claim_does_not_unlock_and_owner_approval_is_idempotent(setup):
@@ -71,17 +72,27 @@ def test_payment_claim_does_not_unlock_and_owner_approval_is_idempotent(setup):
     assert not client.get('/api/account/me', headers=other).json()['active']
 
 
-@pytest.mark.parametrize('kind', ['month', 'lifetime'])
+@pytest.mark.parametrize('kind', ['month', 'year', 'lifetime'])
 def test_single_use_gifts_are_unique_and_cannot_be_redeemed_twice(setup, kind):
     client, owner = setup
     a, b = signup(client), signup(client, 'other@example.test')
+    existing_expiry = m.now() + 7 * 86400
+    with m.database() as db:
+        db.execute('UPDATE members SET expires=? WHERE email=?', (existing_expiry, 'customer@example.test'))
     code = gift(client, owner, kind)
-    assert gift(client, owner, kind) != code
+    next_code = gift(client, owner, kind)
+    assert next_code != code
     assert client.post('/api/account/redeem', headers=a, json={'code': code.lower()}).status_code == 200
     assert client.post('/api/account/redeem', headers=b, json={'code': code}).status_code == 400
     account = client.get('/api/account/me', headers=a).json()
     assert account['active']
     assert bool(account['lifetime']) == (kind == 'lifetime')
+    if kind == 'month':
+        assert account['expires'] == m.month_after(existing_expiry)
+    if kind == 'year':
+        assert account['expires'] == m.year_after(existing_expiry)
+    assert client.post('/api/account/redeem', headers=b, json={'code': next_code}).status_code == 200
+    assert client.get('/api/account/me', headers=b).json()['active']
     with m.database() as db:
         assert db.execute('SELECT hash FROM gifts WHERE redeemed_by IS NOT NULL').fetchone()['hash'] != code
 
