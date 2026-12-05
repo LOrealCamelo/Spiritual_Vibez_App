@@ -230,6 +230,8 @@ def exercise(base_url, screenshots):
   page.get_by_role('button',name='Mood Check-In',exact=True).click();page.get_by_role('button',name='Log mood 😊').click();assert 'Latest check-in' in page.locator('main').inner_text()
   page.evaluate('transition("cosmos")');page.wait_for_function('state.transit!==null&&!skyUI.loading')
   assert page.evaluate('state.transit.planets.length')==10
+  assert page.locator('.cosmos-overview').evaluate('(panel)=>getComputedStyle(panel).display')=='grid'
+  assert page.get_by_role('region',name='Current planetary placements').locator('.cosmos-planet').count()==10
   page.wait_for_function('moonUI.data!==null&&!moonUI.loading')
   page.locator('.moon-calendar-disclosure').evaluate('(n)=>n.open=true')
   page.locator('#moon-month').fill('2026-11');page.locator('#moon-month').dispatch_event('change');page.wait_for_function('moonUI.data?.month===11&&!moonUI.loading')
