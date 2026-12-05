@@ -271,7 +271,7 @@ def exercise(base_url, screenshots):
      assert page.locator('.home-room-scene').evaluate('(n)=>getComputedStyle(n).backgroundImage.includes("optimized/home-mystic-room-arabic.webp")'),(label,name,'room backdrop')
      assert page.locator('.mystic-tarot-art').count()==1,(label,name,'new tarot artwork')
     else:
-     backdrop='cosmos-northern-lights.webp' if name=='cosmos' else 'cosmos-night-sky.png'
+     backdrop={'cosmos':'cosmos-northern-lights.webp','explore':'explore-crystal-garden.webp'}.get(name,'cosmos-night-sky.png')
      assert page.evaluate('(file)=>getComputedStyle(document.body,"::before").backgroundImage.includes(file)',backdrop),(label,name,'scenic backdrop')
     if name not in ['cosmos','home']:assert page.locator('.fresh-panel').count()>0,(label,name)
     assert_clear_surfaces(page)
@@ -289,6 +289,8 @@ def exercise(base_url, screenshots):
      assert page.locator('.tooltile .emoji,.explore-card .emoji').count()==0
      for tool in ['natal','moon','bazi','houses','asteroids','astro','calendar','life','numbers','love','sound','rituals','cycle','shadow','runes','pendulum','oracle','store']:
       page.locator('[data-action="tool:'+tool+'"]').click();assert page.evaluate('state.tool')==tool
+      if tool=='natal':
+       assert page.evaluate('getComputedStyle(document.body,"::before").backgroundImage.includes("natal-observatory.webp")')
       page.get_by_role('button',name='← All features',exact=True).click()
     if name=='spreads':
      assert page.locator('.listbutton .glyph').count()==0

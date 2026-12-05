@@ -34,6 +34,39 @@ body[data-page="cosmos"]:before{
  background-position:center;
 }
 @media(max-width:750px){body[data-page="cosmos"]:before{background-position:27% center}}
+body[data-page="explore"][data-tool=""]:before{
+ background-image:linear-gradient(115deg,#28103f52,#29113e26),url('assets/explore-crystal-garden.webp');
+ background-position:center;
+}
+body[data-page="explore"][data-tool="natal"]:before{
+ background-image:linear-gradient(115deg,#21123d40,#1518461a),url('assets/natal-observatory.webp');
+ background-position:center;
+}
+body[data-page="explore"][data-tool=""] :is(.page-title,.page-desc,.kicker,.tool-group h2,.panel-title,.panel-description,.panel-meta,.panel-progress),
+body[data-page="explore"][data-tool="natal"] .natal-tool-heading :is(.page-title,.page-desc,.kicker){
+ text-shadow:0 1px 2px #231034,0 0 5px #231034cc;
+}
+body[data-page="explore"][data-tool=""] .sv-explore-welcome{
+ max-width:640px;
+ margin:0 0 24px;
+ padding:16px 18px;
+ border:1px solid #edcde484;
+ border-radius:18px;
+ background:#2e174abd;
+ color:#fff9fe;
+}
+body[data-page="explore"][data-tool=""] .sv-explore-welcome p{margin:6px 0 0;line-height:1.55}
+body[data-page="explore"][data-tool=""] .tiles .explore-card{
+ background:linear-gradient(140deg,#2c123e4b,#180e3645);
+}
+body[data-page="explore"][data-tool="natal"] .birth-input-layout>.glass{
+ background:linear-gradient(145deg,#251940d9,#17132bcc);
+ border-color:#d8c4ed99;
+}
+@media(max-width:750px){
+ body[data-page="explore"][data-tool=""]:before{background-position:65% center}
+ body[data-page="explore"][data-tool="natal"]:before{background-position:84% center}
+}
 @media print{body:before,body[data-page="cosmos"]:before{display:none}body{background:white!important}.birth-report{background:white!important;color:#222!important}}
 .natal-tool-heading .page-title{font-size:clamp(40px,4.2vw,62px);line-height:1.2;text-shadow:none}
 .explore-card[data-tool="natal"] .panel-title{font-size:24px}
