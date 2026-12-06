@@ -103,17 +103,19 @@ async function loadMoonCalendar(force=false){
 function changeMoonMonth(step){const [y,m]=moonUI.month.split('-').map(Number);const date=new Date(Date.UTC(y,m-1+step,1));const value=date.toISOString().slice(0,7);if(value<'1900-01'||value>'2100-12')return;moonUI.month=value;moonUI.pinned=true;moonUI.selectedDate='';loadMoonCalendar();}
 function dailySkyPage(){const d=state.transit;
  const today=new Date().toLocaleDateString(undefined,{timeZone:skyUI.timezone,dateStyle:'full'});
+ const view=d?(state.cosmosView||'today'):'today';
  let out='<div class="cosmos-page">'+heading('Cosmos & Transits 🌙','The current Moon phase, Moon sign and planetary positions.');
- out+='<section class="cosmos-overview" aria-labelledby="cosmos-today-title"><div class="cosmos-today">'+
+ if(d)out+=pageChoices('Cosmos sections','cosmos-view',view,[['today','Today’s sky'],['planets','Planets'],['calendar','Moon calendar']]);
+ out+='<section class="cosmos-overview section-content" '+(view==='today'?'':'hidden')+
+  ' aria-labelledby="cosmos-today-title"><div class="cosmos-today">'+
   '<h2 id="cosmos-today-title">Daily Moon & Planetary Alignments</h2><p>Today: <b>'+e(today)+'</b></p>'+
   '<p>The sky updates automatically for your timezone.</p>'+
   btn(skyUI.loading?'Loading current sky…':'Refresh current sky','get-transit','',skyUI.loading?'disabled':'')+
   (skyUI.error?notice(skyUI.error,'error'):'')+'</div>';
  if(d)out+=cosmosMoon(d);
  out+='</section>';
- if(d)out+=cosmosPlacements(d.planets)+
-  '<details class="moon-calendar-disclosure" '+(moonUI.expanded?'open':'')+'>'+
-  '<summary>Explore the monthly Moon calendar</summary>'+moonCalendar()+'</details>';
+ if(d)out+='<div class="section-content" '+(view==='planets'?'':'hidden')+'>'+cosmosPlacements(d.planets)+'</div>'+
+  '<div class="cosmos-calendar section-content" '+(view==='calendar'?'':'hidden')+'>'+moonCalendar()+'</div>';
  return out+'<div class="cosmos-actions">'+btn('Create my birth chart','tool:natal')+' '+
   btn('Explore astrology tools','nav:explore','cream')+'</div></div>';
 }
@@ -183,5 +185,3 @@ function asteroidOptions(){const b=birthFormState;const items=[...asteroidUI.cat
  return '<fieldset class="asteroid-picker"><legend>Select asteroids (up to 10)</legend><p>Search the full NASA/JPL numbered-asteroid catalog by name or number. The four major asteroids are defaults, not the complete list.</p><div class="controls"><label class="field">Find an asteroid<input id="asteroid-query" type="search" value="'+e(asteroidUI.query)+'" placeholder="Try Eros, Psyche, Eris, or a catalog number"></label>'+btn(asteroidUI.loading?'Searching…':'Search asteroids','asteroid-search','cream',asteroidUI.loading?'disabled':'')+'</div><p>'+Number(asteroidUI.total).toLocaleString()+' catalog matches · '+b.asteroids.length+' / 10 selected</p><label class="field">Add an asteroid<select id="asteroid-add"><option value="">Choose from the catalog</option>'+items.map(a=>'<option value="'+a.id+'" '+(b.asteroids.includes(a.id)?'disabled':'')+'>'+e(a.name)+' ('+a.id+')'+(b.asteroids.includes(a.id)?' — selected':'')+'</option>').join('')+'</select></label><div class="chips">'+b.asteroids.map(id=>'<button class="chip" data-action="asteroid-remove" data-asteroid-id="'+id+'" aria-label="Remove '+e(asteroidUI.records[id]?.name||String(id))+'">'+e(asteroidUI.records[id]?.name||String(id))+' ×</button>').join('')+'</div><div class="controls">'+(asteroidUI.offset?btn('Previous 100','asteroid-prev','cream'):'')+(asteroidUI.more?btn('Next 100','asteroid-next','cream'):'')+selector('Sort dropdown','asteroid-sort',['group','name','number'],b.asteroidSort,{group:'Thematic groups',name:'Alphabetical',number:'Catalog number'})+selector('Asteroid aspects','asteroid-aspects',['major','hide'],b.aspectMode,{major:'Show major aspects',hide:'Hide aspects'})+'</div><p class="muted">Positions use NASA/JPL Horizons. Only target IDs and your UTC birth instant are sent to JPL; your name and birthplace are not.</p>'+(asteroidUI.error?notice(asteroidUI.error,'error'):'')+'</fieldset>';
 }
 function asteroidReport(o){return '<article class="glass asteroid-report birth-report"><h2>Asteroids in your natal chart</h2><p>'+e(o.location.label)+' · '+e(birthLocalLabel(o))+'<br>'+e(o.zodiac_label)+' · '+e(houseLabels[o.house_system])+' houses</p><div class="chart-wheel">'+o.wheel_svg+'</div><h2>Your selected asteroids</h2><div class="reference-grid">'+o.asteroids.map(a=>'<section class="glass"><h3>'+e(a.glyph+' '+a.name)+'</h3><p><b>'+symbolicPosition(a)+' · House '+a.house+' · '+e(a.motion)+'</b></p>'+a.paragraphs.map(p=>'<p>'+e(p)+'</p>').join('')+'</section>').join('')+'</div>'+(o.aspect_mode==='major'?'<h2>Major asteroid aspects</h2>'+(o.asteroid_aspects.length?o.asteroid_aspects.map(a=>'<section class="glass"><h3>'+aspectLine(a)+'</h3><p>'+e(a.description)+'</p></section>').join(''):'<p>No major aspects within the selected orbs.</p>'):'')+'<p>'+e(o.ephemeris_source)+'</p><p>'+e(o.ephemeris_note)+'</p><a class="btn" href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener noreferrer">Ephemeris source</a> '+btn('Print / save asteroid report','print-chart','cream')+'</article>'}
-
-document.addEventListener('toggle',event=>{if(event.target.matches?.('.moon-calendar-disclosure'))moonUI.expanded=event.target.open},true);

@@ -69,6 +69,10 @@ def exercise(base_url, screenshots):
    page.locator('[data-action="select-spread"][data-id="'+spread_id+'"]').first.click()
    assert page.evaluate('state.selected.id')==spread_id,(title,spread_id)
    page.get_by_role('button',name='← All spreads',exact=True).click()
+  page.get_by_role('group',name='Spread library pages').get_by_role('button',name='Next →').click()
+  assert page.locator('#spread-results .listbutton').count()==6
+  assert 'Page 2' in page.locator('#spread-results [role=status]').inner_text()
+  page.get_by_role('group',name='Spread library pages').get_by_role('button',name='← Previous').click()
   page.evaluate('transition("spreads")');page.get_by_role('button',name='Filter by Career',exact=True).click()
   assert page.locator('[data-action="vibe"][data-vibe="Career"]').get_attribute('aria-pressed')=='true'
   assert page.locator('[data-action="select-spread"][data-id="career-shift"]').count()==1
@@ -95,6 +99,7 @@ def exercise(base_url, screenshots):
     requests.append(tool);continue
    if tool=='shadow':
     assert page.locator('.shadow-journey').count()==1
+    page.get_by_text('How to use this tool',exact=True).click()
     assert 'What is shadow work?' in page.locator('main').inner_text()
     requests.append(tool);continue
    if tool=='runes':
@@ -184,6 +189,8 @@ def exercise(base_url, screenshots):
     assert page.locator('#birth-hour optgroup').evaluate_all('(groups)=>groups.map(g=>g.children.length)')==[12,12]
     assert page.locator('#birth-minute option').count()==60
     pm=page.evaluate('state.result')
+    page.get_by_role('button',name='Details',exact=True).click()
+    assert not page.locator('.chart-wheel').is_visible()
     page.locator('#birth-hour').select_option('02 AM');page.locator('[data-action="tool-run"]').click()
     page.wait_for_function('state.result?.birth_utc==="1996-11-05T07:30:00+00:00"')
     am=page.evaluate('state.result')
@@ -191,6 +198,7 @@ def exercise(base_url, screenshots):
     assert am['placements'][1]['longitude']!=pm['placements'][1]['longitude']
     assert 'AM' in page.locator('.birth-report>p').inner_text()
     for choice,utc in [('12 AM','05:30'),('12 PM','17:30'),('02 PM','19:30')]:
+     page.get_by_role('button',name='Details',exact=True).click()
      page.locator('#birth-hour').select_option(choice);page.locator('[data-action="tool-run"]').click()
      page.wait_for_function('(utc)=>state.result?.birth_utc==="1996-11-05T"+utc+":00+00:00"',arg=utc)
     assert 'PM' in page.locator('.birth-report>p').inner_text()
@@ -204,6 +212,7 @@ def exercise(base_url, screenshots):
      page.locator('.chart-wheel').screenshot(path=str(screenshots/'web/desktop/birth-chart.png'))
      page.pdf(path=str(screenshots/'web/desktop/birth-chart-report.pdf'),format='A4',print_background=True,margin={'top':'12mm','bottom':'12mm','left':'12mm','right':'12mm'})
      page.get_by_role('link',name='Houses',exact=True).click();assert page.locator('#chart-houses').is_visible()
+     page.get_by_role('button',name='Details',exact=True).click()
      page.locator('#birth-rulership').select_option('traditional');page.locator('[data-action="tool-run"]').click();page.wait_for_function('state.result?.rulership==="traditional"')
      assert page.evaluate('state.result.houses[0].ruling_planet')=='Jupiter'
      before=page.evaluate('state.result.placements[0].longitude')
@@ -215,7 +224,13 @@ def exercise(base_url, screenshots):
   assert page.locator('[data-action="tool-run"]').count()==0
   # Cycle is intentionally local and sound is synthesized locally.
   page.evaluate('transition("explore","cycle")');page.locator('#period-date').fill('2026-10-22');page.locator('[data-action="tool-run"]').click();assert page.locator('.result').count()==1
-  page.evaluate('transition("learn")');page.get_by_role('button',name='Major Arcana',exact=True).click();page.locator('[data-action="card"]').first.click();assert page.locator('#selected-card').count()==1;assert page.locator('#selected-card img.tarot-image').count()==1
+  page.evaluate('transition("learn")');page.get_by_role('button',name='Major Arcana',exact=True).click()
+  first_card=page.locator('[data-action="card"]').first.get_attribute('data-card')
+  page.get_by_role('group',name='Tarot card pages').get_by_role('button',name='Next →').click()
+  assert page.locator('[data-action="card"]').count()==8
+  assert page.locator('[data-action="card"]').first.get_attribute('data-card')!=first_card
+  page.get_by_role('group',name='Tarot card pages').get_by_role('button',name='← Previous').click()
+  page.locator('[data-action="card"]').first.click();assert page.locator('#selected-card').count()==1;assert page.locator('#selected-card img.tarot-image').count()==1
   page.locator('[data-action="learn-back"]').click();page.get_by_role('button',name='Quiz Me',exact=True).click();page.wait_for_selector('[data-action="quiz-answer"]');correct=page.evaluate('state.quiz.correct_answer');page.get_by_role('button',name=correct,exact=True).click();assert page.locator('.ok').count()==1
   page.evaluate('transition("spreads")');page.get_by_role('button',name='Randomize a Spread',exact=True).click()
   for index in range(page.locator('.slot').count()):
@@ -224,7 +239,7 @@ def exercise(base_url, screenshots):
   page.locator('img.tarot-image').evaluate_all('(imgs)=>imgs.forEach(i=>i.loading="eager")');page.wait_for_function('Array.from(document.querySelectorAll(".slot img")).every(i=>i.complete&&i.naturalWidth>0)')
   page.screenshot(path=str(screenshots/'web/desktop/tarot-reading.png'))
   page.locator('[data-action="interpret"]').click();page.wait_for_function('Boolean(state.reading)');page.locator('.complete-reading-share [data-action="content-journal"]').click();assert page.evaluate('JSON.parse(localStorage.getItem("sv_private_journal")).at(-1).text.includes(state.reading)')
-  page.evaluate('transition("journal")');page.get_by_role('button',name="Today's Journal",exact=True).click();page.locator('#journal-text').fill('Connected flow verification');page.locator('[data-action="save-note"]').click();assert 'Connected flow verification' in page.locator('main').inner_text()
+  page.evaluate('transition("journal")');page.get_by_role('button',name="Today's Journal",exact=True).click();page.locator('#journal-text').fill('Connected flow verification');page.locator('[data-action="save-note"]').click();assert page.locator('#journal-text').input_value()=='Connected flow verification'
   page.get_by_role('button',name='New page',exact=True).click()
   paper=page.locator('canvas.journal-ink')
   paper.evaluate('(canvas)=>canvas.scrollIntoView({block:"center"})')
@@ -232,6 +247,8 @@ def exercise(base_url, screenshots):
   page.get_by_role('button',name='Save reflection',exact=True).click()
   assert page.evaluate('JSON.parse(localStorage.getItem("sv_private_journal")).at(-1).strokes.length')==1
   page.reload(wait_until='networkidle');page.wait_for_function('state.online===true')
+  page.get_by_role('button',name='Saved Readings',exact=True).click()
+  assert not page.locator('#journal-entry').is_visible()
   assert 'Connected flow verification' in page.locator('main').inner_text()
   page.get_by_role('button',name='Open handwritten page',exact=True).click()
   assert page.get_by_role('button',name='Undo',exact=True).is_enabled()
@@ -239,9 +256,11 @@ def exercise(base_url, screenshots):
   page.evaluate('transition("cosmos")');page.wait_for_function('state.transit!==null&&!skyUI.loading')
   assert page.evaluate('state.transit.planets.length')==10
   assert page.locator('.cosmos-overview').evaluate('(panel)=>getComputedStyle(panel).display')=='grid'
+  page.get_by_role('button',name='Planets',exact=True).click()
+  assert not page.locator('.cosmos-overview').is_visible()
   assert page.get_by_role('region',name='Current planetary placements').locator('.cosmos-planet').count()==10
   page.wait_for_function('moonUI.data!==null&&!moonUI.loading')
-  page.locator('.moon-calendar-disclosure').evaluate('(n)=>n.open=true')
+  page.get_by_role('button',name='Moon calendar',exact=True).click()
   page.locator('#moon-month').fill('2026-11');page.locator('#moon-month').dispatch_event('change');page.wait_for_function('moonUI.data?.month===11&&!moonUI.loading')
   assert page.locator('.moon-calendar-grid [data-action="moon-day"]').count()==30
   page.get_by_role('button',name='2026-11-09 New Moon',exact=True).click();page.wait_for_function('moonUI.selectedDate==="2026-11-09"&&!skyUI.loading')
@@ -250,7 +269,6 @@ def exercise(base_url, screenshots):
   assert page.locator('.moon-calendar-grid .moon-day-emoji svg').count()==30
   assert 'not established medical effects' in page.locator('.lunar-health-note').inner_text()
   assert 'At start of day' in page.locator('.lunar-daily-table').inner_text()
-  page.locator('.moon-calendar-disclosure').evaluate('(n)=>n.open=true')
   page.locator('#moon-calendar').screenshot(path=str(screenshots/'web/desktop/moon-calendar.png'))
   page.set_viewport_size({'width':390,'height':844});page.locator('#moon-calendar').scroll_into_view_if_needed()
   assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
@@ -261,6 +279,7 @@ def exercise(base_url, screenshots):
   page.get_by_role('button',name='Next month →',exact=True).click();page.wait_for_function('moonUI.data?.month===12&&!moonUI.loading');assert page.locator('.moon-calendar-grid [data-action="moon-day"]').count()==31
   page.get_by_role('button',name='← Previous month',exact=True).click();page.wait_for_function('moonUI.data?.month===11&&!moonUI.loading')
   assert page.locator('#sky-date,#sky-zodiac,#transit-sign').count()==0
+  page.get_by_role('button',name='Today’s sky',exact=True).click()
   page.locator('[data-action="get-transit"]').click()
   page.wait_for_function('state.transit?.date&&!skyUI.loading')
   assert page.evaluate('state.transit.date')==page.evaluate('new Date().toLocaleDateString("en-CA",{timeZone:skyUI.timezone})')
@@ -279,7 +298,7 @@ def exercise(base_url, screenshots):
      assert page.locator('.home-room-scene').evaluate('(n)=>getComputedStyle(n).backgroundImage.includes("optimized/home-mystic-room-arabic.webp")'),(label,name,'room backdrop')
      assert page.locator('.mystic-tarot-art').count()==1,(label,name,'new tarot artwork')
     else:
-     backdrop={'cosmos':'cosmos-northern-lights.webp','explore':'explore-crystal-garden.webp'}.get(name,'scenes/'+name+'.webp')
+     backdrop={'cosmos':'cosmos-northern-lights.webp','explore':'scenes/explore.webp'}.get(name,'scenes/'+name+'.webp')
      assert page.evaluate('(file)=>getComputedStyle(document.body,"::before").backgroundImage.includes(file)',backdrop),(label,name,'scenic backdrop')
     if name not in ['cosmos','home']:assert page.locator('.fresh-panel').count()>0,(label,name)
     assert_clear_surfaces(page)
@@ -296,7 +315,8 @@ def exercise(base_url, screenshots):
      assert page.locator('.explore-card .panel-illustration img').count()==19
      assert page.locator('.tooltile .emoji,.explore-card .emoji').count()==0
      scenes=set()
-     for tool in page.evaluate('allTools.map(([id])=>id)'):
+     for group,tool in page.evaluate('Object.entries(tools).flatMap(([group,items])=>items.map(([id])=>[group,id]))'):
+      page.get_by_role('group',name='Explore categories').get_by_role('button',name=group,exact=True).click()
       page.locator('[data-action="tool:'+tool+'"]').click();assert page.evaluate('state.tool')==tool
       scene=page.evaluate(r'''()=>[document.querySelector('main'),document.body].map(node=>getComputedStyle(node).backgroundImage)
        .concat(getComputedStyle(document.body,'::before').backgroundImage)

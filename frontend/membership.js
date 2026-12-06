@@ -153,7 +153,8 @@ const Membership=(()=>{
   if(message)html+='<p role="status">'+esc(message)+'</p>';
   if(!user){
    html+='<div class="membership-options">'+button('Log in','mode:login')+button('Sign up','mode:register')+button('Forgot password','mode:forgot')+button('Reset password','mode:reset')+'</div>';
-   if(mode==='register')html+='<p>Create an account to pay for access or redeem a code.</p>';
+   if(mode==='register')html+=route==='chat'?'<p>Create a free account to join the conversation.</p>':
+    '<p>Create an account to pay for access or redeem a code.</p>';
    html+=authForm();
   }else{
    html+='<p>Signed in as '+esc(user.email)+'</p><p>Access: <strong>'+(user.admin?'Administrator':user.lifetime?'Lifetime access':user.active?'Active until '+new Date(user.expires*1000).toLocaleDateString():'Not active')+'</strong></p>'+button('Log out','logout');
@@ -193,7 +194,7 @@ const Membership=(()=>{
  async function refresh(){user=await request('/me');}
  function accessDenied(status){if(status===403&&user)user.active=false;if(status===401){token='';user=null;try{sessionStorage.removeItem('sv_session')}catch{}cleanPrivateState();location.reload();}show();}
  async function loadAdmin(){[adminPayments,adminGifts,adminMembers]=await Promise.all([request('/admin/payments'),request('/admin/gifts'),request('/admin/members')]);}
- async function action(task){if(busy)return;busy=true;message='';document.querySelectorAll('.membership-panel').forEach(panel=>{panel.setAttribute('aria-busy','true');panel.querySelectorAll('button').forEach(control=>control.disabled=true)});try{await task()}catch(error){message=error.message}finally{busy=false;if(typeof render==='function')render();show()}}
+ async function action(task){if(busy)return;const chatSignIn=!!document.querySelector('[data-chat-auth]');busy=true;message='';document.querySelectorAll('.membership-panel').forEach(panel=>{panel.setAttribute('aria-busy','true');panel.querySelectorAll('button').forEach(control=>control.disabled=true)});try{await task()}catch(error){message=error.message}finally{busy=false;if(typeof render==='function')render();if(!chatSignIn||!user)show()}}
  document.addEventListener('keydown',event=>{
   const overlay=document.querySelector('#membership-overlay');if(!overlay)return;
   if(event.key==='Escape'){overlay.remove();document.querySelector('[data-member-action="open"]')?.focus();}
@@ -367,5 +368,5 @@ const Membership=(()=>{
    return card.render(target).then(()=>{if(target.isConnected)target.setAttribute('aria-busy','false');});
   }).catch(()=>endLoading('Card checkout could not load. Refresh the page to try again.'));
  }
- return {invitation,mountPayments,page,initialize,headers,blocked,screen,show,storage,accessDenied,get user(){return user},get required(){return config.required}};
+ return {invitation,mountPayments,page,initialize,headers,blocked,screen,show,storage,accessDenied,get user(){return user},get required(){return config.required},get chatAvailable(){return Boolean(config.chat_available)}};
 })();

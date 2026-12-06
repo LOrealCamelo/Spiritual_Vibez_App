@@ -35,11 +35,11 @@ body[data-page="cosmos"]:before{
 }
 @media(max-width:750px){body[data-page="cosmos"]:before{background-position:27% center}}
 body[data-page="explore"][data-tool=""]:before{
- background-image:linear-gradient(115deg,#28103f52,#29113e26),url('assets/explore-crystal-garden.webp');
+ background-image:linear-gradient(115deg,#28103f52,#29113e26),url('assets/scenes/explore.webp');
  background-position:center;
 }
 body[data-page="explore"][data-tool="natal"]:before{
- background-image:linear-gradient(115deg,#21123d40,#1518461a),url('assets/natal-observatory.webp');
+ background-image:linear-gradient(115deg,#21123d40,#1518461a),url('assets/scenes/natal.webp');
  background-position:center;
 }
 body[data-page="spreads"]{--page-scene:url('assets/scenes/spreads.webp')}
@@ -55,6 +55,7 @@ body[data-page="explore"][data-tool="metadata"]{--page-scene:url('assets/scenes/
 body[data-page="explore"][data-tool="life"]{--page-scene:url('assets/scenes/life.webp')}
 body[data-page="explore"][data-tool="numbers"]{--page-scene:url('assets/scenes/numbers.webp')}
 body[data-page="explore"][data-tool="rituals"]{--page-scene:url('assets/scenes/rituals.webp')}
+body[data-page="explore"][data-tool="love"]{--page-scene:url('assets/scenes/love.webp')}
 body[data-page="explore"][data-tool="cycle"]{--page-scene:url('assets/scenes/cycle.webp')}
 body[data-page="explore"][data-tool="shadow"]{--page-scene:url('assets/scenes/shadow.webp')}
 body[data-page="explore"][data-tool="runes"]{--page-scene:url('assets/scenes/runes.webp')}
@@ -62,7 +63,7 @@ body[data-page="explore"][data-tool="pendulum"]{--page-scene:url('assets/scenes/
 body[data-page="explore"][data-tool="oracle"]{--page-scene:url('assets/scenes/oracle.webp')}
 body[data-page="explore"][data-tool="store"]{--page-scene:url('assets/scenes/store.webp')}
 body:is([data-page="spreads"],[data-page="learn"],[data-page="journal"]):before,
-body[data-page="explore"][data-tool]:not([data-tool=""],[data-tool="natal"],[data-tool="love"],[data-tool="sound"]):before{
+body[data-page="explore"][data-tool]:not([data-tool=""],[data-tool="natal"],[data-tool="sound"]):before{
  background-image:linear-gradient(128deg,#23103980,#22113955),var(--page-scene);
  background-position:var(--page-scene-position,center);
 }
@@ -92,9 +93,6 @@ body[data-page="explore"][data-tool="natal"] .birth-input-layout>.glass{
  border-color:#d8c4ed99;
 }
 @media(max-width:750px){
- body[data-page="explore"][data-tool=""]:before{background-position:65% center}
- body[data-page="explore"][data-tool="natal"]:before{background-position:84% center}
- body[data-page="journal"]{--page-scene-position:16% center}
  body[data-page="explore"][data-tool="astro"]{--page-scene-position:25% center}
  body[data-page="explore"][data-tool="pendulum"]{--page-scene-position:82% center}
 }

@@ -131,7 +131,9 @@ def database():
         ]:
             if name not in columns:
                 conn.execute(f'ALTER TABLE payments ADD COLUMN {name} {definition}')
-        conn.executescript((Path(__file__).resolve().parents[1]/'sql'/'memberships_v3.sql').read_text().replace('BIGINT','INTEGER'))
+        for filename in ('memberships_v3.sql', 'memberships_v5.sql'):
+            migration = Path(__file__).resolve().parents[1] / 'sql' / filename
+            conn.executescript(migration.read_text().replace('BIGINT', 'INTEGER'))
         conn.commit()
         yield conn
         conn.commit()

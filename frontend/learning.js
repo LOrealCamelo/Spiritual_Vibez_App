@@ -347,6 +347,24 @@ const LEARNING_LIBRARY={
 function planetLessons(){const l=LEARNING_LIBRARY;return '<h2>Planets & Tarot connections</h2><p>'+e(l.planet_note)+'</p><div class="reference-grid">'+l.planets.map(p=>'<article class="glass"><h3>'+e(p.name)+'</h3><p>'+e(p.meaning)+'</p><h4>'+e(p.tarot_card)+'</h4><p>'+e(p.tarot_connection)+'</p></article>').join('')+'</div><p>'+e(l.reading_prompt)+'</p>'}
 function tarotNumberLessons(){const l=LEARNING_LIBRARY;return '<h2>The numbers of Tarot</h2><p>'+e(l.minor_note)+'</p><div class="reference-grid">'+l.tarot_numbers.map(n=>'<article class="glass"><h3>'+e(n.rank)+'</h3><p>'+e(n.theme)+'</p><p><b>Another side:</b> '+e(n.reflection)+'</p></article>').join('')+'</div><h2>Court cards</h2><p>'+e(l.court_note)+'</p><div class="reference-grid">'+l.court_cards.map(c=>'<article class="glass"><h3>'+e(c.rank)+'</h3><p>'+e(c.meaning)+'</p></article>').join('')+'</div><h2>The four suits</h2><div class="reference-grid">'+l.suits.map(s=>'<article class="glass"><h3>'+e(s.name)+' · '+e(s.element)+'</h3><p>'+e(s.theme)+'</p></article>').join('')+'</div>'}
 function housesGuide(){const l=LEARNING_LIBRARY;return '<section class="learning-reference">'+notice(l.house_note)+'<h2>The twelve astrological houses</h2><div class="reference-grid">'+l.houses.map(h=>'<article class="glass"><h3>'+h.number+'. '+e(h.title)+'</h3><p>'+e(h.description)+'</p><p><b>Teaching association:</b> '+e(h.natural_sign)+' · '+e(h.natural_planet)+'</p></article>').join('')+'</div>'+planetLessons()+btn('Study the Tarot connections','nav:learn')+' '+btn('Your personal natal chart','tool:natal','cream')+'</section>'}
-function numerologyGuide(){const l=LEARNING_LIBRARY;return '<section class="learning-reference"><div class="glass"><h2>Numerology: a guide to number patterns</h2><p>Explore number meanings, their strengths and shadows, and how repeated numbers help you read the Tarot.</p><nav class="reference-jumps"><a href="#core-numbers">Core numbers</a><a href="#master-numbers">Master numbers</a><a href="#life-path-calculator">Life Path calculator</a><a href="#tarot-numbers">Tarot numbers</a></nav></div><h2 id="core-numbers">The core numbers: 1–9</h2><div class="reference-grid">'+l.numbers.filter(n=>!n.is_master_number).map(numberLesson).join('')+'</div><h2 id="master-numbers">Master numbers: 11, 22, 33</h2><p>'+e(l.master_note)+'</p><div class="reference-grid">'+l.numbers.filter(n=>n.is_master_number).map(numberLesson).join('')+'</div><section class="glass" id="life-path-calculator"><h2>Your Life Path calculator</h2><p>A Life Path number is one part of numerology. Enter your birth date to see the reduction steps.</p>'+field('Birth date','birth-date','date',state.numerologyDate||'')+btn('Calculate my Life Path','tool-run')+(state.error?notice(state.error,'error'):'')+(state.result?renderResult(state.result):'')+'</section><section id="tarot-numbers">'+tarotNumberLessons()+'</section></section>'}
+function lifePathCalculator(){
+ const form='<section class="glass" id="life-path-calculator"><h2>Your Life Path calculator</h2><p>Enter your birth date to see the reduction steps.</p>'+
+  field('Birth date','birth-date','date',state.numerologyDate||'')+btn('Calculate my Life Path','tool-run')+
+  (state.error?notice(state.error,'error'):'')+'</section>';
+ return toolResultViews(form,state.result?renderResult(state.result):'');
+}
+function numerologyGuide(){
+ if(state.tool==='life')return lifePathCalculator()+'<p>'+btn('Explore the Numerology guide','tool:numbers','cream')+'</p>';
+ const l=LEARNING_LIBRARY;
+ const selected=state.numerologyView||'calculator';
+ const sections=[
+  ['calculator','Life Path calculator',lifePathCalculator()],
+  ['core','Core numbers','<h2>The core numbers: 1–9</h2><div class="reference-grid">'+l.numbers.filter(n=>!n.is_master_number).map(numberLesson).join('')+'</div>'],
+  ['master','Master numbers','<h2>Master numbers: 11, 22, 33</h2><p>'+e(l.master_note)+'</p><div class="reference-grid">'+l.numbers.filter(n=>n.is_master_number).map(numberLesson).join('')+'</div>'],
+  ['tarot','Tarot numbers',tarotNumberLessons()],
+ ];
+ return '<section class="learning-reference">'+pageChoices('Numerology sections','numerology-view',selected,sections.map(([id,label])=>[id,label]))+
+  sections.map(([id,label,content])=>'<div class="section-content" '+(selected===id?'':'hidden')+'>'+content+'</div>').join('')+'</section>';
+}
 function numberLesson(n){return '<article class="glass"><h3>'+n.number+' · '+e(n.title)+'</h3><p>'+e(n.strengths)+'</p><p><b>Shadow:</b> '+e(n.shadow)+'</p></article>'}
 function learningConnections(){return '<section class="learning-reference"><details class="glass"><summary>Planets, houses & your Tarot reading</summary>'+planetLessons()+btn('Explore all twelve houses','tool:houses','cream')+'</details><details class="glass"><summary>Tarot numbers, suits & court cards</summary>'+tarotNumberLessons()+btn('Explore the Numerology guide','tool:numbers','cream')+'</details></section>'}

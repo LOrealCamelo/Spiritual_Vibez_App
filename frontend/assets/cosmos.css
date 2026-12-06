@@ -18,7 +18,7 @@
 
 .cosmos-overview,
 .cosmos-placements,
-.cosmos-page .moon-calendar-disclosure {
+.cosmos-page .cosmos-calendar {
   margin-block:20px;
   border:1px solid var(--cosmos-edge);
   border-radius:26px;
@@ -117,22 +117,7 @@
 }
 .cosmos-motion-retrograde{background:#5b2a4b;color:#ffd6ec}
 
-.cosmos-page .moon-calendar-disclosure>summary{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  min-height:56px;
-  padding:14px clamp(16px,3vw,30px);
-  color:var(--cosmos-gold);
-  font-weight:750;
-  cursor:pointer;
-  list-style:none;
-}
-.cosmos-page .moon-calendar-disclosure>summary::-webkit-details-marker{display:none}
-.cosmos-page .moon-calendar-disclosure>summary::after{content:"+";font-size:1.4em}
-.cosmos-page .moon-calendar-disclosure[open]>summary::after{content:"−"}
-.cosmos-page .moon-calendar{margin:0;padding:0 clamp(10px,3vw,30px) 24px;border:0;background:none;box-shadow:none}
+.cosmos-page .moon-calendar{margin:0;padding:clamp(12px,3vw,30px);border:0;background:none;box-shadow:none}
 .cosmos-page .moon-month-nav{margin:14px 0 22px}
 .cosmos-page .moon-weekday{color:var(--cosmos-gold)}
 .cosmos-page .moon-calendar-grid .moon-calendar-day{

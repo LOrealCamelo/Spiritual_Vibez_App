@@ -33,12 +33,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-from .routers import accounts
+from .routers import accounts, chat
 from .services import memberships
 from .database import ACCOUNT_ID
 from .postgres import DatabaseUnavailable
 import psycopg
 app.include_router(accounts.router)
+app.include_router(chat.router)
 from .routers import love
 app.include_router(love.router)
 
