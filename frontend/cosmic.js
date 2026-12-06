@@ -90,7 +90,7 @@ function moonCalendar(){
 function lunarDailyTable(c){
  const time=value=>new Date(value).toLocaleTimeString(undefined,{timeZone:c.timezone,hour:'2-digit',minute:'2-digit'});
  const date=d=>new Date(d.date+'T12:00:00Z').toLocaleDateString(undefined,{timeZone:'UTC',weekday:'long',month:'long',day:'numeric'});
- return '<h3>Day-by-day lunar calendar</h3><p class="muted">Sign changes and phase events use '+e(c.timezone)+'. Body correspondences below are traditional astrology lore.</p><div class="lunar-table-wrap"><table class="lunar-daily-table"><thead><tr><th>Date</th><th>Lunar phase</th><th>Moon sign & changes</th><th>Traditional body associations</th><th>Surgery</th></tr></thead><tbody>'+c.days.map(d=>'<tr class="'+(d.events.length?'lunar-principal-row':'')+'"><th><button data-action="moon-day" data-date="'+d.date+'" '+(!d.available?'disabled':'')+'>'+e(date(d))+'</button></th><td><span class="moon-day-emoji" role="img" aria-label="'+e(d.phase||'Skipped date')+'">'+(d.moon_image_svg||e(d.emoji||'—'))+'</span> '+e(d.events[0]?.phase||d.phase||'Skipped date')+(d.available?'<small>'+d.illumination_percent+'% at noon</small>':'')+d.events.map(x=>'<small>'+e(x.phase)+' at '+e(time(x.at_local))+'</small>').join('')+'</td><td>'+(d.sign_intervals||[]).map((x,i)=>'<div><b>'+e(x.glyph+' '+x.sign)+'</b><small>'+(i?'From '+e(time(x.from_local)):'At start of day')+'</small></div>').join('')+'</td><td>'+(d.sign_intervals||[]).map(x=>'<p><b>'+e(x.sign)+':</b> '+e(x.traditional_body_associations)+'</p>').join('')+'</td><td>Ask your surgical team</td></tr>').join('')+'</tbody></table></div><p class="lunar-health-note">'+e(c.health_note||'')+'</p>';
+ return '<h3>Day-by-day lunar calendar</h3><p class="muted">Sign changes and phase events use '+e(c.timezone)+'. Body correspondences below are traditional astrology lore.</p><div class="lunar-table-wrap" role="region" aria-label="Day-by-day lunar calendar" tabindex="0"><table class="lunar-daily-table"><thead><tr><th>Date</th><th>Lunar phase</th><th>Moon sign & changes</th><th>Traditional body associations</th><th>Surgery</th></tr></thead><tbody>'+c.days.map(d=>'<tr class="'+(d.events.length?'lunar-principal-row':'')+'"><th><button data-action="moon-day" data-date="'+d.date+'" '+(!d.available?'disabled':'')+'>'+e(date(d))+'</button></th><td><span class="moon-day-emoji" role="img" aria-label="'+e(d.phase||'Skipped date')+'">'+(d.moon_image_svg||e(d.emoji||'—'))+'</span> '+e(d.events[0]?.phase||d.phase||'Skipped date')+(d.available?'<small>'+d.illumination_percent+'% at noon</small>':'')+d.events.map(x=>'<small>'+e(x.phase)+' at '+e(time(x.at_local))+'</small>').join('')+'</td><td>'+(d.sign_intervals||[]).map((x,i)=>'<div><b>'+e(x.glyph+' '+x.sign)+'</b><small>'+(i?'From '+e(time(x.from_local)):'At start of day')+'</small></div>').join('')+'</td><td>'+(d.sign_intervals||[]).map(x=>'<p><b>'+e(x.sign)+':</b> '+e(x.traditional_body_associations)+'</p>').join('')+'</td><td>Ask your surgical team</td></tr>').join('')+'</tbody></table></div><p class="lunar-health-note">'+e(c.health_note||'')+'</p>';
 }
 async function loadMoonCalendar(force=false){
  if(!moonUI.month)moonUI.month=state.transit?.date?.slice(0,7)||new Date().toISOString().slice(0,7);
@@ -102,11 +102,42 @@ async function loadMoonCalendar(force=false){
 }
 function changeMoonMonth(step){const [y,m]=moonUI.month.split('-').map(Number);const date=new Date(Date.UTC(y,m-1+step,1));const value=date.toISOString().slice(0,7);if(value<'1900-01'||value>'2100-12')return;moonUI.month=value;moonUI.pinned=true;moonUI.selectedDate='';loadMoonCalendar();}
 function dailySkyPage(){const d=state.transit;
- let out=heading('Cosmos & Transits 🌙','The current Moon phase, Moon sign and planetary positions.');
- out+='<div class="glass"><h3>Daily Moon & Planetary Alignments</h3><p>Today: <b>'+e(new Date().toLocaleDateString(undefined,{timeZone:skyUI.timezone,dateStyle:'full'}))+'</b></p><p>The sky updates automatically for your timezone.</p>'+btn(skyUI.loading?'Loading current sky…':'Refresh current sky','get-transit','',skyUI.loading?'disabled':'')+(skyUI.error?notice(skyUI.error,'error'):'')+'</div>';
- if(d){const moon=d.planets.find(p=>p.planet==='Moon');out+='<div class="glass moon-detail"><h2><span class="moon-day-emoji">'+(d.moon.image_svg||'')+'</span>'+e(d.moon_phase)+'</h2><p>'+d.illumination_percent+'% illuminated · '+(d.moon.waxing?'Waxing':'Waning')+'</p>'+(moon?'<p class="current-moon-sign"><b>Moon in '+e(moon.sign)+'</b> · '+e(moon.degree_formatted||moon.formatted)+'</p>':'')+'<p>Updated '+e(new Date(d.as_of).toLocaleString(undefined,{timeZone:d.timezone,dateStyle:'long',timeStyle:'short'}))+'</p><p>Next '+e(d.moon.next_phase)+': '+e(new Date(d.moon.next_phase_at).toLocaleString())+'</p></div>'+
- '<div class="tiles" aria-label="Current planetary placements">'+d.planets.map(p=>'<div class="glass"><h3>'+e(p.glyph)+' '+e(p.planet)+'</h3><p><b>'+e(p.planet)+' in '+e(p.sign)+'</b></p><p>'+e(p.degree_formatted||p.formatted)+'</p><b class="'+(p.retrograde?'retrograde':'')+'">'+e(p.motion)+'</b></div>').join('')+'</div><details class="moon-calendar-disclosure" '+(moonUI.expanded?'open':'')+'><summary>Explore the monthly Moon calendar</summary>'+moonCalendar()+'</details>';
- }return out+'<div class="glass">'+btn('Create my birth chart','tool:natal')+' '+btn('Explore astrology tools','nav:explore','cream')+'</div>';}
+ const today=new Date().toLocaleDateString(undefined,{timeZone:skyUI.timezone,dateStyle:'full'});
+ const view=d?(state.cosmosView||'today'):'today';
+ let out='<div class="cosmos-page">'+heading('Cosmos & Transits 🌙','The current Moon phase, Moon sign and planetary positions.');
+ if(d)out+=pageChoices('Cosmos sections','cosmos-view',view,[['today','Today’s sky'],['planets','Planets'],['calendar','Moon calendar']]);
+ out+='<section class="cosmos-overview section-content" '+(view==='today'?'':'hidden')+
+  ' aria-labelledby="cosmos-today-title"><div class="cosmos-today">'+
+  '<h2 id="cosmos-today-title">Daily Moon & Planetary Alignments</h2><p>Today: <b>'+e(today)+'</b></p>'+
+  '<p>The sky updates automatically for your timezone.</p>'+
+  btn(skyUI.loading?'Loading current sky…':'Refresh current sky','get-transit','',skyUI.loading?'disabled':'')+
+  (skyUI.error?notice(skyUI.error,'error'):'')+'</div>';
+ if(d)out+=cosmosMoon(d);
+ out+='</section>';
+ if(d)out+='<div class="section-content" '+(view==='planets'?'':'hidden')+'>'+cosmosPlacements(d.planets)+'</div>'+
+  '<div class="cosmos-calendar section-content" '+(view==='calendar'?'':'hidden')+'>'+moonCalendar()+'</div>';
+ return out+'<div class="cosmos-actions">'+btn('Create my birth chart','tool:natal')+' '+
+  btn('Explore astrology tools','nav:explore','cream')+'</div></div>';
+}
+function cosmosMoon(sky){
+ const moon=sky.planets.find(p=>p.planet==='Moon');
+ const updated=new Date(sky.as_of).toLocaleString(undefined,{timeZone:sky.timezone,dateStyle:'long',timeStyle:'short'});
+ const nextPhaseAt=new Date(sky.moon.next_phase_at).toLocaleString();
+ return '<div class="cosmos-moon moon-detail"><div class="cosmos-moon-portrait" aria-hidden="true">'+
+  (sky.moon.image_svg||'')+'</div><div class="cosmos-moon-copy">'+
+  '<h2>'+e(sky.moon_phase)+'</h2><p>'+sky.illumination_percent+'% illuminated · '+(sky.moon.waxing?'Waxing':'Waning')+'</p>'+
+  (moon?'<p class="current-moon-sign"><b>Moon in '+e(moon.sign)+'</b> · '+e(moon.degree_formatted||moon.formatted)+'</p>':'')+
+  '<div class="cosmos-moon-dates"><p>Updated '+e(updated)+'</p><p>Next '+e(sky.moon.next_phase)+': '+e(nextPhaseAt)+'</p></div></div></div>';
+}
+function cosmosPlacements(planets){
+ return '<section class="cosmos-placements" aria-labelledby="cosmos-placements-title">'+
+  '<h2 id="cosmos-placements-title">Current planetary placements</h2><ul class="cosmos-planet-list" role="list">'+
+  planets.map(planet=>'<li class="cosmos-planet"><span class="cosmos-planet-symbol" aria-hidden="true">'+e(planet.glyph)+'</span>'+
+   '<div class="cosmos-planet-copy"><h3>'+e(planet.planet)+'</h3><p>'+e(planet.planet)+' in '+e(planet.sign)+'</p></div>'+
+   '<div class="cosmos-planet-status"><p>'+e(planet.degree_formatted||planet.formatted)+'</p>'+
+   '<span class="cosmos-motion'+(planet.retrograde?' cosmos-motion-retrograde':'')+'">'+e(planet.motion)+'</span></div></li>').join('')+
+  '</ul></section>';
+}
 async function fetchDailySky(){const request=++skyUI.request;skyUI.loading=true;skyUI.error='';if(state.page==='cosmos')render();
  try{const data=await api('/astrology/daily-transits?'+new URLSearchParams({timezone:skyUI.timezone,zodiac:'tropical'}));if(request!==skyUI.request)return;delete data.forecast;delete data.selected_sign;state.transit=data;skyUI.lastFetch=Date.now();if(!moonUI.pinned)moonUI.month=data.date.slice(0,7);loadMoonCalendar();}
  catch(ex){if(request!==skyUI.request)return;state.transit=null;skyUI.error='Unable to load the current sky: '+ex.message;}
@@ -154,5 +185,3 @@ function asteroidOptions(){const b=birthFormState;const items=[...asteroidUI.cat
  return '<fieldset class="asteroid-picker"><legend>Select asteroids (up to 10)</legend><p>Search the full NASA/JPL numbered-asteroid catalog by name or number. The four major asteroids are defaults, not the complete list.</p><div class="controls"><label class="field">Find an asteroid<input id="asteroid-query" type="search" value="'+e(asteroidUI.query)+'" placeholder="Try Eros, Psyche, Eris, or a catalog number"></label>'+btn(asteroidUI.loading?'Searching…':'Search asteroids','asteroid-search','cream',asteroidUI.loading?'disabled':'')+'</div><p>'+Number(asteroidUI.total).toLocaleString()+' catalog matches · '+b.asteroids.length+' / 10 selected</p><label class="field">Add an asteroid<select id="asteroid-add"><option value="">Choose from the catalog</option>'+items.map(a=>'<option value="'+a.id+'" '+(b.asteroids.includes(a.id)?'disabled':'')+'>'+e(a.name)+' ('+a.id+')'+(b.asteroids.includes(a.id)?' — selected':'')+'</option>').join('')+'</select></label><div class="chips">'+b.asteroids.map(id=>'<button class="chip" data-action="asteroid-remove" data-asteroid-id="'+id+'" aria-label="Remove '+e(asteroidUI.records[id]?.name||String(id))+'">'+e(asteroidUI.records[id]?.name||String(id))+' ×</button>').join('')+'</div><div class="controls">'+(asteroidUI.offset?btn('Previous 100','asteroid-prev','cream'):'')+(asteroidUI.more?btn('Next 100','asteroid-next','cream'):'')+selector('Sort dropdown','asteroid-sort',['group','name','number'],b.asteroidSort,{group:'Thematic groups',name:'Alphabetical',number:'Catalog number'})+selector('Asteroid aspects','asteroid-aspects',['major','hide'],b.aspectMode,{major:'Show major aspects',hide:'Hide aspects'})+'</div><p class="muted">Positions use NASA/JPL Horizons. Only target IDs and your UTC birth instant are sent to JPL; your name and birthplace are not.</p>'+(asteroidUI.error?notice(asteroidUI.error,'error'):'')+'</fieldset>';
 }
 function asteroidReport(o){return '<article class="glass asteroid-report birth-report"><h2>Asteroids in your natal chart</h2><p>'+e(o.location.label)+' · '+e(birthLocalLabel(o))+'<br>'+e(o.zodiac_label)+' · '+e(houseLabels[o.house_system])+' houses</p><div class="chart-wheel">'+o.wheel_svg+'</div><h2>Your selected asteroids</h2><div class="reference-grid">'+o.asteroids.map(a=>'<section class="glass"><h3>'+e(a.glyph+' '+a.name)+'</h3><p><b>'+symbolicPosition(a)+' · House '+a.house+' · '+e(a.motion)+'</b></p>'+a.paragraphs.map(p=>'<p>'+e(p)+'</p>').join('')+'</section>').join('')+'</div>'+(o.aspect_mode==='major'?'<h2>Major asteroid aspects</h2>'+(o.asteroid_aspects.length?o.asteroid_aspects.map(a=>'<section class="glass"><h3>'+aspectLine(a)+'</h3><p>'+e(a.description)+'</p></section>').join(''):'<p>No major aspects within the selected orbs.</p>'):'')+'<p>'+e(o.ephemeris_source)+'</p><p>'+e(o.ephemeris_note)+'</p><a class="btn" href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener noreferrer">Ephemeris source</a> '+btn('Print / save asteroid report','print-chart','cream')+'</article>'}
-
-document.addEventListener('toggle',event=>{if(event.target.matches?.('.moon-calendar-disclosure'))moonUI.expanded=event.target.open},true);

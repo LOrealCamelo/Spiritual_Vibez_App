@@ -4,7 +4,7 @@
 .sv-ritual-library h1,.sv-ritual-library h2,.sv-ritual-library h3,.sv-ritual-library h4{color:inherit;line-height:1.22}
 .sv-ritual-library p{line-height:1.63}
 .sv-ritual-eyebrow{display:inline-block;font-size:.77rem;color:#ffdaaf;font-weight:750;text-transform:uppercase;letter-spacing:.13em}
-.sv-ritual-hero{min-height:clamp(350px,34vw,440px);border:1px solid #f3caaf99;border-radius:24px;display:flex;justify-content:center;align-items:center;text-align:center;padding:25px;background-image:linear-gradient(90deg,#1e102948 0%,#25112e15 45%,#32103448 100%),url('assets/ritual-garden-circle.webp');background-size:cover;background-position:center 46%;box-shadow:inset 0 0 60px #1a102340,0 12px 27px #170b2c70;overflow:hidden}
+.sv-ritual-hero{min-height:clamp(350px,34vw,440px);border:1px solid #f3caaf99;border-radius:24px;display:flex;justify-content:center;align-items:center;text-align:center;padding:25px;background-image:linear-gradient(90deg,#1e102948 0%,#25112e15 45%,#32103448 100%),url('assets/scenes/rituals.webp');background-size:cover;background-position:center 46%;box-shadow:inset 0 0 60px #1a102340,0 12px 27px #170b2c70;overflow:hidden}
 .sv-ritual-hero-shade{width:min(100%,750px);padding:24px clamp(16px,3vw,42px);border-radius:24px;border:1px solid #ffe6df96;background:linear-gradient(125deg,#2b1632d9,#452348c7);backdrop-filter:blur(7px);box-shadow:0 10px 35px #190b286e}
 .sv-ritual-hero h1{font-size:clamp(2rem,4vw,3.6rem);font-family:Georgia,'Times New Roman',serif;margin:12px 0 14px;color:#fff4ef}
 .sv-ritual-hero p{font-size:clamp(.96rem,1.3vw,1.12rem);color:#faeaf1;margin:0 0 16px}

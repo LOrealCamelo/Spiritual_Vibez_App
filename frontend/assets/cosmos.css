@@ -1,0 +1,159 @@
+.cosmos-page {
+  --cosmos-ink:#fff7ff;
+  --cosmos-muted:#e6d8f4;
+  --cosmos-gold:#ffe3ac;
+  --cosmos-edge:#c7a9eb75;
+  --cosmos-surface:linear-gradient(135deg,#26143cdb,#0d102dcc);
+  max-width:1160px;
+  margin-inline:auto;
+  color:var(--cosmos-ink);
+}
+
+.cosmos-page .page-head{margin-block:clamp(18px,4vw,58px) 24px}
+.cosmos-page .page-title{font-size:clamp(34px,5vw,66px)}
+.cosmos-page .page-desc{font-size:clamp(15px,1.5vw,17px)}
+.cosmos-page h2{margin:0;font-weight:750;font-size:clamp(20px,2.2vw,29px);line-height:1.16}
+.cosmos-page h3{margin:0}
+.cosmos-page p{line-height:1.5}
+
+.cosmos-overview,
+.cosmos-placements,
+.cosmos-page .cosmos-calendar {
+  margin-block:20px;
+  border:1px solid var(--cosmos-edge);
+  border-radius:26px;
+  background:var(--cosmos-surface);
+  box-shadow:0 16px 40px #110c324d;
+}
+
+.cosmos-overview{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  gap:clamp(20px,4vw,42px);
+  padding:clamp(18px,3vw,36px);
+  border-top-color:var(--cosmos-gold);
+}
+.cosmos-overview:has(.cosmos-moon){grid-template-columns:minmax(210px,.85fr) minmax(0,1.5fr)}
+.cosmos-today p{margin:10px 0;color:var(--cosmos-muted)}
+.cosmos-today p b{color:var(--cosmos-ink)}
+.cosmos-today .btn{margin-top:6px}
+.cosmos-page .btn{
+  background:#a17cbe40;
+  border-color:#bd9bd5;
+  color:var(--cosmos-ink);
+}
+
+.cosmos-moon{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:center;
+  gap:clamp(12px,2.2vw,28px);
+  padding-inline-start:clamp(16px,3vw,34px);
+  border-inline-start:1px solid var(--cosmos-edge);
+}
+.cosmos-moon-portrait{
+  display:grid;
+  place-items:center;
+  width:clamp(84px,12vw,164px);
+  aspect-ratio:1;
+  padding:clamp(9px,1.2vw,18px);
+  border-radius:50%;
+  border:1px solid #c3b7fc99;
+  outline:1px solid #c3b7fc55;
+  outline-offset:5px;
+  background:radial-gradient(circle,#b5beff38,#7053b817 72%);
+}
+.cosmos-moon-portrait svg{display:block;width:100%;height:100%}
+.cosmos-moon-copy h2{color:var(--cosmos-gold)}
+.cosmos-moon-copy p{margin:8px 0 0;color:var(--cosmos-muted)}
+.cosmos-moon-copy .current-moon-sign{color:var(--cosmos-ink)}
+.cosmos-moon-dates{margin-top:13px;font-size:.86rem}
+.cosmos-moon-dates p{margin-top:4px}
+
+.cosmos-placements{padding:clamp(16px,2.8vw,30px)}
+.cosmos-planet-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px 14px;
+  padding:0;
+  margin:18px 0 0;
+  list-style:none;
+}
+.cosmos-planet{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(8px,2vw,14px);
+  min-width:0;
+  padding:10px 12px;
+  border:1px solid #bb9cde52;
+  border-radius:14px;
+  background:#2e2148a6;
+}
+.cosmos-planet-symbol{
+  display:grid;
+  place-items:center;
+  inline-size:clamp(30px,6vw,44px);
+  aspect-ratio:1;
+  border:1px solid #efcc8e8c;
+  border-radius:50%;
+  color:var(--cosmos-gold);
+  font:clamp(20px,4vw,26px)/1 "Segoe UI Symbol",sans-serif;
+}
+.cosmos-planet-copy h3{font-size:1rem}
+.cosmos-planet-copy p,.cosmos-planet-status p{margin:2px 0 0;color:var(--cosmos-muted);font-size:.875rem}
+.cosmos-planet-status{text-align:right}
+.cosmos-planet-status p{font-variant-numeric:tabular-nums}
+.cosmos-motion{
+  display:inline-block;
+  margin-top:4px;
+  padding:2px 8px;
+  border-radius:12px;
+  background:#173d48;
+  color:#caf9f0;
+  font-size:.76rem;
+  font-weight:700;
+}
+.cosmos-motion-retrograde{background:#5b2a4b;color:#ffd6ec}
+
+.cosmos-page .moon-calendar{margin:0;padding:clamp(12px,3vw,30px);border:0;background:none;box-shadow:none}
+.cosmos-page .moon-month-nav{margin:14px 0 22px}
+.cosmos-page .moon-weekday{color:var(--cosmos-gold)}
+.cosmos-page .moon-calendar-grid .moon-calendar-day{
+  min-width:0;
+  border-color:#bc9cdc72;
+  border-radius:12px;
+  background:#31224b;
+  color:var(--cosmos-ink);
+  box-shadow:none;
+}
+.cosmos-page .moon-calendar-grid .moon-event-day{border-color:var(--cosmos-gold);background:#49304f}
+.cosmos-page .moon-calendar-grid .moon-day-selected{outline-color:var(--cosmos-gold);background:#533360}
+.cosmos-page .moon-selected-day{border-color:var(--cosmos-edge);background:#33224c}
+.cosmos-page .lunar-table-wrap{border-color:var(--cosmos-edge)}
+.cosmos-page .lunar-daily-table{background:transparent;color:var(--cosmos-ink)}
+.cosmos-page .lunar-daily-table thead{background:#392653;color:var(--cosmos-gold)}
+.cosmos-page .lunar-daily-table tbody tr:nth-child(even){background:#1f163b9c}
+.cosmos-page .lunar-daily-table tbody .lunar-principal-row{background:#482b50}
+.cosmos-page .lunar-daily-table :is(th,td){border-color:var(--cosmos-edge)}
+.cosmos-page .lunar-daily-table small{color:var(--cosmos-muted)}
+.cosmos-page .lunar-daily-table tbody th button{color:var(--cosmos-gold)}
+.cosmos-page .lunar-health-note{border-color:var(--cosmos-edge);background:#261936;color:var(--cosmos-ink)}
+.cosmos-page .moon-events li{border-color:var(--cosmos-edge)}
+.cosmos-page .moon-events b{color:var(--cosmos-gold)}
+.cosmos-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+@media(max-width:760px) {
+  .cosmos-overview:has(.cosmos-moon){grid-template-columns:1fr}
+  .cosmos-moon{padding:20px 0 0;border-inline-start:0;border-top:1px solid var(--cosmos-edge)}
+  .cosmos-moon-portrait{margin-inline:6px}
+  .cosmos-planet-list{grid-template-columns:1fr}
+  .cosmos-page .moon-month-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .cosmos-page .moon-month-nav .field{grid-column:1/-1;min-width:0;max-width:none}
+  .cosmos-page .moon-calendar-grid .moon-calendar-day{border-radius:8px}
+}
+@media(max-width:360px) {
+  .cosmos-moon{grid-template-columns:minmax(0,1fr)}
+  .cosmos-moon-portrait{margin:6px auto}
+}

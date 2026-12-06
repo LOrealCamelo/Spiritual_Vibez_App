@@ -38,6 +38,7 @@ const tools={
  'Divination & More':[['runes','ᚠ','Rune Casting','Three symbolic runes'],['pendulum','🔮','Pendulum','Reflective yes-or-no draw'],['oracle','💬','Mystic Companion','Rule-based responses, no paid AI'],['store','🛍️','Creator Store','Shop and offerings']]
 };
 const allTools=Object.values(tools).flat();
+const exploreGroups=Object.keys(tools);
 const state={page:'home',selected:null,drawn:{},reading:'',cards:sampleCards,spreads:demoSpreads,online:false,sign:'Scorpio',transit:null,category:'All',vibe:'All',searchOpen:false,search:'',filter:'all',cardDetail:null,quiz:null,answer:'',tool:null,result:null,error:'',quizProgress:0,studied:[],learningModule:null,journalView:'home',ritualBookPage:0,shadowTheme:null,shadowStep:0,shadowAnswers:{},shadowMessage:'',shadowGround:false,cycles:null};
 const btn=(text,action,other='',extra='')=>'<button class="btn '+other+'" data-action="'+action+'" '+extra+'>'+text+'</button>';
 const field=(label,id,type='text',value='',attrs='')=>'<label class="field">'+e(label)+'<input id="'+id+'" type="'+type+'" value="'+e(value)+'" '+attrs+'></label>';
@@ -45,6 +46,27 @@ const selector=(label,id,values,selected,labels={})=>'<label class="field">'+e(l
 const chip=(text,action,active=false,attrs='')=>'<button class="chip '+(active?'active':'')+'" data-action="'+action+'" '+attrs+'>'+e(text)+'</button>';
 const notice=(text,kind='')=>'<div class="note '+kind+'">'+e(text)+'</div>';
 const heading=(h,desc)=>'<header class="page-head"><div class="kicker">SPIRITUAL VIBZ · ZODIAC, TAROT & MORE ✦</div><h1 class="page-title">'+h+'</h1><p class="page-desc">'+desc+'</p></header>';
+function pageChoices(label,action,selected,options){
+ return '<div class="page-choices" role="group" aria-label="'+e(label)+'">'+
+  options.map(([value,title])=>'<button type="button" data-action="'+action+'" data-view="'+e(value)+'" aria-pressed="'+(value===selected)+'">'+e(title)+'</button>').join('')+'</div>';
+}
+function showPageChoice(control){
+ const {action,view}=control.dataset;
+ render();
+ document.querySelector('[data-action="'+CSS.escape(action)+'"][data-view="'+CSS.escape(view)+'"]')?.focus({preventScroll:true});
+}
+function catalogPage(items,requested,pageSize){
+ const pages=Math.max(1,Math.ceil(items.length/pageSize));
+ const index=Math.max(0,Math.min(requested||0,pages-1));
+ return {items:items.slice(index*pageSize,(index+1)*pageSize),index,pages};
+}
+function catalogControls(label,action,page){
+ if(page.pages<2)return '';
+ return '<div class="catalog-controls" role="group" aria-label="'+label+'">'+
+  btn('← Previous',action,'','data-step="-1" '+(page.index===0?'disabled':''))+
+  '<span role="status">Page '+(page.index+1)+' of '+page.pages+'</span>'+
+  btn('Next →',action,'','data-step="1" '+(page.index===page.pages-1?'disabled':''))+'</div>';
+}
 async function api(path,options){
  const {timeoutMs=60000,...requestOptions}=options||{};
  const canRetry=!requestOptions.method||requestOptions.method==='GET';
@@ -77,7 +99,7 @@ function revealHomeMembership(){
  invitation.scrollIntoView({block:'center',behavior:'instant'});
  return true;
 }
-function transition(page,sub=null){if(['spreads','learn','cosmos','explore','journal'].includes(page)&&revealHomeMembership())return;stopAudio();state.page=page;state.tool=page==='explore'&&allTools.some(t=>t[0]===sub)?sub:null;state.error='';state.result=null;window.location.hash=page+(sub?'/'+sub:'');render();if(page==='cosmos')fetchDailySky();window.scrollTo({top:0,behavior:'instant'});}
+function transition(page,sub=null){if(['spreads','learn','cosmos','explore','journal'].includes(page)&&revealHomeMembership())return;stopAudio();state.page=page;state.tool=page==='explore'&&allTools.some(t=>t[0]===sub)?sub:null;state.error='';state.result=null;state.toolView='result';window.location.hash=page+(sub?'/'+sub:'');render();if(page==='cosmos')fetchDailySky();window.scrollTo({top:0,behavior:'instant'});}
 const artButton=(file,label,action,attrs='',extra='')=>'<button class="art-button '+panelClasses(file)+'" data-panel="'+file+'" data-action="'+action+'" aria-label="'+e(label)+'" '+attrs+'>'+panelContents(file,extra)+'</button>';
 const artHeader=(file,label)=>'<section class="art-header '+panelClasses(file)+'" data-panel="'+file+'" aria-label="'+e(label)+'">'+panelContents(file)+'</section>';
 const studiedCount=cards=>cards.filter(c=>state.studied.includes(c.id)).length;
@@ -107,7 +129,8 @@ function spreadsPage(){
  let out=artHeader('spreads_header','Spreads — discover and shuffle tarot spreads');
  if(state.selected){const s=state.selected,qs=s.questions||[];
   out+=btn('← All spreads','back-spreads','cream')+'<div class="reading-board"><h3>✦ '+e(s.title)+' ✦</h3><div class="slots">'+qs.map(q=>{const d=state.drawn[q.slot];return '<button class="slot '+(d?'opened':'')+'" data-action="draw" data-slot="'+q.slot+'" aria-label="'+(d?'Revealed ':'Reveal ')+e(q.title)+'" '+(d?'disabled':'')+'>'+(d?tarotImage(d.card,'spread-tarot',d.card.orientation==='Reversed'):'<span class="card-back" aria-hidden="true">✦ ☾ ✦</span>')+'<strong>'+e(d?d.card.name:'CARD '+q.slot)+'</strong><small>'+e(d?d.card.orientation:'TAP TO REVEAL')+'</small></button>'}).join('')+'</div></div>';
-  out+='<div class="list" style="margin-bottom:15px">'+qs.map(q=>'<div class="glass"><b>'+q.slot+'. '+e(q.title)+'</b><p>'+e(q.q)+'</p>'+(state.drawn[q.slot]?'<p><b>'+e(state.drawn[q.slot].card.name)+' ('+e(state.drawn[q.slot].card.orientation)+')</b><br>'+e(state.drawn[q.slot].card.meaning)+'</p>':'')+'</div>').join('')+'</div>';
+  out+='<details class="glass spread-meanings"><summary>Card prompts & meanings</summary><div class="list">'+
+   qs.map(q=>'<div class="glass"><b>'+q.slot+'. '+e(q.title)+'</b><p>'+e(q.q)+'</p>'+(state.drawn[q.slot]?'<p><b>'+e(state.drawn[q.slot].card.name)+' ('+e(state.drawn[q.slot].card.orientation)+')</b><br>'+e(state.drawn[q.slot].card.meaning)+'</p>':'')+'</div>').join('')+'</div></details>';
   out+=notice('Readings are for self-reflection, not certain predictions.');
   out+=btn('✨ Interpret all my cards','interpret','',Object.keys(state.drawn).length===qs.length?'':'disabled')+' '+btn('🔀 Start again','reset-spread','cream');
   if(state.reading)out+='<div class="glass"><h3>💗 Your combined reading</h3><p>'+e(state.reading)+'</p>'+'</div>';
@@ -119,7 +142,9 @@ function spreadsPage(){
  out+='<details class="glass spread-search"'+(state.searchOpen?' open':'')+'><summary>Search the full spread library</summary><label class="field">Search spreads<input id="spread-search" value="'+e(state.search)+'" placeholder="Try love, clarity, career, shadow..."></label><div class="chips">'+cats.map(c=>chip(c,'category',state.category===c,'data-category="'+e(c)+'"')).join('')+'</div>'+(state.online?'':notice('Preview mode: built-in sample spreads are active. Connect the existing backend for the full spread library.'))+'</details>';
  const matches=state.spreads.filter(s=>(state.category==='All'||s.category===state.category)&&matchesVibe(s,state.vibe)&&s.title.toLowerCase().includes(state.search.toLowerCase()));
  out+=[['Trust Your Gut','spreads_trust_gut'],['At a Crossroads','spreads_crossroads'],['The Next Phase','spreads_next_phase']].map(([title,file])=>{const spread=matches.find(x=>x.title===title);return spread?artButton(file,title,'select-spread','data-id="'+e(spread.id)+'"',spreadCaption(file,spread.cardCount)):''}).join('');
- out+='<div class="list">'+matches.map(s=>'<button class="listbutton illustrated-spread" data-action="select-spread" data-id="'+e(s.id)+'">'+spreadIllustration(s.category)+'<span><strong>'+e(s.title)+'</strong><small>'+s.cardCount+' cards · '+e(s.category)+'</small><small>'+e(s.desc||'Your reflective reading')+'</small></span></button>').join('')+'</div>';
+ const page=catalogPage(matches,state.spreadPage,6);
+ out+='<section id="spread-results" aria-label="Spread library">'+catalogControls('Spread library pages','spread-page',page)+
+  (page.items.length?'<div class="list">'+page.items.map(s=>'<button class="listbutton illustrated-spread" data-action="select-spread" data-id="'+e(s.id)+'">'+spreadIllustration(s.category)+'<span><strong>'+e(s.title)+'</strong><small>'+s.cardCount+' cards · '+e(s.category)+'</small><small>'+e(s.desc||'Your reflective reading')+'</small></span></button>').join('')+'</div>':notice('No spreads match your filters.'))+'</section>';
  return out;
 }
 function learningPage(){
@@ -128,19 +153,22 @@ function learningPage(){
  out+=artButton('learn_progress','Your Learning Journey','learn-module','data-module="all"','<span class="panel-meta">'+percent+'% complete</span>'+progressMarkup(n,total));
  out+='<p class="art-note">'+n+' / '+total+' cards studied this session</p>';
  if(!state.learningModule){
+  out+='<div class="learning-modules">';
   out+=studyArt('learn_major_arcana','Major Arcana','Major',state.cards.filter(c=>c.suit==='Major'));
   out+=studyArt('learn_minor_arcana','Minor Arcana','minor',state.cards.filter(c=>c.suit!=='Major'));
   out+=studyArt('learn_card_meanings','Card Meanings','all',state.cards);
   out+=studyArt('learn_reversed_cards','Reversed Cards','reversed',state.cards);
-  return out+artButton('learn_quiz_me','Quiz Me','quiz')+learningConnections();
+  return out+artButton('learn_quiz_me','Quiz Me','quiz')+'</div>'+learningConnections();
  }
  out+=btn('← Learning modules','learn-back','cream');
  if(state.learningModule==='quiz'){
   if(!state.quiz)return out+notice('Loading your question…');
   const q=state.quiz;return out+'<div class="glass"><h3>🎯 '+e(q.card_name)+'</h3>'+tarotImage(state.cards.find(c=>c.id===q.card_id)||{id:q.card_id,name:q.card_name},'study-tarot')+'<p>'+e(q.prompt||'What can this card represent?')+'</p><div class="chips">'+q.options.map(x=>'<button class="chip" data-action="quiz-answer" data-answer="'+e(x)+'" '+(state.answer?'disabled':'')+'>'+e(x)+'</button>').join('')+'</div>'+(state.answer?notice(state.answer,state.answer.startsWith('Correct')?'ok':''):'')+btn('Next question','quiz')+'</div>';
  }
- if(state.cardDetail){const c=state.cardDetail;out+='<div class="glass" id="selected-card"><h3>'+e(c.icon)+' '+e(c.name)+'</h3>'+tarotImage(c,'study-tarot',state.learningModule==='reversed')+'<p><strong>Upright:</strong> '+e(c.description_upright||c.upright)+'</p><p><strong>Reversed:</strong> '+e(c.description_reversed||c.reversed)+'</p><p><strong>Mantra:</strong> '+e(c.mantra||'Reflect on what resonates.')+'</p>'+btn('Close card','close-card','cream')+'</div>'}
- out+='<div class="chips">'+['all','Major','Wands','Cups','Swords','Coins'].map(f=>chip(f==='all'?'All cards':f,'learn-filter',state.filter===f,'data-filter="'+f+'"')).join('')+'</div><div class="deck-cards">'+state.cards.filter(c=>state.filter==='all'||(state.filter==='minor'?c.suit!=='Major':c.suit===state.filter)).map(c=>'<button class="deck-card" data-action="card" data-card="'+c.id+'">'+tarotImage(c,'deck-tarot',state.learningModule==='reversed')+''+e(c.name)+'<small>'+e(c.suit)+'</small></button>').join('')+'</div>';
+ if(state.cardDetail){const c=state.cardDetail;return out+'<div class="glass" id="selected-card"><h3>'+e(c.icon)+' '+e(c.name)+'</h3>'+tarotImage(c,'study-tarot',state.learningModule==='reversed')+'<p><strong>Upright:</strong> '+e(c.description_upright||c.upright)+'</p><p><strong>Reversed:</strong> '+e(c.description_reversed||c.reversed)+'</p><p><strong>Mantra:</strong> '+e(c.mantra||'Reflect on what resonates.')+'</p>'+btn('Close card','close-card','cream')+'</div>'}
+ const cards=state.cards.filter(c=>state.filter==='all'||(state.filter==='minor'?c.suit!=='Major':c.suit===state.filter));
+ const page=catalogPage(cards,state.cardPage,8);
+ out+='<div class="chips">'+['all','Major','Wands','Cups','Swords','Coins'].map(f=>chip(f==='all'?'All cards':f,'learn-filter',state.filter===f,'data-filter="'+f+'"')).join('')+'</div><section id="card-results" aria-label="Tarot card library">'+catalogControls('Tarot card pages','card-page',page)+'<div class="deck-cards">'+page.items.map(c=>'<button class="deck-card" data-action="card" data-card="'+c.id+'">'+tarotImage(c,'deck-tarot',state.learningModule==='reversed')+''+e(c.name)+'<small>'+e(c.suit)+'</small></button>').join('')+'</div></section>';
  return out;
 }
 function cosmosPage(){return dailySkyPage()}
@@ -205,11 +233,26 @@ const TOOL_EXPLAINERS={"natal":["What is a birth chart?","A birth chart is an as
 function toolIntroduction(id){
  const info=TOOL_EXPLAINERS[id];if(!info)return '';
  return '<style>.sv-tool-intro{margin:16px 0 24px;padding:clamp(17px,2.5vw,26px);border:1px solid #edc7d7;border-radius:21px;background:linear-gradient(145deg,#fff5f0f5,#ffe6f5f2);color:#442b4a;box-shadow:0 6px 20px #2a103533}.sv-tool-intro h2{color:#482b50;font-size:clamp(1.25rem,2.4vw,1.55rem);margin:8px 0}.sv-tool-intro p{line-height:1.6;color:#513850}.sv-tool-intro .sv-intro-tag{color:#87517b;font-size:.78rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase}.sv-tool-intro .sv-intro-detail{border-left:3px solid #bb76a5;padding:2px 0 2px 13px;margin-top:13px}.sv-tool-intro strong{color:#583461}.sv-tool-intro .sv-intro-note{font-size:.88rem;color:#694c69}.sv-explore-welcome{padding:18px 21px;margin-bottom:18px;border-radius:18px;border:1px solid #f5daec;background:#fff7f2ee;color:#48304f}.sv-explore-welcome p{margin:7px 0;line-height:1.5;color:#48304f}</style>'+
- '<section class="sv-tool-intro" aria-label="Getting started: '+e(info[0])+'"><div class="sv-intro-tag">✦ New here? You belong here.</div><h2>'+e(info[0])+'</h2><p>'+e(info[1])+'</p><div class="sv-intro-detail"><p><strong>How to try it:</strong> '+e(info[2])+'</p><p class="sv-intro-note"><strong>Good to know:</strong> '+e(info[3])+'</p></div></section>';
+ '<details class="sv-tool-intro"><summary>How to use this tool</summary><h2>'+e(info[0])+'</h2><p>'+e(info[1])+'</p><div class="sv-intro-detail"><p><strong>How to try it:</strong> '+e(info[2])+'</p><p class="sv-intro-note"><strong>Good to know:</strong> '+e(info[3])+'</p></div></details>';
 }
 
+function toolResultViews(form,result){
+ if(!result)return form;
+ const view=state.toolView||'result';
+ return pageChoices('Tool sections','tool-view',view,[['input','Details'],['result','Reading']])+
+  '<div class="section-content" '+(view==='input'?'':'hidden')+'>'+form+'</div>'+
+  '<div class="section-content" '+(view==='result'?'':'hidden')+'>'+result+'</div>';
+}
 function explorePage(){
- if(!state.tool)return heading('Explore More ✨','Every part of your spiritual playground gets its own space.')+'<div class="sv-explore-welcome"><strong>✨ No experience needed</strong><p>Curious about astrology, divination, rituals or Tarot? Every feature explains what the words mean and how to begin. Explore at your own pace; there are no silly questions here.</p></div>'+Object.entries(tools).map(([name,items])=>'<section class="tool-group"><h2>'+e(name)+'</h2><div class="tiles">'+items.map(([id,ico,title,detail])=>toolCard(id,title,detail)).join('')+'</div></section>').join('');
+ if(!state.tool){
+  const selected=state.exploreGroup||exploreGroups[0];
+  return '<div class="explore-heading">'+heading('Explore More ✨','Choose a category to find a tool.')+
+   '<div class="explore-portrait" role="img" aria-label="The Spiritual Vibz tarot guide with her original tattoos"></div></div>'+
+   pageChoices('Explore categories','explore-group',selected,exploreGroups.map(name=>[name,name]))+
+   Object.entries(tools).map(([name,items])=>'<section class="tool-group section-content" '+(name===selected?'':'hidden')+'>'+
+    '<h2>'+e(name)+'</h2><div class="tiles">'+items.map(([id,ico,title,detail])=>toolCard(id,title,detail)).join('')+'</div></section>').join('')+
+   '<details class="sv-explore-welcome"><summary>✨ No experience needed</summary><p>Curious about astrology, divination, rituals or Tarot? Every feature explains what the words mean and how to begin. Explore at your own pace; there are no silly questions here.</p></details>';
+ }
  const t=getTool(state.tool);if(!t)return '';const [id,ico,title,detail]=t;
  let out=btn('← All features','tool-back','cream')+'<div class="'+(id==='natal'?'natal-tool-heading':'tool-heading')+'">'+heading(ico+' '+e(title),e(detail))+'</div>'+toolIntroduction(id);
  if(id==='shadow')return out+shadowWork();
@@ -218,10 +261,12 @@ function explorePage(){
   '<details class="ritual-search-original" '+(state.result||state.error?'open':'')+'><summary>🔎 Use the original Ritual Finder search</summary><div class="controls">'+field('Search intentions','search','search')+selector('Category','ritual-category',['all','money','love','protection'],'all')+'</div>'+btn('Find rituals ✨','tool-run')+(state.error?notice(state.error,'error'):'')+'</details>'+(state.result?renderResult(state.result):'');
  if(id==='store')return out+'<div class="glass"><p>All products and checkout are on the NeuroSpicy Mystic website.</p><a class="btn" href="'+STORE_URL+'" target="_blank" rel="noopener noreferrer">Visit my store ↗</a></div>';
  if(id==='houses')return out+housesGuide();
- if(id==='metadata')return out+metadataForm()+(state.result?metadataReport(state.result):'');
- if(id==='calendar')return out+'<div class="glass">'+equinoxForm()+(state.error?notice(state.error,'error'):'')+'</div>'+(state.result?equinoxResult(state.result):'');
+ if(id==='metadata')return out+toolResultViews(metadataForm(),state.result?metadataReport(state.result):'');
+ if(id==='calendar')return out+toolResultViews('<div class="glass">'+equinoxForm()+(state.error?notice(state.error,'error'):'')+'</div>',
+  state.result?equinoxResult(state.result):'');
  if(['life','numbers'].includes(id))return out+numerologyGuide();
- if(['natal','moon','asteroids','astro'].includes(id))return out+(id==='moon'?btn('Current Moon & monthly calendar','nav:cosmos','cream'):'')+birthForm()+(state.result?(state.tool==='asteroids'?asteroidReport(state.result):state.tool==='astro'?astroReport(state.result):state.result.wheel_svg?birthReport(state.result):renderResult(state.result)):'');
+ if(['natal','moon','asteroids','astro'].includes(id))return out+toolResultViews((id==='moon'?btn('Current Moon & monthly calendar','nav:cosmos','cream'):'')+birthForm(),
+  state.result?(id==='asteroids'?asteroidReport(state.result):id==='astro'?astroReport(state.result):state.result.wheel_svg?birthReport(state.result):renderResult(state.result)):'');
  const birth=['moon','natal','bazi','life'].includes(id);
  let form='';if(birth)form+='<div class="controls">'+field('Birth date','birth-date','date')+(id==='life'?'':field('Birth time (local)','birth-time','time','12:00'))+'</div>';
 
@@ -233,7 +278,8 @@ function explorePage(){
  if(id==='sound')form+='<div class="sound-explanation"><h4>A quiet space for listening</h4><p>Frequency is the number of sound-wave cycles each second, measured in hertz (Hz). Lower tones sound deeper; higher tones sound brighter. Choose a tone you find comfortable, breathe naturally, and use Stop whenever you wish.</p><p>These tones are used symbolically in modern meditation practices: 174 and 285 Hz for settling, 396 and 417 Hz for reflection and change, 528 and 639 Hz for compassion, and 741, 852 and 963 Hz for attention and contemplation. These associations are spiritual interpretations, not proven medical effects. Here, 432 Hz plays one tone; it does not retune music or create a binaural beat.</p><p>Start quietly. You do not need headphones. Stop if listening feels uncomfortable.</p></div><div class="controls">'+selector('Choose tone (Hz)','hz',['174','285','396','417','432','528','639','741','852','963'],'528')+field('Volume (0–0.1)','volume','number','0.04','step="0.01" min="0" max="0.1"')+'</div>'+btn('▶ Play tone','audio-play')+' '+btn('■ Stop tone','audio-stop','cream')+notice('These are original synthesized tones, not copyrighted recordings. Use a comfortable volume; no medical treatment claims.');
  if(id==='shadow')form+=notice('Journal reflections are saved locally in the Journal tab; public server-side storage is disabled until authentication is built.');
  if(id==='oracle')form+=notice('Rule-based interpretations require no paid AI API. The backend is not a large language model.');
- out+='<div class="glass"><h3>'+ico+' '+e(title)+'</h3>'+form+(id==='sound'?'':btn(id==='rituals'?'Find rituals ✨':'Explore / Calculate ✨','tool-run'))+(state.error?notice(state.error,'error'):'')+'</div>'+(state.result?renderResult(state.result):'');
+ out+=toolResultViews('<div class="glass"><h3>'+ico+' '+e(title)+'</h3>'+form+(id==='sound'?'':btn('Explore / Calculate ✨','tool-run'))+
+  (state.error?notice(state.error,'error'):'')+'</div>',state.result?renderResult(state.result):'');
  if(id==='love')out+=(window.SpiritualLoveExperience?.render()||'');
  return out;
 }
@@ -257,23 +303,36 @@ function renderResult(o){let s='';if(o.oracle_response)s='<p>'+e(o.oracle_respon
 }
 function journalPage(){let saved=[],moods=[];try{saved=JSON.parse((typeof Membership!=='undefined'?Membership.storage:localStorage).getItem('sv_private_journal')||'[]');moods=JSON.parse((typeof Membership!=='undefined'?Membership.storage:localStorage).getItem('sv_moods')||'[]')}catch{}
  let out=artHeader('journal_header','My Journal — reflect, track your journey and explore more spiritual tools');
- out+=artButton('journal_today',"Today's Journal",'journal-entry');
- if(state.journalView==='entry')out+='<div class="glass" id="journal-entry"><h3>Today’s reflection</h3><label class="field">Your thoughts<textarea id="journal-text" placeholder="What came up for you today?"></textarea></label><p>'+btn('Save reflection','save-note')+'</p></div>';
- out+='<div class="art-grid">'+artButton('journal_saved_readings','Saved Readings','journal-saved')+artButton('journal_mood_checkin','Mood Check-In','journal-mood')+artButton('journal_moon_phase','Moon Phase','nav:cosmos')+artButton('journal_numerology','Numerology','tool:numbers')+'</div>'+artButton('journal_rituals','Ritual Finder','tool:rituals');
+ const writing=['home','entry'].includes(state.journalView);
+ out+='<div class="journal-choices" role="group" aria-label="Journal sections">'+
+  artButton('journal_today',"Today's Journal",'journal-entry','aria-pressed="'+writing+'"')+
+  artButton('journal_saved_readings','Saved Readings','journal-saved','aria-pressed="'+(state.journalView==='saved')+'"')+
+  artButton('journal_mood_checkin','Mood Check-In','journal-mood','aria-pressed="'+(state.journalView==='mood')+'"')+'</div>';
+ if(writing)out+=JournalNotebook.markup();
  if(state.journalView==='mood')out+='<div class="glass"><h3>How are you feeling?</h3><div class="mood-options">'+['😊','🥰','😐','😔','😴'].map(m=>'<button data-action="save-mood" data-mood="'+m+'" aria-label="Log mood '+m+'">'+m+'</button>').join('')+'</div>'+(moods[0]?'<p>Latest check-in: '+e(moods[0].mood)+' · '+e(moods[0].date)+'</p>':'')+'</div>';
- if(state.journalView==='saved'||saved.length)out+='<div class="glass" id="saved-reflections"><h3>Saved reflections & readings</h3>'+(saved.length?saved.slice().reverse().map(x=>'<p><b>'+e(x.title)+'</b> <small> · '+e(x.date)+'</small><br>'+e(x.text)+'</p>').join(''):notice('No saved reflections yet.'))+'</div>';
- return out+notice('Your reflections are saved in this browser. Clearing site data removes them; entries do not sync between devices.');
+ if(state.journalView==='saved')out+='<div class="glass" id="saved-reflections"><h3>Saved reflections & readings</h3>'+
+  (saved.length?saved.slice().reverse().map(entry=>'<article class="journal-saved-entry"><p><b>'+e(entry.title)+'</b> <small> · '+e(entry.date)+'</small>'+
+   (entry.text?'<br>'+e(entry.text):'')+'</p>'+
+   (entry.id&&Array.isArray(entry.strokes)?btn(entry.strokes.length?'Open handwritten page':'Open notebook page','journal-open','',
+    'data-page-id="'+e(entry.id)+'"'):'')+'</article>').join(''):notice('No saved reflections yet.'))+'</div>';
+ return out+'<details class="journal-shortcuts"><summary>Journal shortcuts</summary><div class="art-grid">'+
+  artButton('journal_moon_phase','Moon Phase','nav:cosmos')+artButton('journal_numerology','Numerology','tool:numbers')+
+  artButton('journal_rituals','Ritual Finder','tool:rituals')+'</div></details>'+
+  notice('Your reflections are saved in this browser. Clearing site data removes them; entries do not sync between devices.');
 }
 function dailyCard(){if(state.cards.length){const card=state.cards[Math.floor(Math.random()*state.cards.length)];state.cardDetail=card;state.learningModule='all';transition('learn');document.querySelector('#selected-card')?.scrollIntoView({behavior:'smooth'});}}
-function navIcon(id){const paths={home:'<path d="m3 10 9-7 9 7v11H3z"/><path d="M9 21v-8h6v8"/>',spreads:'<path d="M3 5h3c5 0 7 14 12 14h3m-4-4 4 4-4 4M3 19h3c2 0 4-3 6-7m4-7h5m-4-4 4 4-4 4"/>',learn:'<path d="M12 5C8 2 4 3 2 4v16c3-2 7-1 10 1 3-2 7-3 10-1V4c-2-1-6-2-10 1zM12 5v16"/>',explore:'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>',cosmos:'<path d="M20 16A9 9 0 0 1 8 4a9 9 0 1 0 12 12z"/>',journal:'<rect x="5" y="3" width="15" height="19" rx="2"/><path d="M3 7h4M3 12h4M3 17h4M10 8h6M10 12h6M10 16h4"/>'};return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[id]||paths.journal)+'</svg>'}
+function navIcon(id){const paths={home:'<path d="m3 10 9-7 9 7v11H3z"/><path d="M9 21v-8h6v8"/>',spreads:'<path d="M3 5h3c5 0 7 14 12 14h3m-4-4 4 4-4 4M3 19h3c2 0 4-3 6-7m4-7h5m-4-4 4 4-4 4"/>',learn:'<path d="M12 5C8 2 4 3 2 4v16c3-2 7-1 10 1 3-2 7-3 10-1V4c-2-1-6-2-10 1zM12 5v16"/>',explore:'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>',cosmos:'<path d="M20 16A9 9 0 0 1 8 4a9 9 0 1 0 12 12z"/>',chat:'<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2z"/><path d="M7 9h10M7 13h6"/>',journal:'<rect x="5" y="3" width="15" height="19" rx="2"/><path d="M3 7h4M3 12h4M3 17h4M10 8h6M10 12h6M10 16h4"/>'};return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[id]||paths.journal)+'</svg>'}
 function render(){
  if(document.body){document.body.dataset.page=state.page;document.body.dataset.tool=state.page==='explore'?(state.tool||''):'';}
  if(document.documentElement)document.documentElement.dataset.page=state.page;
- const nav=menu.map(([id,icon,label])=>'<button class="'+(state.page===id?'selected':'')+'" data-action="nav:'+id+'"><span class="navicon">'+navIcon(id)+'</span>'+label+'</button>').join('');
- const dock=menu.map(([id,icon,label])=>'<button class="'+(state.page===id?'current':'')+'" data-action="nav:'+id+'"><span>'+navIcon(id)+'</span>'+label+'</button>').join('');
- const pageContent={home,spreads:spreadsPage,learn:learningPage,cosmos:cosmosPage,explore:explorePage,journal:journalPage,sales:()=>Membership.page('sales'),register:()=>Membership.page('register'),login:()=>Membership.page('login'),checkout:()=>Membership.page('checkout'),account:()=>Membership.page('account')}[state.page]||home;
- $('#app').innerHTML=clearGlassFilter()+'<header class="topbar"><div class="topbar__inner"><div class="header-identity"><a href="#home" class="brand portrait-brand" aria-label="Spiritual Vibz Home"><img src="'+optimizedAsset('assets/cartoon_me_transparent1.png',240)+'" width="1254" height="1254" alt="Your tarot guide, shown from her headphones down to her hips."></a></div><nav class="nav" aria-label="Primary">'+nav+'</nav><div class="top-actions">'+(state.page==='home'?'':'<button class="membership-account-button" data-member-action="open">Account</button>')+'<button aria-label="Explore" data-action="nav:explore">'+navIcon('explore')+'<span class="feature-label">Explore</span></button></div></div></header><main class="container '+(state.page==='home'?'':'main-page')+'">'+(['spreads','learn','journal'].includes(state.page)?'<div class="art-page">'+(typeof Membership!=='undefined'&&Membership.blocked()?Membership.screen():pageContent())+'</div>':(typeof Membership!=='undefined'&&Membership.blocked()&&!['home','sales','register','login','checkout','account'].includes(state.page)?Membership.screen():pageContent()))+'</main><footer class="footer"><img class="creator-logo" src="'+optimizedAsset('assets/neurospicy-mystic-logo.png',400)+'" alt="NeuroSpicy Mystic" loading="lazy" decoding="async"></footer><nav class="bottomdock" aria-label="Mobile navigation">'+dock+'</nav>';
- if(document.body){Membership.mountPayments();installContentActions();RuneCasting.sync();window.requestAnimationFrame(syncHomeLayout);document.fonts?.ready.then(syncHomeLayout)}
+ const guidePortrait=state.page==='home'?optimizedAsset('assets/cartoon_me_transparent1.png',240):optimizedAsset('assets/scenes/home-guide.webp',240);
+ const guidePortraitAlt=state.page==='home'?'Your tarot guide, shown from her headphones down to her hips.':'Your tattooed Spiritual Vibz guide.';
+ const tabs=typeof Membership!=='undefined'&&Membership.chatAvailable?menu.concat([['chat','⋯','Chat']]):menu;
+ const nav=tabs.map(([id,icon,label])=>'<button class="'+(state.page===id?'selected':'')+'" data-action="nav:'+id+'"><span class="navicon">'+navIcon(id)+'</span>'+label+'</button>').join('');
+ const dock=tabs.map(([id,icon,label])=>'<button class="'+(state.page===id?'current':'')+'" data-action="nav:'+id+'"><span>'+navIcon(id)+'</span>'+label+'</button>').join('');
+ const pageContent={home,spreads:spreadsPage,learn:learningPage,cosmos:cosmosPage,explore:explorePage,journal:journalPage,chat:()=>ChatRoom.markup(),sales:()=>Membership.page('sales'),register:()=>Membership.page('register'),login:()=>Membership.page('login'),checkout:()=>Membership.page('checkout'),account:()=>Membership.page('account')}[state.page]||home;
+ $('#app').innerHTML=clearGlassFilter()+'<header class="topbar"><div class="topbar__inner"><div class="header-identity"><a href="#home" class="brand portrait-brand" aria-label="Spiritual Vibz Home"><img src="'+guidePortrait+'" width="1254" height="1254" alt="'+guidePortraitAlt+'"></a></div><nav class="nav" aria-label="Primary">'+nav+'</nav><div class="top-actions">'+(state.page==='home'?'':'<button class="membership-account-button" data-member-action="open">Account</button>')+'<button aria-label="Explore" data-action="nav:explore">'+navIcon('explore')+'<span class="feature-label">Explore</span></button></div></div></header><main class="container '+(state.page==='home'?'':'main-page')+'">'+(['spreads','learn','journal'].includes(state.page)?'<div class="art-page">'+(typeof Membership!=='undefined'&&Membership.blocked()?Membership.screen():pageContent())+'</div>':(typeof Membership!=='undefined'&&Membership.blocked()&&!['home','chat','sales','register','login','checkout','account'].includes(state.page)?Membership.screen():pageContent()))+'</main><footer class="footer"><img class="creator-logo" src="'+optimizedAsset('assets/neurospicy-mystic-logo.png',400)+'" alt="NeuroSpicy Mystic" loading="lazy" decoding="async"></footer><nav class="bottomdock" aria-label="Mobile navigation">'+dock+'</nav>';
+ if(document.body){Membership.mountPayments();installContentActions();RuneCasting.sync();if(state.page==='journal')JournalNotebook.mount();ChatRoom.mount();window.requestAnimationFrame(syncHomeLayout);document.fonts?.ready.then(syncHomeLayout)}
  if((typeof Membership==='undefined'||!Membership.blocked())&&['natal','moon','asteroids','astro'].includes(state.tool)){loadBirthDropdowns();if(!['moon','astro'].includes(state.tool))loadCurrentBirthSky();if(state.tool==='asteroids')loadAsteroidCatalog()}
 }
 function syncHomeLayout(){
@@ -334,22 +393,39 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ac
 
  if(a==='favorite'){if(revealHomeMembership())return;const s=state.spreads.find(x=>x.title.toLowerCase()===b.dataset.name.toLowerCase());if(s)pickSpread(s);else{transition('spreads');alert('Please choose an available spread from the complete list.')}return}
  if(a==='random-spread')return pickSpread(state.spreads[Math.floor(Math.random()*state.spreads.length)]);
- if(a==='learn-module'){state.learningModule=b.dataset.module;state.filter=['all','reversed'].includes(b.dataset.module)?'all':b.dataset.module;state.cardDetail=null;return render()}
+ if(a==='learn-module'){state.learningModule=b.dataset.module;state.filter=['all','reversed'].includes(b.dataset.module)?'all':b.dataset.module;state.cardPage=0;state.cardDetail=null;return render()}
  if(a==='learn-back'){state.learningModule=null;state.cardDetail=null;return render()}
- if(a==='journal-entry'){state.journalView='entry';render();document.querySelector('#journal-entry')?.scrollIntoView({block:'center'});return}
- if(a==='journal-saved'){state.journalView='saved';render();document.querySelector('#saved-reflections')?.scrollIntoView({block:'center'});return}
- if(a==='journal-mood'){state.journalView='mood';return render()}
+ if(a==='journal-entry'||a==='journal-saved'||a==='journal-mood'){
+  state.journalView=a.slice('journal-'.length);
+  render();
+  document.querySelector('[data-action="'+a+'"]')?.focus({preventScroll:true});
+  return;
+ }
+ if(a==='journal-open')return JournalNotebook.open(b.dataset.pageId);
+ if(a==='explore-group'&&exploreGroups.includes(b.dataset.view)){state.exploreGroup=b.dataset.view;return showPageChoice(b)}
+ if(a==='cosmos-view'&&['today','planets','calendar'].includes(b.dataset.view)){state.cosmosView=b.dataset.view;return showPageChoice(b)}
+ if(a==='tool-view'&&['input','result'].includes(b.dataset.view)){state.toolView=b.dataset.view;return showPageChoice(b)}
+ if(a==='numerology-view'&&['calculator','core','master','tarot'].includes(b.dataset.view)){state.numerologyView=b.dataset.view;return showPageChoice(b)}
  if(a==='save-mood'){let moods=[];try{moods=JSON.parse((typeof Membership!=='undefined'?Membership.storage:localStorage).getItem('sv_moods')||'[]')}catch{}moods.unshift({mood:b.dataset.mood,date:new Date().toLocaleDateString()});(typeof Membership!=='undefined'?Membership.storage:localStorage).setItem('sv_moods',JSON.stringify(moods.slice(0,100)));return render()}
  if(a==='daily-card'){if(revealHomeMembership())return;return dailyCard()}
  if(a==='back-spreads'){state.selected=null;state.drawn={};return render()}
  if(a==='select-spread'){return pickSpread(state.spreads.find(x=>x.id===b.dataset.id))}
- if(a==='vibe'){state.vibe=b.dataset.vibe;return render()}
- if(a==='category'){state.category=b.dataset.category;return render()}
+ if(a==='vibe'){state.vibe=b.dataset.vibe;state.spreadPage=0;return render()}
+ if(a==='category'){state.category=b.dataset.category;state.spreadPage=0;return render()}
+ if(a==='spread-page'||a==='card-page'){
+  const isDeck=a==='card-page',step=Number(b.dataset.step);
+  if(step!==-1&&step!==1)return;
+  const key=isDeck?'cardPage':'spreadPage';
+  state[key]=Math.max(0,(state[key]||0)+step);
+  render();
+  document.querySelector('[data-action="'+a+'"]:not([disabled])')?.focus({preventScroll:true});
+  return;
+ }
  if(a==='draw'){return draw(Number(b.dataset.slot))}
  if(a==='interpret'){return interpret()}
  if(a==='reset-spread'){state.drawn={};state.reading='';return render()}
 
- if(a==='learn-filter'){state.filter=b.dataset.filter;return render()}
+ if(a==='learn-filter'){state.filter=b.dataset.filter;state.cardPage=0;return render()}
  if(a==='card'){state.cardDetail=state.cards.find(x=>String(x.id)===b.dataset.card);if(!state.studied.includes(state.cardDetail.id))state.studied.push(state.cardDetail.id);render();document.querySelector('#selected-card')?.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(a==='close-card'){state.cardDetail=null;return render()}
  if(a==='quiz'){return askQuiz()}
@@ -357,15 +433,15 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ac
  if(a==='get-transit')return transitFetch()
  if(a==='share-transit')return previewContentShare(currentContent())
  if(a==='tool-back')return transition('explore')
- if(a==='tool-run')return runTool()
+ if(a==='tool-run'){state.toolView='result';return runTool()}
  if(a==='share-result')return previewContentShare(currentContent())
- if(a==='save-note'){const t=val('journal-text').trim();if(!t)return alert('Write your reflection first.');save('Journal reflection',t);return render()}
+ if(a==='save-note')return JournalNotebook.save();
  if(a==='audio-play')return startAudio();if(a==='audio-stop')return stopAudio();});
 document.addEventListener('toggle',ev=>{if(ev.target.matches?.('.spread-search'))state.searchOpen=ev.target.open},true);
-document.addEventListener('input',ev=>{if(ev.target.id==='birth-date'&&['life','numbers'].includes(state.tool))state.numerologyDate=ev.target.value;if(ev.target.id==='spread-search'){state.searchOpen=$('.spread-search')?.open||false;state.search=ev.target.value;const pos=ev.target.selectionStart;render();const inp=$('#spread-search');inp?.focus();inp?.setSelectionRange(pos,pos)}});
-window.addEventListener('hashchange',()=>{const [p,sub]=hashRouteParts(),tool=p==='explore'&&allTools.some(t=>t[0]===sub)?sub:null;if(['home','spreads','learn','cosmos','explore','journal','sales','register','login','checkout','account'].includes(p)&&(p!==state.page||tool!==state.tool)){stopAudio();state.page=p;state.tool=tool;render();if(p==='cosmos')fetchDailySky()}});
+document.addEventListener('input',ev=>{if(ev.target.id==='birth-date'&&['life','numbers'].includes(state.tool))state.numerologyDate=ev.target.value;if(ev.target.id==='spread-search'){state.searchOpen=$('.spread-search')?.open||false;state.search=ev.target.value;state.spreadPage=0;const pos=ev.target.selectionStart;render();const inp=$('#spread-search');inp?.focus();inp?.setSelectionRange(pos,pos)}});
+window.addEventListener('hashchange',()=>{const [p,sub]=hashRouteParts(),tool=p==='explore'&&allTools.some(t=>t[0]===sub)?sub:null;if(['home','spreads','learn','cosmos','explore','journal','chat','sales','register','login','checkout','account'].includes(p)&&(p!==state.page||tool!==state.tool)){stopAudio();state.page=p;state.tool=tool;state.result=null;state.error='';state.toolView='result';render();if(p==='cosmos')fetchDailySky()}});
 window.addEventListener('resize',syncHomeLayout);
 window.addEventListener('beforeunload',stopAudio);
-async function boot(){const [p,sub]=hashRouteParts();if(['home','spreads','learn','cosmos','explore','journal','sales','register','login','checkout','account'].includes(p)){state.page=p;state.tool=p==='explore'&&allTools.some(t=>t[0]===sub)?sub:null}render();if(typeof Membership!=='undefined'&&Membership.blocked())return;try{const data=await Promise.all([api('/tarot/cards'),api('/tarot/spreads')]);if(data[0].cards?.length===78&&data[1].spreads?.length){state.cards=data[0].cards;state.spreads=normalizeSpreads(data[1].spreads);state.online=true}}catch{/* Local preview fallback is intentionally usable. */}render();if(state.page==='cosmos')fetchDailySky()}
+async function boot(){const [p,sub]=hashRouteParts();if(['home','spreads','learn','cosmos','explore','journal','chat','sales','register','login','checkout','account'].includes(p)){state.page=p;state.tool=p==='explore'&&allTools.some(t=>t[0]===sub)?sub:null}render();if(typeof Membership!=='undefined'&&Membership.blocked())return;try{const data=await Promise.all([api('/tarot/cards'),api('/tarot/spreads')]);if(data[0].cards?.length===78&&data[1].spreads?.length){state.cards=data[0].cards;state.spreads=normalizeSpreads(data[1].spreads);state.online=true}}catch{/* Local preview fallback is intentionally usable. */}render();if(state.page==='cosmos')fetchDailySky()}
 window.addEventListener('online',()=>{if(!state.online&&['home','spreads','learn'].includes(state.page)&&(typeof Membership==='undefined'||!Membership.blocked()))boot()});
 if(typeof Membership!=='undefined')Membership.initialize().then(boot);else boot();

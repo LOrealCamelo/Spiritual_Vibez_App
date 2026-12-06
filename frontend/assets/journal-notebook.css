@@ -1,0 +1,88 @@
+body[data-page="journal"] .art-grid .panel-copy{overflow-wrap:anywhere}
+body[data-page="journal"] .bottomdock{background:#fff2eb45}
+body[data-page="journal"] .bottomdock button{color:#47284f;text-shadow:0 1px 1px #fff6ed}
+
+.journal-notebook {
+  max-width:760px;
+  margin:18px auto 28px;
+  padding:clamp(12px,3vw,25px);
+  border:1px solid #e6c3d1;
+  border-radius:20px;
+  background:#fff4ee;
+  box-shadow:inset 6px 0 #dbb5c5,0 14px 35px #28143760;
+  color:#422b48;
+  scroll-margin-top:calc(var(--site-header-height,100px) + 14px);
+}
+.journal-notebook-header,.journal-notebook-footer{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:10px 16px;
+}
+.journal-notebook-header h2{margin:0;color:#542b59;font:clamp(25px,4vw,37px)/1.25 'Kaushan',cursive}
+.journal-notebook-header p{margin:4px 0;color:#60435f;font-size:.9rem}
+.journal-ink-tools{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:10px 0;
+  margin-top:6px;
+}
+.journal-ink-tools label{display:flex;align-items:center;gap:5px;font-weight:650}
+.journal-ink-hint{margin:0 0 8px;font-size:.88rem;line-height:1.4;color:#60435f}
+.journal-notebook button,.journal-ink-tools select{
+  min-height:44px;
+  padding:8px 12px;
+  border:1px solid #aa799b;
+  border-radius:10px;
+  font:inherit;
+  font-weight:650;
+  color:#492852;
+  background:#fffaf5;
+}
+.journal-notebook button[aria-pressed="true"]{
+  border-color:#6a426b;
+  background:#ead6e8;
+}
+.journal-paper{
+  position:relative;
+  margin:2px 0 14px;
+  border:1px solid #dcb8c2;
+  border-radius:4px 12px 12px 4px;
+  background:
+    linear-gradient(90deg,transparent calc(8% - 1px),#dcaabc calc(8% - 1px),#dcaabc 8%,transparent 8%),
+    repeating-linear-gradient(#fffaf4 0 23px,#ead6db 23px 24px);
+  box-shadow:inset 5px 0 12px #865a7338;
+}
+.journal-ink{
+  display:block;
+  width:100%;
+  height:auto;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  cursor:crosshair;
+}
+.journal-ink[data-ink-tool="eraser"]{cursor:cell}
+.journal-typed{display:grid;gap:7px;font-weight:650}
+.journal-typed textarea{
+  display:block;
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #aa799b;
+  border-radius:10px;
+  background:#fffaf5;
+  color:#422b48;
+  font:inherit;
+  font-weight:400;
+  line-height:1.5;
+  resize:vertical;
+}
+.journal-notebook-footer{margin-top:12px;justify-content:flex-start}
+.journal-notebook-footer button{background:#613760;border-color:#613760;color:#fff8fe}
+.journal-notebook-status{margin:0;color:#60435f;font-size:.88rem}
+.journal-saved-entry{padding:10px 0;border-bottom:1px solid #e6c3d166}
+.journal-saved-entry:last-child{border-bottom:0}
+.journal-saved-entry p{margin:0 0 8px;white-space:pre-wrap}

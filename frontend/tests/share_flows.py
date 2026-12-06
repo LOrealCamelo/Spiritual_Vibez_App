@@ -105,12 +105,14 @@ def exercise_sharing(page, screenshots):
 
  for route in ['home','spreads','learn','cosmos','explore','journal']:
   page.evaluate('(route)=>transition(route)',route)
-  if route=='learn':page.evaluate('state.learningModule="all";render()')
+  if route=='learn':page.evaluate('state.learningModule="all";state.cardDetail=null;state.filter="all";state.cardPage=0;render()')
   assert page.locator('main .content-card').count()==0,route
   assert page.locator('main [data-action="content-share"]').count()<=1,route
   if route=='home':assert page.locator('.home-feature').count()==6
   assert page.locator('main button button').count()==0,route
-  if route=='learn':assert page.locator('.deck-card').count()==78
+  if route=='learn':
+   assert page.locator('.deck-card').count()==8
+   assert page.get_by_text('Page 1 of 10',exact=True).is_visible()
   if route=='explore':assert page.locator('.explore-card').count()==19
   assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),route
  print(json.dumps({'sharing':'PNG attachment, readable caption, canonical invitation, download/copy fallback','journal':'full BaZi reading survives reload','card_actions':'one complete-reading action pair, no fragmented card controls'}))

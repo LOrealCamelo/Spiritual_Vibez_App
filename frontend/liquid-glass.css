@@ -25,27 +25,77 @@ body{background:radial-gradient(ellipse at 20% 40%,#a628b477,transparent 65%),li
 @media print{.birth-report{color:#222!important}.birth-report .panel-title{color:#222!important}}
 .bottomdock button{text-shadow:0 1px 3px #1a052de6,0 0 8px #1a052db3}.bottomdock button svg{filter:drop-shadow(0 1px 1px #1a052d99)}
 
-/* Original starry landscape only on the Web Moon calendar/Cosmos page. */
-body[data-page="cosmos"]{background:#0b0718 url('assets/cosmos-night-sky.png') center bottom/cover fixed no-repeat}
-body[data-page="cosmos"]:before{opacity:0}
-body[data-page="cosmos"] .moon-calendar-day{background:var(--clear-glass-fill);border:1px solid #ffffff70;color:#fff9fe;box-shadow:inset 1px 1px 1px #ffffff80}
-body[data-page="cosmos"] .moon-calendar-day small{color:#f6ecfc}
-body[data-page="cosmos"] .moon-event-day,body[data-page="cosmos"] .moon-day-selected{background:linear-gradient(135deg,#ffffff24,#ffffff05);border-color:#fff;outline-color:#fff8}
-body[data-page="cosmos"] .moon-selected-day,body[data-page="cosmos"] .lunar-health-note{background:linear-gradient(135deg,#ffffff12,#ffffff03);border:1px solid #ffffff60;color:#fff9fe}
-body[data-page="cosmos"] .lunar-daily-table{background:transparent;color:#fff9fe}
-body[data-page="cosmos"] .lunar-daily-table thead{background:#20103899}
-body[data-page="cosmos"] .lunar-daily-table button,body[data-page="cosmos"] .lunar-daily-table small{color:#fff9fe}
-body[data-page="cosmos"] .lunar-principal-row{background:#ffffff12}
-body[data-page="cosmos"] .lunar-daily-table th,body[data-page="cosmos"] .lunar-daily-table td{border-color:#ffffff35}
-/* A clear dark tint beneath calendar text preserves contrast over bright stars. */
-body[data-page="cosmos"] .moon-calendar{background:linear-gradient(135deg,#170c3640,#120b2c24)}
-body[data-page="cosmos"] .moon-calendar-day{background:linear-gradient(135deg,#0f092d38,#0c08251f)}
-body[data-page="cosmos"] .moon-weekday,body[data-page="cosmos"] .moon-calendar h2,body[data-page="cosmos"] .moon-calendar h3{color:#fff;text-shadow:0 1px 3px #070311cc}
-
 /* Shared scenic starting backdrop for every tab; artwork and clear panels stay intact. */
 body,body[data-page="cosmos"]{background:#0b0718;isolation:isolate}
 body:before,body[data-page="cosmos"]:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:1;background:url('assets/cosmos-night-sky.png') center bottom/cover no-repeat}
 @media(max-width:750px){body:before,body[data-page="cosmos"]:before{background-position:right bottom}}
+body[data-page="cosmos"]:before{
+ background-image:url('assets/cosmos-northern-lights.webp');
+ background-position:center;
+}
+@media(max-width:750px){body[data-page="cosmos"]:before{background-position:27% center}}
+body[data-page="explore"][data-tool=""]:before{
+ background-image:linear-gradient(115deg,#28103f52,#29113e26),url('assets/scenes/explore.webp');
+ background-position:center;
+}
+body[data-page="explore"][data-tool="natal"]:before{
+ background-image:linear-gradient(115deg,#21123d40,#1518461a),url('assets/scenes/natal.webp');
+ background-position:center;
+}
+body[data-page="spreads"]{--page-scene:url('assets/scenes/spreads.webp')}
+body[data-page="learn"]{--page-scene:url('assets/scenes/learn.webp')}
+body[data-page="journal"]{--page-scene:url('assets/scenes/journal.webp')}
+body[data-page="explore"][data-tool="moon"]{--page-scene:url('assets/scenes/moon.webp')}
+body[data-page="explore"][data-tool="bazi"]{--page-scene:url('assets/scenes/bazi.webp')}
+body[data-page="explore"][data-tool="houses"]{--page-scene:url('assets/scenes/houses.webp')}
+body[data-page="explore"][data-tool="asteroids"]{--page-scene:url('assets/scenes/asteroids.webp')}
+body[data-page="explore"][data-tool="astro"]{--page-scene:url('assets/scenes/astro.webp')}
+body[data-page="explore"][data-tool="calendar"]{--page-scene:url('assets/scenes/calendar.webp')}
+body[data-page="explore"][data-tool="metadata"]{--page-scene:url('assets/scenes/metadata.webp')}
+body[data-page="explore"][data-tool="life"]{--page-scene:url('assets/scenes/life.webp')}
+body[data-page="explore"][data-tool="numbers"]{--page-scene:url('assets/scenes/numbers.webp')}
+body[data-page="explore"][data-tool="rituals"]{--page-scene:url('assets/scenes/rituals.webp')}
+body[data-page="explore"][data-tool="love"]{--page-scene:url('assets/scenes/love.webp')}
+body[data-page="explore"][data-tool="cycle"]{--page-scene:url('assets/scenes/cycle.webp')}
+body[data-page="explore"][data-tool="shadow"]{--page-scene:url('assets/scenes/shadow.webp')}
+body[data-page="explore"][data-tool="runes"]{--page-scene:url('assets/scenes/runes.webp')}
+body[data-page="explore"][data-tool="pendulum"]{--page-scene:url('assets/scenes/pendulum.webp')}
+body[data-page="explore"][data-tool="oracle"]{--page-scene:url('assets/scenes/oracle.webp')}
+body[data-page="explore"][data-tool="store"]{--page-scene:url('assets/scenes/store.webp')}
+body:is([data-page="spreads"],[data-page="learn"],[data-page="journal"]):before,
+body[data-page="explore"][data-tool]:not([data-tool=""],[data-tool="natal"],[data-tool="sound"]):before{
+ background-image:linear-gradient(128deg,#23103980,#22113955),var(--page-scene);
+ background-position:var(--page-scene-position,center);
+}
+body[data-page="journal"]:before{background-image:linear-gradient(#421b4d21,#29143b4d),var(--page-scene)}
+body[data-page="explore"] .tool-heading :is(.page-title,.page-desc,.kicker){
+ text-shadow:0 1px 2px #231034,0 0 5px #231034cc;
+}
+body[data-page="explore"][data-tool=""] :is(.page-title,.page-desc,.kicker,.tool-group h2,.panel-title,.panel-description,.panel-meta,.panel-progress),
+body[data-page="explore"][data-tool="natal"] .natal-tool-heading :is(.page-title,.page-desc,.kicker){
+ text-shadow:0 1px 2px #231034,0 0 5px #231034cc;
+}
+body[data-page="explore"][data-tool=""] .sv-explore-welcome{
+ max-width:640px;
+ margin:0 0 24px;
+ padding:16px 18px;
+ border:1px solid #edcde484;
+ border-radius:18px;
+ background:#2e174abd;
+ color:#fff9fe;
+}
+body[data-page="explore"][data-tool=""] .sv-explore-welcome p{margin:6px 0 0;line-height:1.55}
+body[data-page="explore"][data-tool=""] .tiles .explore-card{
+ background:linear-gradient(140deg,#2c123e4b,#180e3645);
+}
+body[data-page="explore"][data-tool="natal"] .birth-input-layout>.glass{
+ background:linear-gradient(145deg,#251940d9,#17132bcc);
+ border-color:#d8c4ed99;
+}
+@media(max-width:750px){
+ body[data-page="explore"][data-tool="astro"]{--page-scene-position:25% center}
+ body[data-page="explore"][data-tool="pendulum"]{--page-scene-position:82% center}
+}
 @media print{body:before,body[data-page="cosmos"]:before{display:none}body{background:white!important}.birth-report{background:white!important;color:#222!important}}
 .natal-tool-heading .page-title{font-size:clamp(40px,4.2vw,62px);line-height:1.2;text-shadow:none}
 .explore-card[data-tool="natal"] .panel-title{font-size:24px}
@@ -54,6 +104,7 @@ body:before,body[data-page="cosmos"]:before{content:"";position:fixed;inset:0;z-
 .topbar__inner{min-height:124px;padding-top:6px;padding-bottom:6px}
 .brand.portrait-brand{display:grid;place-items:center;flex:0 0 108px;min-width:108px;width:108px;height:108px;border:1px solid #ffffffa0;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#ffffff15,#ffffff03);box-shadow:inset 1px 1px 1px #fff9,0 4px 14px #15072444}
 .brand.portrait-brand img{display:block;width:88%;height:88%;object-fit:contain;object-position:center;transform:none;border-radius:0}
+body:not([data-page="home"]) .brand.portrait-brand img{width:100%;height:100%;object-fit:cover}
 .home-hero{min-height:470px;margin:0;padding:32px 0 40px;display:flex;align-items:center;overflow:hidden;background:transparent;border:0;box-shadow:none}
 .hero-copy{width:min(860px,64%);max-width:none;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 .hero-wordmark{display:flex;align-items:baseline;gap:.18em;font-size:clamp(40px,5.35vw,80px);line-height:1.2;white-space:nowrap;color:#fff;margin:0 0 9px}
@@ -73,7 +124,9 @@ body:before,body[data-page="cosmos"]:before{content:"";position:fixed;inset:0;z-
 .hero-actions .btn{border:1px solid #ffffff99;background:linear-gradient(135deg,#180b3833,#180b3808);box-shadow:inset 1px 1px 1px #ffffff70,0 4px 12px #0d032e33}
 .hero-button-icon{display:inline-flex;align-items:center;justify-content:center}.hero-button-icon svg{width:19px;height:19px;stroke-width:1.8}
 .section-heading h2,.page-title,.tool-group h2,.reading-board h3,.phone-journey-heading,.panel-title,.panel-description,.panel-meta,.panel-progress,.bottomdock button,.nav button{ text-shadow:none }
-body[data-page="cosmos"] .moon-weekday,body[data-page="cosmos"] .moon-calendar h2,body[data-page="cosmos"] .moon-calendar h3{text-shadow:none}
+body[data-page="cosmos"] main :is(.page-title,.page-desc,.kicker,.btn,h2,h3,p,small,.moon-weekday,.moon-calendar-day,td,th){
+ text-shadow:0 1px 2px #0b0718,0 0 5px #0b0718b3;
+}
 .bottomdock button svg{filter:none}.phone-welcome{display:none}
 @media(min-width:751px){html{scroll-padding-top:146px}button,a,input,textarea,.birth-narrative h2{scroll-margin-top:146px}.birth-sidebar{top:144px;max-height:calc(100vh - 164px)}}
 @media(min-width:751px) and (max-width:1000px){.hero-copy{width:66%}.hero-wordmark{font-size:clamp(36px,5vw,50px)}.hero-copy h1{font-size:27px}.hero-actions{gap:8px}.hero-actions .btn{font-size:13px;padding:11px 13px}.home-hero>.hero-character{width:31%;right:1%}}
