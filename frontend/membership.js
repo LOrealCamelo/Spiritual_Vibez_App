@@ -37,7 +37,7 @@ const Membership=(()=>{
   }
   checkoutStep='';
   return '<aside id="home-membership" class="membership-invitation" aria-labelledby="home-membership-title">'+
-   '<h2 id="home-membership-title" tabindex="-1">Unlock access</h2><div class="home-membership-links">'+subscribeLink()+'</div></aside>';
+   '<h2 id="home-membership-title" tabindex="-1">Unlock access</h2><div class="home-membership-links">'+subscribeLink()+'<button type="button" class="home-login-link" data-action="nav:login">Log in</button></div></aside>';
  }
  function subscribeLink(){
   return '<a class="home-subscribe-link" href="#checkout" data-action="nav:checkout">Subscribe</a>';
