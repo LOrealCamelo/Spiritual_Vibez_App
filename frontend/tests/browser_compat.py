@@ -17,7 +17,8 @@ def exercise(base, screenshots):
    page.on('pageerror', lambda error: errors.append(str(error)))
    page.goto(base, wait_until='networkidle')
    page.wait_for_function('state.online')
-   ids = page.evaluate('allTools.map(t=>t[0])')
+   tools_by_group = page.evaluate('Object.entries(tools).flatMap(([group,items])=>items.map(([id])=>[group,id]))')
+   ids = [tool for group,tool in tools_by_group]
    assert len(ids) == 19 and len(set(ids)) == 19
    for width in [320, 375, 390, 430, 1440]:
     page.set_viewport_size({'width': width, 'height': 900})
@@ -31,8 +32,9 @@ def exercise(base, screenshots):
      page.locator(nav+' [data-action="nav:'+route+'"]').click()
      assert page.evaluate('state.page') == route
    page.set_viewport_size({'width': 390, 'height': 844})
-   for tool in ids:
+   for group,tool in tools_by_group:
     page.evaluate('transition("explore")')
+    page.get_by_role('group',name='Explore categories').get_by_role('button',name=group,exact=True).click()
     page.locator('.explore-card[data-action="tool:'+tool+'"]').click()
     assert page.evaluate('state.tool') == tool
     assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'), (engine, tool)

@@ -254,6 +254,7 @@ def exercise(base_url, screenshots):
   assert page.get_by_role('button',name='Undo',exact=True).is_enabled()
   page.get_by_role('button',name='Mood Check-In',exact=True).click();page.get_by_role('button',name='Log mood 😊').click();assert 'Latest check-in' in page.locator('main').inner_text()
   page.evaluate('transition("cosmos")');page.wait_for_function('state.transit!==null&&!skyUI.loading')
+  page.get_by_role('button',name='Today’s sky',exact=True).click()
   assert page.evaluate('state.transit.planets.length')==10
   assert page.locator('.cosmos-overview').evaluate('(panel)=>getComputedStyle(panel).display')=='grid'
   page.get_by_role('button',name='Planets',exact=True).click()
