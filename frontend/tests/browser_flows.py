@@ -296,9 +296,11 @@ def exercise(base_url, screenshots):
     page.locator('img').evaluate_all('(imgs)=>imgs.forEach(i=>i.loading="eager")');page.wait_for_function('Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)');page.evaluate('document.fonts.ready')
     assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),(label,name)
     if name=='home':
+     assert 'optimized/cartoon_me_transparent1.webp' in page.locator('.brand.portrait-brand img').get_attribute('src')
      assert page.locator('.home-room-scene').evaluate('(n)=>getComputedStyle(n).backgroundImage.includes("optimized/home-mystic-room-arabic.webp")'),(label,name,'room backdrop')
      assert page.locator('.mystic-tarot-art').count()==1,(label,name,'new tarot artwork')
     else:
+     assert 'scenes/home-guide.webp' in page.locator('.brand.portrait-brand img').get_attribute('src')
      backdrop={'cosmos':'cosmos-northern-lights.webp','explore':'scenes/explore.webp'}.get(name,'scenes/'+name+'.webp')
      assert page.evaluate('(file)=>getComputedStyle(document.body,"::before").backgroundImage.includes(file)',backdrop),(label,name,'scenic backdrop')
     if name not in ['cosmos','home']:assert page.locator('.fresh-panel').count()>0,(label,name)
