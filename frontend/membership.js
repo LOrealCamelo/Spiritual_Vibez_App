@@ -31,6 +31,7 @@ const Membership=(()=>{
  const plans=()=>config.plans||[{id:'month',label:'Monthly',price_cents:599}];
  const planFor=id=>plans().find(p=>p.id===id)||plans()[0];
  function invitation(){
+  if(!ready)return '';
   const account='<button type="button" class="home-account-link" data-member-action="open">Account</button>';
   if(!config.required||user?.active){
    return config.accounts_configured===false?'':'<div class="home-membership-account">'+account+'</div>';
@@ -146,6 +147,7 @@ const Membership=(()=>{
   return html;
  }
  function screen(route='account'){
+  if(!ready)return '<section class="membership-panel" role="status"><h1>'+(route==='checkout'?'Unlock access':'Your Spiritual Vibz account')+'</h1><p>Connecting to account services…</p></section>';
   if(route==='checkout'&&!config.unavailable&&config.accounts_configured!==false)return checkout();
   let html='<section class="membership-panel" aria-labelledby="account-heading"><h1 id="account-heading">'+(!user&&mode==='register'?'Create your account':route==='checkout'?'Unlock access':'Your Spiritual Vibz account')+'</h1>';
   if(config.accounts_configured===false)return html+'<p>Account setup is not active yet. Please contact the owner before sending payment.</p></section>';
