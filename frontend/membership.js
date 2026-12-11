@@ -28,6 +28,7 @@ const Membership=(()=>{
  const field=(name,label,type='text',extra='')=>'<label>'+label+'<input name="'+name+'" type="'+type+'" '+extra+' required></label>';
  const button=(label,action,disabled=false)=>'<button type="button" data-member-action="'+action+'" '+(busy||disabled?'disabled':'')+'>'+label+'</button>';
  const money=cents=>'$'+(cents/100).toFixed(2)+' USD';
+ const dateLabel=seconds=>seconds?new Date(seconds*1000).toLocaleString():'Not recorded';
  const plans=()=>config.plans||[{id:'month',label:'Monthly',price_cents:599}];
  const planFor=id=>plans().find(p=>p.id===id)||plans()[0];
  function invitation(){
@@ -52,11 +53,12 @@ const Membership=(()=>{
   return '<section class="checkout-manual" aria-labelledby="checkout-manual-title">'+
    '<h3 id="checkout-manual-title" tabindex="-1">Pay '+money(plan.price_cents)+' with '+label+'</h3>'+
    '<p>Send the exact amount to <strong>'+recipient+'</strong>. Then enter the handle you paid from so we can verify your payment.</p>'+
+   '<p class="checkout-account-note"><strong>Account email:</strong> '+esc(user.email)+'. This signed-in account is automatically attached to your payment request. You do not need to email us separately. Never share your password.</p>'+
    '<p><a class="membership-checkout-link" href="'+esc(config[manualProvider])+'" target="_blank" rel="noopener noreferrer">Open '+label+'</a></p>'+
    '<form data-member-form="payment"><input type="hidden" name="plan" value="'+esc(plan.id)+'"><input type="hidden" name="provider" value="'+manualProvider+'">'+
    field('handle',cash?'Your Cash App $Cashtag':'Your Venmo @username','text','autocomplete="off" maxlength="50" value="'+esc(manualHandle)+'"')+
    '<button '+(busy?'disabled':'')+'>Submit payment for verification</button></form>'+
-   '<p>Access begins after the owner verifies payment. This one-time payment does not cancel an existing subscription.</p></section>';
+   '<p>Access begins after the owner verifies payment. This one-time payment does not cancel an existing subscription. Keep your receipt until your request is approved.</p></section>';
  }
  function planChoices(legend,manual=false){
   const plan=planFor(selectedPlan);
@@ -99,8 +101,10 @@ const Membership=(()=>{
  function checkoutGuest(plan){
   if(checkoutStep){
    const heading={code:'Redeem an access code',restore:'Restore your access',payment:'Continue to payment',manual:'Pay with '+manualLabel(manualProvider)}[checkoutStep];
-   const description=checkoutStep==='code'?'Use your email to save the access from your code.':
-    checkoutStep==='restore'?'Log in with the email you used to unlock access.':'Use your email to save your access so you can restore it later.';
+   const description=checkoutStep==='code'?'Create an account or sign in before redeeming a code. The membership will be attached to that account.':
+    checkoutStep==='restore'?'Log in with the email you used to unlock access.':
+    checkoutStep==='manual'?'Create your Spiritual Vibez account or sign in first. Your account email will automatically be attached to your Cash App or Venmo payment request. After signing in, you will return to this payment step. You do not need to email us separately. Never share your password.':
+    'Create an account or sign in so your purchase and membership are attached to your email address.';
    let html='<section class="checkout-step"><h2>'+heading+'</h2>'+
     (checkoutStep==='payment'?'<p><strong>'+esc(plan.label)+' access</strong> · '+esc(paymentTerms(plan))+'</p>':'')+
     (checkoutStep==='manual'?'<p>'+manualTerms(plan)+'</p>':'')+
@@ -173,10 +177,10 @@ const Membership=(()=>{
   return html+'</section>';
  }
  function adminScreen(){
-  return '<section class="membership-admin"><h2>Owner dashboard</h2>'+button('Refresh owner dashboard','admin')+'<h3>Payment verification</h3><p>Open your payment app and independently verify the completed receipt for the plan and exact amount shown below, recipient, sender handle and payment date/time. A handle alone is not proof of payment. Never approve based only on this form, an email or a screenshot.</p>'+adminPayments.map(p=>'<article><p>#'+p.id+' · '+esc(p.email)+' · '+esc(p.provider)+' · '+esc(planFor(p.plan||'month').label)+' · '+money(p.price_cents??599)+' · '+(p.sender_handle?'Sender: '+esc(p.sender_handle):'Submitted reference: '+esc(p.reference))+' · '+esc(p.status)+'</p>'+(p.status==='pending'?button('Approve verified '+money(p.price_cents??599)+' receipt','approve:'+p.id)+button('Reject request','reject:'+p.id):'')+'</article>').join('')+
+  return '<section class="membership-admin"><h2>Owner dashboard</h2>'+button('Refresh owner dashboard','admin')+'<h3>Payment verification</h3><p>Open your payment app and independently verify the completed receipt for the plan and exact amount shown below, recipient, sender handle and payment date/time. A handle alone is not proof of payment. Never approve based only on this form, an email or a screenshot.</p>'+adminPayments.map(p=>'<article><p><strong>Request #'+p.id+'</strong> · '+esc(p.email)+' · '+esc(p.provider)+' · '+esc(planFor(p.plan||'month').label)+' · '+money(p.price_cents??599)+' · '+(p.sender_handle?'Sender: '+esc(p.sender_handle):'Submitted reference: '+esc(p.reference))+' · '+esc(p.status)+' · Submitted: '+dateLabel(p.created)+'</p>'+(p.note?'<p>Review note: '+esc(p.note)+'</p>':'')+(p.status==='pending'?button('Approve verified '+money(p.price_cents??599)+' receipt','approve:'+p.id)+button('Reject request','reject:'+p.id):'')+'</article>').join('')+
    '<h3>Create a unique single-use gift</h3><form data-member-form="gift"><label>Access granted<select name="kind"><option value="month">One calendar month</option><option value="lifetime">Lifetime</option></select></label><label>Code must be redeemed within (days)<input name="valid_days" type="number" min="1" max="365" value="30" required></label><button '+(busy?'disabled':'')+'>Generate new gift code</button></form>'+(oneTime?'<p>Copy and deliver privately now. This secret is shown only in this session:</p><output class="membership-secret">'+esc(oneTime)+'</output>':'')+
-   '<h3>Gift status</h3>'+adminGifts.map(g=>'<article>'+esc(g.kind)+' · '+(g.redeemed_by?'Used':g.revoked?'Revoked':g.expires*1000<Date.now()?'Expired':'Unused')+(g.redeemed_by||g.revoked?'':button('Revoke unused code','revoke:'+g.hash))+'</article>').join('')+
-   '<h3>Account recovery and access</h3><p>Issue a recovery code only after privately verifying the account owner. Suspending access or granting a gift does not cancel existing PayPal billing; manage that separately in PayPal.</p>'+adminMembers.map(u=>'<article>'+esc(u.email)+' · '+(u.active?'Active':'Inactive')+button('Issue private recovery code','recover:'+u.id)+(u.admin?'':button(u.disabled?'Restore account access':'Suspend account access',(u.disabled?'restore:':'suspend:')+u.id))+'</article>').join('')+'</section>';
+   '<h3>Gift status</h3>'+adminGifts.map(g=>'<article><p>'+esc(g.kind)+' · '+(g.redeemed_by?'Used':g.revoked?'Revoked':g.expires*1000<Date.now()?'Expired':'Unused')+' · Expires: '+dateLabel(g.expires)+'</p>'+(g.redeemed_by||g.revoked?'':button('Revoke unused code','revoke:'+g.hash))+'</article>').join('')+
+   '<h3>Account recovery and access</h3><p>Issue a recovery code only after privately verifying the account owner. Suspending access or granting a gift does not cancel existing PayPal billing; manage that separately in PayPal.</p>'+adminMembers.map(u=>'<article><p><strong>'+esc(u.email)+'</strong> · '+(u.admin?'Administrator':u.disabled?'Suspended':u.lifetime?'Lifetime access':u.expires*1000>Date.now()?'Active':'Expired / inactive')+' · '+(u.lifetime||u.admin?'No expiry':u.expires?'Access through '+dateLabel(u.expires):'No active paid period')+'</p>'+(u.admin?'':button('Issue private recovery code','recover:'+u.id)+(u.disabled?'':button('Suspend account access','suspend:'+u.id))+(u.disabled?button('Restore account access','restore:'+u.id):''))+'</article>').join('')+'</section>';
  }
  function cleanPrivateState(){
   selectedPlan='month';checkoutStep='';manualProvider='';manualHandle='';manualOpen=false;stripeContext=null;
@@ -234,7 +238,11 @@ const Membership=(()=>{
    }
    if(kind==='forgot'){message=(await request('/forgot-password',values)).message;}
    if(kind==='reset'){message=(await request('/reset-password',values)).message;mode='login';}
-   if(kind==='payment'){message=(await request('/payments',values)).message;manualHandle='';manualProvider='';}
+   if(kind==='payment'){
+    const result=await request('/payments',values);
+    message='Payment request #'+result.id+' submitted for '+money(result.price_cents)+' ('+planFor(result.plan).label+'). It is pending owner verification and is linked to '+user.email+'. Access will be activated after the receipt is verified and approved. Keep your receipt; no separate email is needed.';
+    manualHandle='';manualProvider='';
+   }
    if(kind==='redeem'){message=(await request('/redeem',values)).message;await refresh();if(typeof boot==='function')await boot();}
    if(kind==='gift'){const result=await request('/admin/gifts',{...values,valid_days:Number(values.valid_days)});oneTime=result.code;await loadAdmin();message=result.message;}
   });
