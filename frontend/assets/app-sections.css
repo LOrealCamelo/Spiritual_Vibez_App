@@ -274,26 +274,21 @@ body[data-page="chat"] .page-title{font-family:'DM Sans',sans-serif;font-weight:
 @media(max-width:420px){.community-room-list{grid-template-columns:1fr}.community-welcome{padding:13px}.community-profile-avatar{flex-basis:46px;width:46px;height:46px}.community-room-heading{align-items:flex-start;flex-direction:column}.community-messages{height:38dvh}}
 
 
-/* Compact daily-sky weather-style shortcut in the sticky home navigation. */
-.home-sky-card{position:relative;isolation:isolate;display:grid;grid-template-columns:58px minmax(0,1fr) 18px;align-items:center;gap:10px;flex:0 1 330px;min-width:190px;max-width:360px;min-height:62px;padding:7px 11px;border:1px solid #f5d9ffbd;border-radius:18px;background:linear-gradient(120deg,#ffffff35,#ffffff18 55%,#a7c4ff25);box-shadow:inset 0 1px #ffffffa8,0 5px 18px #18072d38;color:#fff;text-align:left;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden}
-.home-sky-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 16% 50%,#b99aff52,transparent 38%),linear-gradient(100deg,#28123b70,#140d3270)}
-.home-sky-art{position:relative;display:grid;place-items:center;width:52px;height:48px;border-radius:14px;background:radial-gradient(circle,#a99ce957,transparent 70%)}
-.home-sky-moon{font-size:36px;line-height:1;color:#fff2c9;text-shadow:0 0 8px #fff,0 0 22px #a6a8ff;animation:homeMoonDrift 7s ease-in-out infinite}
+
+/* Full miniature Cosmos & Transits experience embedded in the home page. */
+.home-sky-card{position:relative;display:grid;gap:13px;width:min(100% - 30px,1080px);margin:18px auto 24px;padding:clamp(14px,2.2vw,24px);border:1px solid #f5d9ffbd;border-radius:25px;background:linear-gradient(125deg,rgba(27,13,54,.96),rgba(44,25,83,.93) 52%,rgba(17,35,67,.95));box-shadow:inset 0 1px #ffffffa8,0 10px 28px #18072d35;color:#fff;text-align:left;overflow:hidden;isolation:isolate}
+.home-sky-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 12% 8%,#a88cff42,transparent 38%),radial-gradient(ellipse at 88% 80%,#66b8ed24,transparent 42%)}
+.home-sky-head{display:grid;grid-template-columns:76px minmax(0,1fr) 24px;gap:14px;align-items:center}
+.home-sky-art{position:relative;display:grid;place-items:center;width:72px;height:68px;border-radius:22px;background:radial-gradient(circle,#a99ce97a,transparent 70%)}
+.home-sky-moon{font-size:54px;line-height:1;color:#fff2c9;text-shadow:0 0 8px #fff,0 0 22px #a6a8ff;animation:homeMoonDrift 7s ease-in-out infinite}
 .home-sky-star{position:absolute;color:#fff8d6;text-shadow:0 0 9px #fff;animation:homeStarTwinkle 2.4s ease-in-out infinite}
-.home-sky-star.star-one{top:1px;right:4px;font-size:14px}
-.home-sky-star.star-two{bottom:4px;left:4px;font-size:11px;animation-delay:.7s}
-.home-sky-star.star-three{top:9px;left:7px;font-size:20px;animation-delay:1.2s}
-.home-sky-orbit{position:absolute;width:43px;height:16px;border:1px solid #c9c1ff66;border-radius:50%;transform:rotate(-24deg)}
-.home-sky-orbit i{position:absolute;right:3px;top:0;width:5px;height:5px;border-radius:50%;background:#f4d68e;box-shadow:0 0 7px #fff}
-.home-sky-copy{display:grid;gap:3px;min-width:0}
-.home-sky-eyebrow{font-size:.58rem;letter-spacing:.14em;font-weight:900;color:#f6dca5}
-.home-sky-copy strong{font-size:.79rem;line-height:1.2;color:#fff9ff;white-space:normal}
-.home-sky-summary{font-size:.71rem;color:#f0e7ff;line-height:1.2}
-.home-sky-planets{font-size:.61rem;color:#d7d2f6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.home-sky-arrow{font-size:1.6rem;color:#ffdf9e}
-@keyframes homeMoonDrift{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-3px) rotate(5deg)}}
-@keyframes homeStarTwinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
-@media(max-width:1200px){.home-sky-card{flex-basis:280px;min-width:175px;grid-template-columns:48px minmax(0,1fr) 14px;gap:7px;padding-inline:8px}.home-sky-art{width:44px;height:42px}.home-sky-copy strong{font-size:.72rem}}
-@media(max-width:750px){.topbar__inner:has(.home-sky-card){min-height:76px;gap:7px;padding:8px 9px}.home-sky-card{flex:1;min-width:0;max-width:none;min-height:58px;grid-template-columns:37px minmax(0,1fr) 12px;gap:5px;padding:5px 7px;border-radius:14px}.home-sky-art{width:36px;height:38px}.home-sky-moon{font-size:29px}.home-sky-orbit{width:32px;height:12px}.home-sky-copy strong{font-size:clamp(.56rem,2.3vw,.7rem)}.home-sky-summary{font-size:.62rem}.home-sky-planets{font-size:.55rem}.home-sky-eyebrow{font-size:.49rem}.home-sky-arrow{font-size:1.2rem}.topbar__inner:has(.home-sky-card) .header-identity .brand{min-width:0}.topbar__inner:has(.home-sky-card) .header-identity img{width:48px;height:48px;object-fit:cover;border-radius:50%}}
-@media(max-width:360px){.home-sky-card{grid-template-columns:31px minmax(0,1fr) 9px;gap:4px;padding-inline:5px}.home-sky-art{width:30px}.home-sky-copy strong{font-size:.55rem}.home-sky-planets{display:none}.home-sky-arrow{font-size:1rem}}
+.home-sky-star.star-one{top:1px;right:4px;font-size:14px}.home-sky-star.star-two{bottom:4px;left:4px;font-size:11px;animation-delay:.7s}.home-sky-star.star-three{top:9px;left:7px;font-size:20px;animation-delay:1.2s}
+.home-sky-orbit{position:absolute;width:57px;height:22px;border:1px solid #c9c1ff66;border-radius:50%;transform:rotate(-24deg)}.home-sky-orbit i{position:absolute;right:3px;top:0;width:6px;height:6px;border-radius:50%;background:#f4d68e;box-shadow:0 0 7px #fff}
+.home-sky-heading{display:grid;gap:4px;min-width:0}.home-sky-eyebrow{font-size:.64rem;letter-spacing:.16em;font-weight:900;color:#f6dca5}.home-sky-heading strong{font-size:clamp(1rem,2vw,1.35rem);line-height:1.2;color:#fff9ff}.home-sky-date{font-size:.76rem;color:#d8c9f1}.home-sky-arrow{font-size:1.5rem;color:#ffdf9e}
+.home-sky-live{display:grid;grid-template-columns:100px minmax(0,1fr);gap:16px;align-items:center;padding:13px;border:1px solid #ffffff30;border-radius:19px;background:linear-gradient(110deg,#ffffff10,#ffffff05)}
+.home-sky-moon-art{display:grid;place-items:center;min-height:88px}.home-sky-moon-art svg{display:block;width:min(100%,96px);height:auto;max-height:96px;filter:drop-shadow(0 0 12px #c2b5ff80)}.home-sky-moon-info{display:grid;gap:5px}.home-sky-moon-info b{font-size:1.05rem;color:#fff2cf}.home-sky-moon-info span{font-size:.78rem;color:#e7def6;line-height:1.35}.home-sky-planet-title{font-size:.65rem;letter-spacing:.15em;font-weight:900;color:#f6dca5}
+.home-sky-planets{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:7px}.home-sky-planet{display:grid;gap:3px;padding:9px 10px;border-radius:13px;border:1px solid #ffffff24;background:#ffffff0b}.home-sky-planet b{font-size:.78rem;color:#fff}.home-sky-planet small{font-size:.67rem;color:#d6c9ed;line-height:1.3}
+.home-sky-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;padding-top:8px;border-top:1px solid #ffffff25;color:#e5d7f3;font-size:.72rem}
+@keyframes homeMoonDrift{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-3px) rotate(5deg)}}@keyframes homeStarTwinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@media(max-width:560px){.home-sky-card{width:calc(100% - 20px);margin:14px auto 18px;padding:13px;border-radius:19px;gap:10px}.home-sky-head{grid-template-columns:55px minmax(0,1fr) 16px;gap:8px}.home-sky-art{width:54px;height:54px}.home-sky-moon{font-size:42px}.home-sky-orbit{width:44px;height:17px}.home-sky-live{grid-template-columns:66px minmax(0,1fr);gap:9px;padding:9px}.home-sky-moon-art{min-height:65px}.home-sky-moon-art svg{max-height:66px}.home-sky-moon-info b{font-size:.9rem}.home-sky-moon-info span{font-size:.69rem}.home-sky-planets{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.home-sky-planet{padding:7px}.home-sky-planet b{font-size:.69rem}.home-sky-planet small{font-size:.6rem}.home-sky-foot{font-size:.65rem}}
 @media(prefers-reduced-motion:reduce){.home-sky-moon,.home-sky-star{animation:none}}
