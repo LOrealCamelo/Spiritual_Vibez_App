@@ -1,8 +1,9 @@
 'use strict';
 const HomeSkyCard=(()=>{
- let requestId=0,loading=false,lastLoaded=0;
+ let requestId=0,loading=false,lastLoaded=0,timer=null;
  const markup=()=>'<button type="button" class="home-sky-card" data-action="nav:cosmos" aria-label="Open the full Cosmos and Transits page"><span class="home-sky-art" aria-hidden="true"><span class="home-sky-moon">☾</span><span class="home-sky-star star-one">✦</span><span class="home-sky-star star-two">✧</span><span class="home-sky-star star-three">·</span><span class="home-sky-orbit"><i></i></span></span><span class="home-sky-copy"><span class="home-sky-eyebrow">TONIGHT’S SKY</span><strong>Daily Moon & Planetary Alignments</strong><span class="home-sky-summary" data-home-sky-summary>Loading current sky…</span><span class="home-sky-planets" data-home-sky-planets>Moon · planets · lunar calendar</span></span><span class="home-sky-arrow" aria-hidden="true">›</span></button>';
  async function mount(){
+  if(!timer)timer=setInterval(()=>{if(!document.hidden&&document.querySelector('.home-sky-card')){lastLoaded=0;mount()}},60000);
   const card=document.querySelector('.home-sky-card');if(!card||loading||Date.now()-lastLoaded<60000)return;
   loading=true;const id=++requestId;
   try{
@@ -20,5 +21,6 @@ const HomeSkyCard=(()=>{
    if(card.isConnected)card.querySelector('[data-home-sky-summary]').textContent='Sky data temporarily unavailable';
   }finally{loading=false;}
  }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.querySelector('.home-sky-card')){lastLoaded=0;mount()}});
  return {markup,mount};
 })();
