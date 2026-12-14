@@ -157,3 +157,32 @@
   .cosmos-moon{grid-template-columns:minmax(0,1fr)}
   .cosmos-moon-portrait{margin:6px auto}
 }
+
+
+/* Full-size Cosmos page echoes the compact animated sky card. */
+.cosmos-page{position:relative;isolation:isolate;padding:clamp(10px,2vw,24px);border:1px solid #cbb6f044;border-radius:30px;overflow:hidden;background:radial-gradient(ellipse at 16% 8%,#6052a94d,transparent 38%),radial-gradient(ellipse at 90% 35%,#374c9560,transparent 35%),linear-gradient(155deg,#090d26f5,#17102ff2 52%,#28153bf5);box-shadow:0 22px 65px #08051d88}
+.cosmos-page:before,.cosmos-page:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.cosmos-page:before{opacity:.7;background-image:radial-gradient(#fff8d8 1px,transparent 1.8px),radial-gradient(#b8c8ff 1px,transparent 2px),radial-gradient(#ffffffb8 .8px,transparent 1.7px);background-size:83px 91px,137px 119px,47px 53px;background-position:4px 8px,39px 29px,21px 16px;animation:cosmosStarDrift 38s linear infinite}
+.cosmos-page:after{background:radial-gradient(ellipse at 50% 0%,#8f7de02b,transparent 54%);opacity:.8}
+.cosmos-page>*{position:relative}
+.cosmos-page .page-title{font-family:'DM Sans',sans-serif;font-weight:900;letter-spacing:-.045em;color:#fff9ff;text-shadow:0 0 22px #a48bff88}
+.cosmos-page .page-desc{color:#e7e4ff}
+.cosmos-page .kicker{color:#ffe3a7}
+.cosmos-page .cosmos-overview,.cosmos-page .cosmos-placements,.cosmos-page .cosmos-calendar{background:linear-gradient(135deg,#ffffff1c,#b9a5ff0c 52%,#ffffff0a);border-color:#d6c5ff5c;box-shadow:inset 0 1px #ffffff2b,0 15px 42px #03030e66;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.cosmos-page .cosmos-overview{border-top-color:#ffe2a4}
+.cosmos-page .cosmos-moon-portrait{background:radial-gradient(circle,#e6dcff33,#7260c41a 66%,transparent 70%);box-shadow:0 0 34px #b7aaff36,inset 0 0 18px #fff2}
+.cosmos-page .cosmos-moon-portrait svg{filter:drop-shadow(0 0 10px #f4e6ff88);animation:cosmosMoonFloat 8s ease-in-out infinite}
+.cosmos-page .cosmos-moon-copy h2{font-family:'DM Sans',sans-serif;font-weight:900;letter-spacing:-.025em;color:#ffe7b4}
+.cosmos-page .cosmos-planet{background:linear-gradient(120deg,#ffffff15,#9e8bff0d);border-color:#d3c0ff52;box-shadow:inset 0 1px #ffffff20}
+.cosmos-page .cosmos-planet-symbol{background:radial-gradient(circle,#e7d8ff22,transparent 75%);box-shadow:0 0 17px #c4b4ff24;animation:cosmosPlanetFloat 6s ease-in-out infinite}
+.cosmos-page .cosmos-planet:nth-child(2n) .cosmos-planet-symbol{animation-delay:-2s}
+.cosmos-page .cosmos-planet:nth-child(3n) .cosmos-planet-symbol{animation-delay:-4s}
+.cosmos-page .cosmos-planet-copy h3{color:#fff9ff}
+.cosmos-page .cosmos-planet-copy p,.cosmos-page .cosmos-planet-status p{color:#e2dcf7}
+.cosmos-page .cosmos-motion{background:#17454c;color:#d5fff6}
+.cosmos-page .cosmos-motion-retrograde{background:#562c55;color:#ffe0f3}
+.cosmos-page .cosmos-actions .btn{background:linear-gradient(120deg,#9d70ca88,#4e467d88);border-color:#e4d0ff;color:#fff9ff}
+@keyframes cosmosStarDrift{from{transform:translateY(0)}to{transform:translateY(-45px)}}
+@keyframes cosmosMoonFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes cosmosPlanetFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.cosmos-page:before,.cosmos-page .cosmos-moon-portrait svg,.cosmos-page .cosmos-planet-symbol{animation:none}}
