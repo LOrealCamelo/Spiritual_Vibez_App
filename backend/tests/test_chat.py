@@ -39,3 +39,46 @@ def test_chat_validation_and_rate_limit(setup):
     assert len(messages) == 8
     assert all(message['can_remove'] and message['mine'] for message in messages)
     assert client.delete(f"{PATH}/{messages[0]['id']}", headers=member).status_code == 200
+
+
+def test_topic_rooms_are_isolated_and_moderation_blocks_prohibited_topics(setup):
+    client, _ = setup
+    member = signup(client, 'topic-reader@example.test')
+    rooms = client.get('/api/account/chat/rooms', headers=member)
+    assert rooms.status_code == 200
+    room_ids = {room['id'] for room in rooms.json()['rooms']}
+    assert {'tarot', 'cosmos-transits', 'moon-phases', 'numerology', 'general'} <= room_ids
+
+    sent = client.post(PATH, headers=member, json={
+        'display_name': 'LunaReader', 'body': 'I pulled The Star today and it made me think about hope.',
+        'room_id': 'tarot'
+    })
+    assert sent.status_code == 201
+    tarot = client.get(PATH+'?room_id=tarot', headers=member).json()
+    general = client.get(PATH+'?room_id=general', headers=member).json()
+    assert len(tarot['messages']) == 1
+    assert tarot['messages'][0]['room_id'] == 'tarot'
+    assert general['messages'] == []
+
+    blocked = [
+        'Let us debate the election and political parties.',
+        'Religious debate about Christianity is not allowed here.',
+        'Send nudes to me.',
+        'I will kill them.',
+        'You are a nigger.',
+        'You are a fucking idiot.',
+    ]
+    for body in blocked:
+        response = client.post(PATH, headers=member, json={
+            'display_name': 'LunaReader', 'body': body, 'room_id': 'tarot'
+        })
+        assert response.status_code == 422, body
+
+    assert client.post(PATH, headers=member, json={
+        'display_name': 'LunaReader', 'body': 'I love learning about the Moon phases and tarot symbols.',
+        'room_id': 'moon-phases'
+    }).status_code == 201
+    assert client.post(PATH, headers=member, json={
+        'display_name': 'LunaReader', 'body': 'A helpful topic.',
+        'room_id': 'not-a-room'
+    }).status_code == 404
