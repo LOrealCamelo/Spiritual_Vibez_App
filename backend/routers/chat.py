@@ -37,12 +37,12 @@ BLOCKED_PHRASES = (
     'kill yourself', 'kill them', 'shoot them', 'bomb threat',
     'rape threat', 'sexual assault threat', 'send nudes', 'explicit sexual',
 )
-PROFANITY = {'fuck','fucking','shit','bullshit','bitch','asshole','bastard','cunt','motherfucker'}
+PROFANITY = {'fuck','fucking','shit','bullshit','bitch','asshole','bastard','cunt','motherfucker','damn','crap','piss'}
 HATE_TERMS = {'nigger','nigga','faggot','kike','spic','chink','wetback','tranny'}
-SEXUAL_TERMS = {'porn','xxx','blowjob','handjob','dickpic','sexting'}
-VIOLENCE_TERMS = {'murder','mutilate','dismember','behead','massacre','stab','shoot','bomb'}
-POLITICAL_TERMS = {'democrat','republican','liberal','conservative','president','senator','congress','politician','politics'}
-RELIGION_DEBATE_TERMS = {'christianity','islam','judaism','hinduism','atheism','church','mosque','synagogue','religion'}
+SEXUAL_TERMS = {'sex','sexual','sexuality','porn','pornography','xxx','blowjob','handjob','dickpic','sexting'}
+VIOLENCE_TERMS = {'violence','violent','murder','mutilate','dismember','behead','massacre','stab','shoot','bomb'}
+POLITICAL_TERMS = {'politics','political','democrat','republican','liberal','conservative','president','senator','congress','politician'}
+RELIGION_DEBATE_TERMS = {'religion','religious','christianity','islam','judaism','hinduism','atheism','church','mosque','synagogue'}
 
 class MessageInput(BaseModel):
     display_name: str = Field(min_length=2, max_length=24)
