@@ -131,8 +131,14 @@ def database():
         ]:
             if name not in columns:
                 conn.execute(f'ALTER TABLE payments ADD COLUMN {name} {definition}')
-        for filename in ('memberships_v3.sql', 'memberships_v5.sql'):
+        for filename in ('memberships_v3.sql', 'memberships_v5.sql', 'memberships_v6.sql'):
             migration = Path(__file__).resolve().parents[1] / 'sql' / filename
+            if filename == 'memberships_v6.sql':
+                columns = {row['name'] for row in conn.execute('PRAGMA table_info(chat_messages)')}
+                if 'room_id' not in columns:
+                    conn.execute("ALTER TABLE chat_messages ADD COLUMN room_id TEXT NOT NULL DEFAULT 'general'")
+                    conn.execute('CREATE INDEX IF NOT EXISTS chat_messages_room_recent ON chat_messages(room_id, created_at DESC, id DESC)')
+                continue
             conn.executescript(migration.read_text().replace('BIGINT', 'INTEGER'))
         conn.commit()
         yield conn

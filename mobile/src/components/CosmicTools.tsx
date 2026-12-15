@@ -126,6 +126,23 @@ export function NativeMoonCalendar({timezone,zodiac,currentDate,selectedDate,onS
  <Text style={s.heading}>This month’s principal phases</Text>{data.events.map((e:any)=><ContentSection key={e.at_utc} style={s.section}><Text style={s.label}>{e.emoji} {e.phase}</Text><Text style={s.body}>{localTime(e.at_local)}</Text></ContentSection>)}<Text style={s.body}>{data.note}</Text><ContentActions title={data.title||'Moon calendar'} value={data} route="cosmos"/></>:null}</View>;
 }
 
+export function NativeDailySkyMini({onOpen}:{onOpen:()=>void}){
+ const [data,setData]=useState<any>(null),[error,setError]=useState(''),[loading,setLoading]=useState(false),[revision,setRevision]=useState(0);
+ const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+ useEffect(()=>{let active=true;const load=()=>{setLoading(true);request('/astrology/daily-transits?'+query({timezone,zodiac:'tropical'}),undefined,60000).then(r=>{if(active){const current={...r};delete current.forecast;delete current.selected_sign;setData(current);setError('')}}).catch(ex=>{if(active)setError('Current sky unavailable: '+ex.message)}).finally(()=>{if(active)setLoading(false)})};load();const interval=setInterval(load,60000);const sub=AppState.addEventListener('change',state=>{if(state==='active')load()});return()=>{active=false;clearInterval(interval);sub.remove()}},[revision,timezone]);
+ const moon=data?.moon||{},moonPlanet=data?.planets?.find((p:any)=>p.planet==='Moon');
+ return <TouchableOpacity accessibilityRole="button" accessibilityLabel="Open full Cosmos and Transits page" onPress={onOpen} activeOpacity={.92} style={{marginHorizontal:12,marginTop:14,marginBottom:18,padding:15,borderRadius:23,borderWidth:1,borderColor:'#ffffffa8',backgroundColor:'#20153beF',overflow:'hidden'}}>
+  <View style={{position:'absolute',left:-25,top:-40,width:180,height:150,borderRadius:90,backgroundColor:'#9474e344'}}/>
+  <View style={{flexDirection:'row',alignItems:'center',gap:12}}>
+   <View style={{width:66,height:66,borderRadius:33,backgroundColor:'#9b8ce33a',alignItems:'center',justifyContent:'center',overflow:'hidden'}}>{moon.image_svg?<SvgXml xml={moon.image_svg} width={62} height={62}/>:<Text style={{fontSize:43,color:'#fff2c9'}}>{data?.moon_emoji||'☾'}</Text>}</View>
+   <View style={{flex:1}}><Text style={{fontSize:10,fontWeight:'900',letterSpacing:1.6,color:'#f6dca5'}}>YOUR CURRENT NIGHT SKY</Text><Text style={{fontSize:18,fontWeight:'900',color:'#fff9ff',marginTop:3}}>Daily Moon & Planetary Alignments</Text><Text style={{fontSize:11,color:'#d8c9f1',marginTop:3}}>{data?new Date(data.as_of).toLocaleDateString(undefined,{timeZone:timezone,dateStyle:'full'}):loading?'Loading live sky…':error}</Text></View><Text style={{fontSize:22,color:'#ffdf9e'}}>↗</Text>
+  </View>
+  {data?<><View style={{marginTop:13,padding:12,borderRadius:15,backgroundColor:'#ffffff12',borderWidth:1,borderColor:'#ffffff28'}}><Text style={{fontSize:16,fontWeight:'900',color:'#fff2cf'}}>{data.moon_emoji} {data.moon_phase}</Text><Text style={{fontSize:12,color:'#eee5fa',marginTop:4}}>{data.illumination_percent}% illuminated · {moon.waxing?'Waxing':'Waning'} · Moon in {moonPlanet?.sign||'—'}</Text><Text style={{fontSize:11,color:'#d8c9f1',marginTop:4}}>Next {moon.next_phase}: {moon.next_phase_at?new Date(moon.next_phase_at).toLocaleString(undefined,{timeZone:timezone,dateStyle:'medium',timeStyle:'short'}):'See lunar calendar'}</Text></View>
+   <Text style={{fontSize:10,fontWeight:'900',letterSpacing:1.5,color:'#f6dca5',marginTop:13,marginBottom:7}}>CURRENT PLANETARY POSITIONS</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{data.planets.map((p:any)=><View key={p.planet} style={{width:'48%',padding:9,borderRadius:12,backgroundColor:'#ffffff10',borderWidth:1,borderColor:'#ffffff25'}}><Text style={{fontSize:12,fontWeight:'900',color:'#fff9ff'}}>{p.glyph} {p.planet} in {p.sign}</Text><Text style={{fontSize:10,color:'#d8c9f1',marginTop:3}}>{p.degree_formatted||p.formatted} · {p.motion}</Text></View>)}</View>
+  </>:<Text style={{color:'#f3eaff',marginTop:12}}>{error||'Loading the live Moon, planets and lunar calendar…'}</Text>}
+  <Text style={{fontSize:11,color:'#f7d9a2',fontWeight:'800',marginTop:12}}>Tap to open the full sky, refresh controls & Moon calendar →</Text>
+ </TouchableOpacity>
+}
 export function NativeDailySky({onResult}:{onResult?:(value:any)=>void}={}){
  const [selectedDate,setSelectedDate]=useState('');const zodiac='tropical';
  const [data,setData]=useState<any>(null),[error,setError]=useState(''),[loading,setLoading]=useState(false),[revision,setRevision]=useState(0);
