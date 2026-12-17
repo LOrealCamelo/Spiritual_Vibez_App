@@ -16,7 +16,7 @@ ALTER TABLE chat_profiles ADD COLUMN IF NOT EXISTS song_art_url TEXT NOT NULL DE
 ALTER TABLE chat_profiles ADD COLUMN IF NOT EXISTS updated_at BIGINT NOT NULL DEFAULT 0;
 
 CREATE TABLE IF NOT EXISTS friendships (
- id BIGSERIAL PRIMARY KEY,
+ id TEXT PRIMARY KEY,
  user_id BIGINT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
  friend_user_id BIGINT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','accepted')),
@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS user_blocks (
  CHECK(blocker_id <> blocked_id)
 );
 CREATE TABLE IF NOT EXISTS profile_comments (
- id BIGSERIAL PRIMARY KEY,
+ id TEXT PRIMARY KEY,
  profile_owner_id BIGINT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
  commenter_id BIGINT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
  body TEXT NOT NULL,
@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS profile_comments (
 );
 CREATE INDEX IF NOT EXISTS profile_comments_recent ON profile_comments(profile_owner_id,created_at DESC,id DESC);
 CREATE TABLE IF NOT EXISTS community_bulletins (
- id BIGSERIAL PRIMARY KEY,
+ id TEXT PRIMARY KEY,
  user_id BIGINT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
  body TEXT NOT NULL,
  created_at BIGINT NOT NULL,
@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS community_bulletins (
 );
 CREATE INDEX IF NOT EXISTS community_bulletins_expiry ON community_bulletins(expires_at DESC);
 CREATE TABLE IF NOT EXISTS direct_messages (
- id BIGSERIAL PRIMARY KEY,
+ id TEXT PRIMARY KEY,
  sender_id BIGINT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
  recipient_id BIGINT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
  body TEXT NOT NULL,
