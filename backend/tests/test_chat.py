@@ -82,3 +82,68 @@ def test_topic_rooms_are_isolated_and_moderation_blocks_prohibited_topics(setup)
         'display_name': 'LunaReader', 'body': 'A helpful topic.',
         'room_id': 'not-a-room'
     }).status_code == 404
+
+
+def test_member_profiles_friendships_top8_comments_bulletins_and_private_messages(setup):
+    client, _ = setup
+    alice = signup(client, 'profile-alice@example.test')
+    bob = signup(client, 'profile-bob@example.test')
+    alice_id = client.get('/api/account/me', headers=alice).json()['id']
+    bob_id = client.get('/api/account/me', headers=bob).json()['id']
+
+    saved = client.put('/api/account/chat/profile', headers=alice, json={
+        'display_name': 'AsterNova',
+        'tagline': 'Moon watcher and tarot learner',
+        'location': 'New York',
+        'mood': 'Curious',
+        'bio': 'Learning astrology and tarot.',
+        'about_me': 'I love the night sky and creative projects.',
+        'who_to_meet': 'Kind people who enjoy learning.',
+        'interests': {'Tarot': 'Card meanings', 'Cosmos': 'Planetary transits'},
+        'profile_theme': 'neon',
+        'profile_custom_css': 'color: #ffffff; border-radius: 20px',
+        'song_url': 'https://cdn.example.test/profile-song.mp3',
+        'song_title': 'Night Drive',
+        'song_artist': 'Example Artist',
+        'song_art_url': 'https://cdn.example.test/cover.png',
+    })
+    assert saved.status_code == 200
+    assert saved.json()['display_name'] == 'AsterNova'
+    assert saved.json()['interests']['Tarot'] == 'Card meanings'
+
+    unsafe = client.put('/api/account/chat/profile', headers=alice, json={
+        'display_name': 'AsterNova', 'profile_custom_css': 'background: url(javascript:alert(1))'
+    })
+    assert unsafe.status_code == 422
+
+    request = client.post(f'/api/account/chat/friends/{alice_id}', headers=bob, json={})
+    assert request.status_code == 201 and request.json()['status'] == 'pending'
+    incoming = client.get('/api/account/chat/friends', headers=alice).json()['friends']
+    assert any(item['id'] == bob_id and item['direction'] == 'incoming' for item in incoming)
+    assert client.put(f'/api/account/chat/friends/{bob_id}/accept', headers=alice).status_code == 200
+    assert client.put(f'/api/account/chat/friends/{bob_id}/top8', headers=alice, json={'rank': 1}).status_code == 200
+
+    assert client.post(f'/api/account/chat/favorites/{alice_id}', headers=bob, json={}).status_code == 200
+    public = client.get(f'/api/account/chat/profiles/{alice_id}', headers=bob).json()
+    assert public['is_favorite']
+    assert public['display_name'] == 'AsterNova'
+    assert public['top_friends'][0]['id'] == bob_id
+    assert public['can_comment'] and public['can_message']
+
+    comment = client.post(f'/api/account/chat/profiles/{alice_id}/comments', headers=bob,
+                          json={'body': 'Love your profile!'})
+    assert comment.status_code == 201
+    wall = client.get(f'/api/account/chat/profiles/{alice_id}/comments', headers=alice).json()
+    assert wall['comments'][0]['body'] == 'Love your profile!'
+
+    dm = client.post(f'/api/account/chat/messages/{alice_id}', headers=bob,
+                     json={'body': 'Hello privately.'})
+    assert dm.status_code == 201
+    inbox = client.get('/api/account/chat/inbox', headers=alice).json()
+    assert inbox['messages'][0]['body'] == 'Hello privately.'
+
+    bulletin = client.post('/api/account/chat/bulletins', headers=bob,
+                           json={'body': 'New tarot study group this week!'})
+    assert bulletin.status_code == 201
+    feed = client.get('/api/account/chat/bulletins', headers=alice).json()
+    assert any(item['body'] == 'New tarot study group this week!' for item in feed['bulletins'])

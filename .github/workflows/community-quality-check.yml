@@ -11,6 +11,7 @@ on:
     branches:
       - main
       - 'feature/community-chat-cosmos-refresh'
+      - 'feature/community-profiles-customization'
     paths:
       - 'backend/**'
       - 'frontend/**'
