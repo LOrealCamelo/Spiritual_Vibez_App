@@ -296,7 +296,8 @@ def get_profile(profile_id: int, account=Depends(user)):
         profile.update({'friends_count':count,'top_friends':[{'id':f['user_id'],'display_name':f['display_name'],'avatar_url':f['avatar_url'],'rank':f['top_8_rank']} for f in friends],
             'is_self':account['id']==profile_id,'friend_status':relation['status'] if relation else ('incoming' if incoming and incoming['status']=='pending' else 'none'),
             'can_comment':account['id']==profile_id or are_friends(db,account['id'],profile_id),
-            'can_message':are_friends(db,account['id'],profile_id)})
+            'can_message':are_friends(db,account['id'],profile_id),
+            'is_favorite':bool(db.execute('SELECT 1 FROM profile_favorites WHERE user_id=? AND favorite_user_id=?',(account['id'],profile_id)).fetchone())})
         return profile
 
 @router.get('/friends')
@@ -353,6 +354,21 @@ def rank_friend(target_id:int,body:TopEightInput,account=Depends(user)):
         if not are_friends(db,account['id'],target_id):raise HTTPException(403,'Only accepted friends can be ranked.')
         db.execute('UPDATE friendships SET top_8_rank=NULL,updated_at=? WHERE user_id=? AND top_8_rank=?',(time.time_ns()//1_000_000,account['id'],body.rank))
         db.execute('UPDATE friendships SET top_8_rank=?,updated_at=? WHERE user_id=? AND friend_user_id=?',(body.rank,time.time_ns()//1_000_000,account['id'],target_id))
+    return {'ok':True}
+
+
+@router.post('/favorites/{target_id}')
+def add_favorite(target_id:int,account=Depends(user)):
+    if target_id==account['id']:raise HTTPException(422,'You cannot favorite your own profile.')
+    with m.database() as db:
+        if not db.execute('SELECT id FROM members WHERE id=? AND disabled=0',(target_id,)).fetchone():raise HTTPException(404,'Member not found.')
+        if blocked_either_way(db,account['id'],target_id):raise HTTPException(404,'Member not found.')
+        db.execute('INSERT INTO profile_favorites(user_id,favorite_user_id,created_at) VALUES(?,?,?) ON CONFLICT(user_id,favorite_user_id) DO NOTHING',(account['id'],target_id,time.time_ns()//1_000_000))
+    return {'ok':True}
+
+@router.delete('/favorites/{target_id}')
+def remove_favorite(target_id:int,account=Depends(user)):
+    with m.database() as db:db.execute('DELETE FROM profile_favorites WHERE user_id=? AND favorite_user_id=?',(account['id'],target_id))
     return {'ok':True}
 
 @router.post('/block/{target_id}')
