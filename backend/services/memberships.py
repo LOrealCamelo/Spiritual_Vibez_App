@@ -153,7 +153,10 @@ def database():
                 ]:
                     if name not in columns:
                         conn.execute(f'ALTER TABLE chat_profiles ADD COLUMN {name} {definition}')
-            conn.executescript(migration.read_text().replace('BIGSERIAL', 'INTEGER').replace('BIGINT', 'INTEGER'))
+            sql_text = migration.read_text()
+            if filename == 'memberships_v7.sql':
+                sql_text = 'CREATE TABLE IF NOT EXISTS friendships' + sql_text.split('CREATE TABLE IF NOT EXISTS friendships', 1)[1]
+            conn.executescript(sql_text.replace('BIGSERIAL', 'INTEGER').replace('BIGINT', 'INTEGER'))
         conn.commit()
         yield conn
         conn.commit()
