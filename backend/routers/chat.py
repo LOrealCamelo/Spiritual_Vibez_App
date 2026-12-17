@@ -303,7 +303,7 @@ def list_friends(account=Depends(user)):
         rows=db.execute("""SELECT f.user_id,f.friend_user_id,f.status,f.top_8_rank,f.created_at,
             p.display_name,p.avatar_url FROM friendships f JOIN chat_profiles p ON p.user_id=
             CASE WHEN f.user_id=? THEN f.friend_user_id ELSE f.user_id END
-            WHERE (f.user_id=? OR f.friend_user_id=?) AND f.status IN ('accepted','pending')
+            WHERE (f.user_id=? AND f.status IN ('accepted','pending')) OR (f.friend_user_id=? AND f.status='pending')
             ORDER BY f.status,f.created_at DESC""",(account['id'],account['id'],account['id'])).fetchall()
         return {'friends':[{'id':r['friend_user_id'] if r['user_id']==account['id'] else r['user_id'],
             'display_name':r['display_name'],'avatar_url':r['avatar_url'],'status':r['status'],
