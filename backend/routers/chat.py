@@ -7,7 +7,7 @@ import unicodedata
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field
 
 from .accounts import user
 from ..services import memberships as m
@@ -315,6 +315,7 @@ def list_friends(account=Depends(user)):
 def request_friend(target_id:int,account=Depends(user)):
     if target_id==account['id']:raise HTTPException(422,'You cannot add your own profile.')
     with m.database() as db:
+        ensure_profile(db, account)
         if not db.execute('SELECT id FROM members WHERE id=? AND disabled=0',(target_id,)).fetchone():raise HTTPException(404,'Member not found.')
         ensure_profile(db, {'id': target_id})
         if blocked_either_way(db,account['id'],target_id):raise HTTPException(403,'This connection is unavailable.')
@@ -425,6 +426,7 @@ def direct_message(target_id:int,body:TextInput,account=Depends(user)):
     if not m.rate_limit('direct-message:'+str(account['id']),maximum=12,seconds=60):
         raise HTTPException(429,'Wait before sending another private message.')
     with m.database() as db:
+        ensure_profile(db, account)
         if blocked_either_way(db,account['id'],target_id):raise HTTPException(404,'Member not found.')
         if not are_friends(db,account['id'],target_id):raise HTTPException(403,'Private messages are available to accepted friends.')
         db.execute('INSERT INTO direct_messages(id,sender_id,recipient_id,body,created_at) VALUES(?,?,?,?,?)',
