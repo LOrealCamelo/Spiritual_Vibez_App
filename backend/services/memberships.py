@@ -131,7 +131,7 @@ def database():
         ]:
             if name not in columns:
                 conn.execute(f'ALTER TABLE payments ADD COLUMN {name} {definition}')
-        for filename in ('memberships_v3.sql', 'memberships_v5.sql', 'memberships_v6.sql'):
+        for filename in ('memberships_v3.sql', 'memberships_v5.sql', 'memberships_v6.sql', 'memberships_v7.sql'):
             migration = Path(__file__).resolve().parents[1] / 'sql' / filename
             if filename == 'memberships_v6.sql':
                 columns = {row['name'] for row in conn.execute('PRAGMA table_info(chat_messages)')}
@@ -139,7 +139,21 @@ def database():
                     conn.execute("ALTER TABLE chat_messages ADD COLUMN room_id TEXT NOT NULL DEFAULT 'general'")
                     conn.execute('CREATE INDEX IF NOT EXISTS chat_messages_room_recent ON chat_messages(room_id, created_at DESC, id DESC)')
                 continue
-            conn.executescript(migration.read_text().replace('BIGINT', 'INTEGER'))
+            if filename == 'memberships_v7.sql':
+                columns = {row['name'] for row in conn.execute('PRAGMA table_info(chat_profiles)')}
+                for name, definition in [
+                    ('avatar_url', "TEXT NOT NULL DEFAULT ''"), ('tagline', "TEXT NOT NULL DEFAULT ''"),
+                    ('location', "TEXT NOT NULL DEFAULT ''"), ('mood', "TEXT NOT NULL DEFAULT ''"),
+                    ('bio', "TEXT NOT NULL DEFAULT ''"), ('about_me', "TEXT NOT NULL DEFAULT ''"),
+                    ('who_to_meet', "TEXT NOT NULL DEFAULT ''"), ('interests_json', "TEXT NOT NULL DEFAULT '{}'"),
+                    ('profile_theme', "TEXT NOT NULL DEFAULT 'cosmic'"), ('profile_custom_css', "TEXT NOT NULL DEFAULT ''"),
+                    ('song_url', "TEXT NOT NULL DEFAULT ''"), ('song_title', "TEXT NOT NULL DEFAULT ''"),
+                    ('song_artist', "TEXT NOT NULL DEFAULT ''"), ('song_art_url', "TEXT NOT NULL DEFAULT ''"),
+                    ('updated_at', 'INTEGER NOT NULL DEFAULT 0')
+                ]:
+                    if name not in columns:
+                        conn.execute(f'ALTER TABLE chat_profiles ADD COLUMN {name} {definition}')
+            conn.executescript(migration.read_text().replace('BIGSERIAL', 'INTEGER').replace('BIGINT', 'INTEGER'))
         conn.commit()
         yield conn
         conn.commit()
