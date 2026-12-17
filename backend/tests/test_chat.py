@@ -123,7 +123,9 @@ def test_member_profiles_friendships_top8_comments_bulletins_and_private_message
     assert client.put(f'/api/account/chat/friends/{bob_id}/accept', headers=alice).status_code == 200
     assert client.put(f'/api/account/chat/friends/{bob_id}/top8', headers=alice, json={'rank': 1}).status_code == 200
 
+    assert client.post(f'/api/account/chat/favorites/{alice_id}', headers=bob, json={}).status_code == 200
     public = client.get(f'/api/account/chat/profiles/{alice_id}', headers=bob).json()
+    assert public['is_favorite']
     assert public['display_name'] == 'AsterNova'
     assert public['top_friends'][0]['id'] == bob_id
     assert public['can_comment'] and public['can_message']
