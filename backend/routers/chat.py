@@ -277,9 +277,11 @@ def get_profile(profile_id: int, account=Depends(user)):
         raise HTTPException(404, 'Profile not found.')
     with m.database() as db:
         owner = db.execute('SELECT id FROM members WHERE id=? AND disabled=0',(profile_id,)).fetchone()
-        row = db.execute('SELECT * FROM chat_profiles WHERE user_id=?',(profile_id,)).fetchone()
-        if not owner or not row:
+        if not owner:
             raise HTTPException(404, 'Profile not found.')
+        row = db.execute('SELECT * FROM chat_profiles WHERE user_id=?',(profile_id,)).fetchone()
+        if not row:
+            row = ensure_profile(db, {'id': profile_id})
         if blocked_either_way(db,account['id'],profile_id):
             raise HTTPException(404, 'Profile not found.')
         friends = db.execute("""SELECT p.user_id,p.display_name,p.avatar_url,f.top_8_rank
@@ -314,6 +316,7 @@ def request_friend(target_id:int,account=Depends(user)):
     if target_id==account['id']:raise HTTPException(422,'You cannot add your own profile.')
     with m.database() as db:
         if not db.execute('SELECT id FROM members WHERE id=? AND disabled=0',(target_id,)).fetchone():raise HTTPException(404,'Member not found.')
+        ensure_profile(db, {'id': target_id})
         if blocked_either_way(db,account['id'],target_id):raise HTTPException(403,'This connection is unavailable.')
         if are_friends(db,account['id'],target_id):return {'ok':True,'status':'accepted'}
         incoming=db.execute("SELECT status FROM friendships WHERE user_id=? AND friend_user_id=?",(target_id,account['id'])).fetchone()
