@@ -16,14 +16,13 @@ ALTER TABLE chat_profiles ADD COLUMN IF NOT EXISTS song_art_url TEXT NOT NULL DE
 ALTER TABLE chat_profiles ADD COLUMN IF NOT EXISTS updated_at BIGINT NOT NULL DEFAULT 0;
 
 CREATE TABLE IF NOT EXISTS friendships (
- id TEXT PRIMARY KEY,
  user_id BIGINT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
  friend_user_id BIGINT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','accepted')),
  top_8_rank INTEGER CHECK(top_8_rank BETWEEN 1 AND 8 OR top_8_rank IS NULL),
  created_at BIGINT NOT NULL,
  updated_at BIGINT NOT NULL,
- UNIQUE(user_id,friend_user_id),
+ PRIMARY KEY(user_id,friend_user_id),
  CHECK(user_id <> friend_user_id)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS friendships_top8_unique ON friendships(user_id,top_8_rank) WHERE top_8_rank IS NOT NULL;
