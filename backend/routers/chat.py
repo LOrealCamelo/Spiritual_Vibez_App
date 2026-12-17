@@ -437,6 +437,19 @@ def inbox(account=Depends(user)):
         return {'messages':[{'id':r['id'],'sender_id':r['sender_id'],'sender_name':r['display_name'],
             'body':r['body'],'created_at':r['created_at'],'read':bool(r['read_at'])} for r in rows]}
 
+
+@router.get('/outbox')
+def outbox(account=Depends(user)):
+    with m.database() as db:
+        rows=db.execute("""SELECT d.id,d.sender_id,d.recipient_id,d.body,d.created_at,p.display_name
+            FROM direct_messages d JOIN chat_profiles p ON p.user_id=d.recipient_id
+            WHERE d.sender_id=? AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE
+              (b.blocker_id=d.sender_id AND b.blocked_id=d.recipient_id) OR
+              (b.blocker_id=d.recipient_id AND b.blocked_id=d.sender_id))
+            ORDER BY d.created_at DESC,d.id DESC LIMIT 60""",(account['id'],)).fetchall()
+        return {'messages':[{'id':r['id'],'recipient_id':r['recipient_id'],'recipient_name':r['display_name'],
+            'body':r['body'],'created_at':r['created_at']} for r in rows]}
+
 @router.post('/messages/{target_id}',status_code=201)
 def direct_message(target_id:int,body:TextInput,account=Depends(user)):
     text=body.body.strip()
