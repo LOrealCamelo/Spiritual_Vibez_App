@@ -63,3 +63,12 @@ CREATE TABLE IF NOT EXISTS direct_messages (
 );
 CREATE INDEX IF NOT EXISTS direct_messages_inbox ON direct_messages(recipient_id,created_at DESC,id DESC);
 CREATE INDEX IF NOT EXISTS direct_messages_outbox ON direct_messages(sender_id,created_at DESC,id DESC);
+
+CREATE TABLE IF NOT EXISTS profile_favorites (
+ user_id BIGINT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+ favorite_user_id BIGINT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+ created_at BIGINT NOT NULL,
+ PRIMARY KEY(user_id,favorite_user_id),
+ CHECK(user_id <> favorite_user_id)
+);
+CREATE INDEX IF NOT EXISTS profile_favorites_recent ON profile_favorites(user_id,created_at DESC);
