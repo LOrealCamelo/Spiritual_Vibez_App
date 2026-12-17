@@ -91,7 +91,9 @@ def messages(room_id: str = Query(default='general'), account=Depends(user)):
         rows = db.execute('''SELECT c.id,c.user_id,c.body,c.created_at,c.room_id,p.display_name,p.avatar_url,a.admin
             FROM chat_messages c JOIN chat_profiles p ON p.user_id=c.user_id
             JOIN members a ON a.id=c.user_id
-            WHERE a.disabled=0 AND c.room_id=? ORDER BY c.created_at DESC,c.id DESC LIMIT 60''', (room_id,)).fetchall()
+            WHERE a.disabled=0 AND c.room_id=? AND NOT EXISTS (SELECT 1 FROM user_blocks b WHERE
+              (b.blocker_id=? AND b.blocked_id=c.user_id) OR (b.blocker_id=c.user_id AND b.blocked_id=?))
+            ORDER BY c.created_at DESC,c.id DESC LIMIT 60''', (room_id,account['id'],account['id'])).fetchall()
     return {
         'room_id': room_id,
         'display_name': profile['display_name'] if profile else '',
@@ -315,6 +317,8 @@ def list_friends(account=Depends(user)):
 @router.post('/friends/{target_id}',status_code=201)
 def request_friend(target_id:int,account=Depends(user)):
     if target_id==account['id']:raise HTTPException(422,'You cannot add your own profile.')
+    if not m.rate_limit('friend-request:'+str(account['id']),maximum=20,seconds=3600):
+        raise HTTPException(429,'You have sent several friend requests. Try again later.')
     with m.database() as db:
         ensure_profile(db, account)
         if not db.execute('SELECT id FROM members WHERE id=? AND disabled=0',(target_id,)).fetchone():raise HTTPException(404,'Member not found.')
