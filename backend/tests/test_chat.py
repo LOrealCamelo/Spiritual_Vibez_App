@@ -1,4 +1,6 @@
 from backend.tests.test_memberships import setup, signup
+from backend.routers.chat import ensure_profile
+from backend.services import memberships as membership_service
 
 
 PATH = '/api/account/chat/messages'
@@ -147,3 +149,21 @@ def test_member_profiles_friendships_top8_comments_bulletins_and_private_message
     assert bulletin.status_code == 201
     feed = client.get('/api/account/chat/bulletins', headers=alice).json()
     assert any(item['body'] == 'New tarot study group this week!' for item in feed['bulletins'])
+
+
+def test_new_member_is_prompted_to_create_profile_instead_of_getting_a_fake_default(setup):
+    client, _ = setup
+    member = signup(client, 'new-profile@example.test')
+    response = client.get('/api/account/chat/profile', headers=member)
+    assert response.status_code == 200
+    assert response.json() == {'exists': False}
+    account = client.get('/api/account/me', headers=member).json()
+    with membership_service.database() as db:
+        ensure_profile(db, account)  # legacy placeholder created by the previous GET flow
+    assert client.get('/api/account/chat/profile', headers=member).json() == {'exists': False}
+    created = client.put('/api/account/chat/profile', headers=member, json={
+        'display_name': 'MoonGarden', 'tagline': 'Learning the cosmos'
+    })
+    assert created.status_code == 200
+    assert created.json()['display_name'] == 'MoonGarden'
+    assert client.get('/api/account/chat/profile', headers=member).json()['display_name'] == 'MoonGarden'
