@@ -240,7 +240,7 @@ def public_profile(row):
 def own_profile(account=Depends(user)):
     with m.database() as db:
         row = db.execute('SELECT * FROM chat_profiles WHERE user_id=?', (account['id'],)).fetchone()
-        if not row or (row['display_name'] == f"Member{account['id']}" and not row['updated_at'] and not row['avatar_url'] and not row['tagline'] and not row['bio'] and not row['interests_json']):
+        if not row or (row['display_name'] == f"Member{account['id']}" and not row['updated_at'] and not row['avatar_url'] and not row['tagline'] and not row['bio'] and row['interests_json'] in (None, '', '{}')):
             return {'exists': False}
         profile = public_profile(row)
         profile['exists'] = True
