@@ -474,3 +474,26 @@ body[data-page="chat"] .page-title{background:linear-gradient(95deg,#fff,#ffc5f4
  .community-friend-row select{max-width:100%;flex:1}
 }
 @media(prefers-reduced-motion:reduce){.community-root *{scroll-behavior:auto}}
+
+
+/* Discord-inspired Spiritual Vibz community: channels first, no Top 8 or bulletin wall. */
+body[data-page="chat"] .community-layout{grid-template-columns:minmax(245px,.72fr) minmax(0,1.8fr);align-items:stretch;gap:14px}
+body[data-page="chat"] .community-sidebar{position:sticky;top:14px;max-height:calc(100dvh - 28px);overflow:auto;padding-right:3px}
+body[data-page="chat"] .community-panel,body[data-page="chat"] .community-room{border-color:#ffffff20;border-radius:16px;background:linear-gradient(160deg,#1e2341f5,#151a31f5);box-shadow:0 12px 32px #070b1d55}
+body[data-page="chat"] .community-room{min-height:620px;display:flex;flex-direction:column}
+body[data-page="chat"] .community-room-heading{padding-bottom:12px;border-bottom:1px solid #ffffff20}
+body[data-page="chat"] .community-messages{flex:1;height:auto;min-height:320px;max-height:58dvh;border:0;background:#11172c;border-radius:12px}
+body[data-page="chat"] .community-message{background:#252e4c;border-color:#ffffff16;border-radius:12px;max-width:96%}
+body[data-page="chat"] .community-message-mine{background:#3d3262}
+body[data-page="chat"] .community-compose{grid-template-columns:minmax(120px,.55fr) minmax(0,2fr);padding:12px;border:1px solid #ffffff1d;border-radius:14px;background:#11172c}
+body[data-page="chat"] .community-compose-footer button{border:0;background:linear-gradient(100deg,#ed55b5,#7661e8 55%,#35bcd0);box-shadow:0 5px 18px #8d4fe755}
+.community-explore-button{border:1px solid #6e77a8;border-radius:9px;padding:6px 9px;background:#303957;color:#e8edff;font:inherit;font-size:.72rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.community-explore-button:hover,.community-directory-card:hover{border-color:#8de4ef;background:#344765}
+.community-profile-prompt{margin:10px 0 0;padding:9px 10px;border:1px dashed #7885b5;border-radius:10px;background:#ffffff08;color:#d9e2ff;font-size:.78rem;line-height:1.45}
+.community-member-actions button{flex:1}
+.community-room-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.community-directory-card{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:3px 10px;min-height:78px;padding:12px;border:1px solid #ffffff24;border-radius:13px;background:#1a2340;color:#fff;text-align:left;cursor:pointer}
+.community-directory-card>span{grid-row:span 2;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#ffffff12;font-size:22px}
+.community-directory-card strong{font-size:.88rem}
+.community-directory-card small{color:#c3cce7;font-size:.73rem;line-height:1.35}
+@media(max-width:760px){body[data-page="chat"] .community-layout{grid-template-columns:1fr}body[data-page="chat"] .community-sidebar{position:static;max-height:none;overflow:visible}body[data-page="chat"] .community-room{min-height:540px}body[data-page="chat"] .community-messages{min-height:250px;max-height:48dvh}body[data-page="chat"] .community-compose{grid-template-columns:1fr}}
