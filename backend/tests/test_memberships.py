@@ -52,6 +52,19 @@ def test_gate_rejects_anonymous_and_unpaid_and_prevents_privilege_escalation(set
     assert config['venmo'] == 'https://venmo.com/lvcenterprise'
 
 
+def test_current_daily_sky_is_public_but_other_astrology_endpoints_remain_protected(setup):
+    client, owner = setup
+    # The home-page and native mini-widgets must work before account creation.
+    sky = client.get('/api/astrology/daily-transits?timezone=America%2FNew_York&zodiac=tropical')
+    assert sky.status_code == 200, sky.text
+    assert 'moon' in sky.json() and 'planets' in sky.json()
+    # The exception must not accidentally make the whole astrology router public.
+    assert client.get('/api/astrology/locations/countries').status_code == 401
+    # The public endpoint remains available regardless of membership state.
+    customer = signup(client)
+    assert client.get('/api/astrology/daily-transits').status_code == 200
+
+
 def test_payment_claim_does_not_unlock_and_owner_approval_is_idempotent(setup):
     client, owner = setup
     customer = signup(client)

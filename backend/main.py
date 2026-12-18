@@ -56,7 +56,11 @@ async def postgres_unavailable(request, exc):
 @app.middleware("http")
 async def membership_access(request, call_next):
     path = request.url.path
-    if not memberships.enabled() or request.method == 'OPTIONS' or not path.startswith('/api/') or path.startswith('/api/account/') or path == '/api/health':
+    # The current-sky preview is public site content, not a paid member tool.
+    # Keep this allowlist narrow: only anonymous GET requests to daily-transits
+    # bypass membership checks; every other astrology endpoint remains protected.
+    public_sky = request.method == 'GET' and path == '/api/astrology/daily-transits'
+    if public_sky or not memberships.enabled() or request.method == 'OPTIONS' or not path.startswith('/api/') or path.startswith('/api/account/') or path == '/api/health':
         return await call_next(request)
     try:
         token = request.headers.get('authorization', '').removeprefix('Bearer ')
