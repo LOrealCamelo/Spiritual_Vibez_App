@@ -147,3 +147,17 @@ def test_member_profiles_friendships_top8_comments_bulletins_and_private_message
     assert bulletin.status_code == 201
     feed = client.get('/api/account/chat/bulletins', headers=alice).json()
     assert any(item['body'] == 'New tarot study group this week!' for item in feed['bulletins'])
+
+
+def test_new_member_is_prompted_to_create_profile_instead_of_getting_a_fake_default(setup):
+    client, _ = setup
+    member = signup(client, 'new-profile@example.test')
+    response = client.get('/api/account/chat/profile', headers=member)
+    assert response.status_code == 200
+    assert response.json() == {'exists': False}
+    created = client.put('/api/account/chat/profile', headers=member, json={
+        'display_name': 'MoonGarden', 'tagline': 'Learning the cosmos'
+    })
+    assert created.status_code == 200
+    assert created.json()['display_name'] == 'MoonGarden'
+    assert client.get('/api/account/chat/profile', headers=member).json()['display_name'] == 'MoonGarden'
