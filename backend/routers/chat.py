@@ -239,8 +239,12 @@ def public_profile(row):
 @router.get('/profile')
 def own_profile(account=Depends(user)):
     with m.database() as db:
-        row = ensure_profile(db, account)
-        return public_profile(row)
+        row = db.execute('SELECT * FROM chat_profiles WHERE user_id=?', (account['id'],)).fetchone()
+        if not row:
+            return {'exists': False}
+        profile = public_profile(row)
+        profile['exists'] = True
+        return profile
 
 @router.put('/profile')
 def update_profile(body: ProfileInput, account=Depends(user)):
