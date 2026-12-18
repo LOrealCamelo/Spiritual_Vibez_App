@@ -139,7 +139,6 @@ const ChatRoom=(()=>{
    const comment=event.target.closest('[data-comment-remove]');if(comment){if(!confirm('Remove this profile comment?'))return;try{await api(base+'/comments/'+encodeURIComponent(comment.dataset.commentRemove),{method:'DELETE'});const page=root.querySelector('[data-profile-owner]');if(page){const id=page.dataset.profileOwner;if(id)await openProfile(c,id);}}catch(error){stage(c,notice(error.message));}}
   });
   root.addEventListener('submit',event=>submitStage(c,event));
-  root.addEventListener('change',async event=>{const select=event.target.closest('[data-rank-friend]');if(!select)return;try{await api(base+'/friends/'+encodeURIComponent(select.dataset.rankFriend)+'/top8',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({rank:select.value?Number(select.value):null})});select.style.outline='2px solid #76e0c1';}catch(error){stage(c,notice(error.message));}});
   loadMyCard(c);loadRooms(c);c.timer=setInterval(()=>refresh(c),4000);
  }
  document.addEventListener('visibilitychange',()=>{if(ctx&&!document.hidden)refresh(ctx);});
