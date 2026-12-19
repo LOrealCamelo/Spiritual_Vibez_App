@@ -322,7 +322,7 @@ export function ExploreScreen({route,navigation}:any){const {width}=useWindowDim
  {['rituals','pendulum','oracle'].includes(tool)?<Input title="Your intention or question" value={query} onChange={setQuery} placeholder="Type your question..."/>:null}
  {tool==='cycle'?<><Input title="Last period start YYYY-MM-DD" value={period} onChange={setPeriod}/><Input title="Average cycle length" value={cycleLength} onChange={setCycleLength} keyboardType="numeric"/><Info warning>Period estimates stay in this app session. Do not use this tracker to predict fertile days, and do not rely on it for contraception.</Info></>:null}
  {tool==='sound'?<Info>Frequency education is connected to your existing API. Audio playback will be available when licensed or original tracks are added.</Info>:null}
- {tool==='houses'?<HouseLessons/>:null}{['life','numbers'].includes(tool)?<NumerologyLessons/>:null}{['natal','moon','asteroids','astro','houses','calendar','shadow','runes','metadata'].includes(tool)?null:tool==='store'?<Panel><Text style={st.body}>All products and checkout are on the NeuroSpicy Mystic website.</Text><Action text="Visit my store ↗" onPress={run}/></Panel>:<Action text={busy?'Working…':'✨ Explore this feature'} onPress={run} disabled={busy}/>}{error?<Info warning>{error}</Info>:null}
+ {tool==='houses'?<HouseLessons/>:null}{['life','numbers'].includes(tool)?<NumerologyLessons/>:null}{['natal','moon','asteroids','astro','houses','calendar','shadow','runes','metadata'].includes(tool)?null:tool==='store'?<Panel><Text style={st.body}>All products and checkout are on the NeuroSpicy Mystic website.</Text><Action text="Visit my store ↗" onPress={run}/></Panel>:<Action text={busy?'Working…':'Open this feature'} onPress={run} disabled={busy}/>}{error?<Info warning>{error}</Info>:null}
  {result&&!['natal','moon','asteroids','astro','calendar','metadata'].includes(tool)?<><Panel exportTitle={toolMap[tool]?.[2]} exportValue={result}><Text style={st.panelTitle}>Your {toolMap[tool]?.[2]} result</Text><ResultDetails value={result}/></Panel><ContentActions title={(toolMap[tool]?.[2]||'SpiritualVibz')+' — Complete Reading'} value={result} route={'explore/'+tool}/></>:null}
  </>}</Screen>
 }
@@ -356,7 +356,7 @@ export function JournalScreen({navigation}:any){
    <IllustratedCard asset="journal_moon_phase" width={colWidth} label="Moon Phase" onPress={()=>navigation.navigate('Cosmos')}/>
    <IllustratedCard asset="journal_numerology" width={colWidth} label="Numerology" onPress={()=>navigation.navigate('Menu',{tool:'life'})}/>
   </View>
-  <IllustratedCard asset="journal_rituals" label="Ritual Finder" onPress={()=>navigation.navigate('Menu',{tool:'rituals'})}/>
+  <IllustratedCard asset="journal_rituals" label="Ritual Library" onPress={()=>navigation.navigate('Menu',{tool:'rituals'})}/>
   {view==='saved'?<Panel>
    <Text style={st.panelTitle}>🃏 Saved readings</Text>
    {readings.length?readings.map((r:any,i:number)=><View key={i} style={{marginVertical:7}}><Text style={st.spreadTitle}>{r.title}</Text><Text style={st.muted}>{r.date}</Text><Text style={st.body}>{r.text}</Text><ContentActions title={r.title||'Saved reading'} text={r.text} route="journal"/></View>):<Text style={st.body}>No saved readings yet. Open a spread and save your first reading.</Text>}
