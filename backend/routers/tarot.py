@@ -3,6 +3,9 @@ AuraMystic 78-Card Tarot Studio, Interactive Study Quiz, Tap-and-Hold Peek & 48 
 """
 import json
 import random
+import os
+import urllib.request
+import urllib.error
 from datetime import datetime
 from typing import Optional, List, Dict, Any
 from fastapi import APIRouter, HTTPException, Query
@@ -25,6 +28,88 @@ DISTRACTOR_KEYWORDS = [
     "ABUNDANCE", "SOLITUDE", "CELEBRATION", "HEARTBREAK", "AUTHORITY",
     "INTUITION", "PATIENCE", "REBIRTH", "CLARITY", "SOVEREIGNTY"
 ]
+
+def combined_reading(spread: Dict[str, Any], positions: List[Dict[str, Any]], question: str = "") -> tuple[str, Optional[str]]:
+    """Build a position-aware reading; use OpenRouter only when a server key is configured."""
+    if not positions:
+        return "Choose cards in the spread to create a combined reading.", None
+
+    prompt_data = [{
+        "position": p.get("slot_title"),
+        "position_question": p.get("question"),
+        "card": p.get("card_name"),
+        "orientation": p.get("orientation"),
+        "meaning": p.get("meaning"),
+        "element": p.get("element", "not supplied"),
+    } for p in positions]
+    api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+    model = os.getenv("OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
+    if api_key:
+        prompt = (
+            "Write a specific, thoughtful Tarot spread interpretation using every supplied position. "
+            "Do not repeat a generic template. Start by answering the querent's question in a nuanced way, "
+            "then explain each position in the context of its exact prompt, how the cards support or challenge "
+            "one another, repeated elements or themes, tensions, and a practical closing takeaway. "
+            "Do not claim certainty or predict unavoidable events. Avoid medical, legal, or financial advice. "
+            "Do not invent card meanings; interpret only the supplied data. Use clear headings and warm, grounded language.\n\n"
+            + json.dumps({"spread": spread.get("title"), "question": question or "No question supplied",
+                          "positions": prompt_data}, ensure_ascii=False)
+        )
+        payload = json.dumps({
+            "model": model,
+            "messages": [
+                {"role": "system", "content": "You are a careful Tarot interpreter. Give a genuinely card-specific, position-aware reading."},
+                {"role": "user", "content": prompt}
+            ],
+            "temperature": 0.65,
+            "max_tokens": 900
+        }).encode("utf-8")
+        request = urllib.request.Request(
+            "https://openrouter.ai/api/v1/chat/completions",
+            data=payload,
+            headers={"Authorization": "Bearer " + api_key, "Content-Type": "application/json",
+                     "HTTP-Referer": os.getenv("OPENROUTER_SITE_URL", "https://app.neurospicymystic.com"),
+                     "X-Title": "Spiritual Vibz Tarot"},
+            method="POST"
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=25) as response:
+                result = json.loads(response.read().decode("utf-8"))
+            content = result.get("choices", [{}])[0].get("message", {}).get("content", "")
+            if isinstance(content, list):
+                content = "\n".join(part.get("text", "") for part in content if isinstance(part, dict))
+            if isinstance(content, str) and content.strip():
+                return content.strip(), result.get("model") or model
+        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError, KeyError, IndexError):
+            # Keep readings usable if a free provider is busy or unavailable.
+            pass
+
+    elements = [str(p.get("element", "")).strip() for p in positions if p.get("element")]
+    repeated = [name for name in sorted(set(elements)) if elements.count(name) > 1]
+    lines = [f"{spread.get('title', 'Your Tarot spread')} — combined reading"]
+    if question.strip():
+        lines.append(f"Your question: {question.strip()}")
+    lines.append("")
+    lines.append("The story across these cards:")
+    for index, p in enumerate(positions):
+        meaning = str(p.get("meaning", "")).strip()
+        lines.append(
+            f"{index + 1}. {p.get('slot_title', 'Position')} — {p.get('card_name')} ({p.get('orientation')}). "
+            f"For “{p.get('question', 'this position')},” this card brings {meaning[:1].lower()+meaning[1:] if meaning else 'a prompt for reflection'}."
+        )
+    if len(positions) > 1:
+        first, last = positions[0], positions[-1]
+        lines.append("")
+        lines.append(
+            f"How the positions connect: {first.get('card_name')} in “{first.get('slot_title')}” "
+            f"sets the opening theme, while {last.get('card_name')} in “{last.get('slot_title')}” "
+            "offers the closing direction. Read the middle cards as the bridge between those two points."
+        )
+    if repeated:
+        lines.append("Recurring element: " + ", ".join(repeated) + ". Notice where that element's themes recur across the spread.")
+    lines.append("Reflection: Which card feels most relevant to your situation right now, and what is one realistic next step it suggests? These cards are reflective prompts, not fixed predictions.")
+    return "\\n".join(lines), None
+
 
 def enrich_card_study_data(card: Dict[str, Any]) -> Dict[str, Any]:
     cid = str(card["id"])
@@ -308,13 +393,7 @@ def deal_entire_spread(req: DealSpreadRequest):
             "position_synthesis": f"{card['name']} ({orientation}) answers '{q_obj['q']}' through {meaning.lower()}."
         })
 
-    card_names = ", ".join(p["card_name"] for p in dealt_positions)
-    holistic_synthesis = (
-        f"NeuroSpicy Mystic Unified Synthesis for '{spread['title']}': "
-        f"Drawing across this layout reveals an energetic progression through {card_names}. "
-        f"Honor your nervous system's natural pacing, release external urgency, and anchor the practical wisdom of "
-        f"{dealt_positions[-1]['card_name']} ({dealt_positions[-1]['orientation']}) as your sovereign integration step."
-    )
+    holistic_synthesis, synthesis_model = combined_reading(spread, dealt_positions, req.question)
 
     if req.save_to_journal:
         conn = get_connection()
@@ -332,7 +411,8 @@ def deal_entire_spread(req: DealSpreadRequest):
         "category": spread["category"],
         "card_count": count,
         "positions": dealt_positions,
-        "holistic_synthesis": holistic_synthesis
+        "holistic_synthesis": holistic_synthesis,
+        "synthesis_model": synthesis_model
     }
 
 @router.post("/synthesize-reading")
@@ -357,12 +437,7 @@ def synthesize_custom_spread(req: SynthesizeSpreadRequest):
             "interpretation": f"{card['name']} ({item.orientation}) illuminates '{q_obj['title']}': {meaning}."
         })
 
-    names = ", ".join(p["card_name"] for p in positions) if positions else "The Hierophant"
-    synthesis = (
-        f"NeuroSpicy Mystic Unified Synthesis ({spread['title']}): "
-        f"Your drawn cards ({names}) weave a cohesive roadmap of energetic reclamation. "
-        f"Trust your somatic boundaries, release overgiving, and align your daily actions with sovereign clarity."
-    )
+    synthesis, synthesis_model = combined_reading(spread, positions, req.question)
 
     if req.save_to_journal and positions:
         conn = get_connection()
@@ -378,7 +453,8 @@ def synthesize_custom_spread(req: SynthesizeSpreadRequest):
         "spread_id": spread["id"],
         "spread_title": spread["title"],
         "positions": positions,
-        "synthesis": synthesis
+        "synthesis": synthesis,
+        "synthesis_model": synthesis_model
     }
 
 @router.get("/readings/saved")
