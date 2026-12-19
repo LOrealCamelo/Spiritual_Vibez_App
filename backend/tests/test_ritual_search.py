@@ -36,7 +36,8 @@ def test_search_handles_records_without_optional_fields(monkeypatch):
 
 
 def test_frequency_catalog_includes_solfeggio_and_binaural_presets():
-    response = client.get('/api/rituals/frequencies')
+    with TestClient(app) as client:
+        response = client.get('/api/rituals/frequencies')
     assert response.status_code == 200
     payload = response.json()
     hz = {item['hz'] for item in payload['frequencies']}
