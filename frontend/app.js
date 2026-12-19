@@ -39,7 +39,7 @@ const tools={
 };
 const allTools=Object.values(tools).flat();
 const exploreGroups=Object.keys(tools);
-const state={page:'home',selected:null,drawn:{},reading:'',spreadQuestion:'',menuOpen:false,audioPlaying:false,audioLabel:'',ritualCountry:'',cards:sampleCards,spreads:demoSpreads,online:false,sign:'Scorpio',transit:null,category:'All',vibe:'All',searchOpen:false,search:'',filter:'all',cardDetail:null,quiz:null,answer:'',tool:null,result:null,error:'',quizProgress:0,studied:[],learningModule:null,journalView:'home',ritualBookPage:0,shadowTheme:null,shadowStep:0,shadowAnswers:{},shadowMessage:'',shadowGround:false,cycles:null};
+const state={page:'home',selected:null,drawn:{},reading:'',readingNotice:'',spreadQuestion:'',menuOpen:false,audioPlaying:false,audioLabel:'',ritualCountry:'',cards:sampleCards,spreads:demoSpreads,online:false,sign:'Scorpio',transit:null,category:'All',vibe:'All',searchOpen:false,search:'',filter:'all',cardDetail:null,quiz:null,answer:'',tool:null,result:null,error:'',quizProgress:0,studied:[],learningModule:null,journalView:'home',ritualBookPage:0,shadowTheme:null,shadowStep:0,shadowAnswers:{},shadowMessage:'',shadowGround:false,cycles:null};
 const btn=(text,action,other='',extra='')=>'<button class="btn '+other+'" data-action="'+action+'" '+extra+'>'+text+'</button>';
 const field=(label,id,type='text',value='',attrs='')=>'<label class="field">'+e(label)+'<input id="'+id+'" type="'+type+'" value="'+e(value)+'" '+attrs+'></label>';
 const selector=(label,id,values,selected,labels={})=>'<label class="field">'+e(label)+'<select id="'+id+'">'+values.map(x=>'<option value="'+e(x)+'" '+(selected===x?'selected':'')+'>'+e(labels[x]||x)+'</option>').join('')+'</select></label>';
@@ -134,7 +134,7 @@ function spreadsPage(){
   out+=notice('Readings are for self-reflection, not certain predictions.');
   out+='<label class="field spread-question-field">What would you like this reading to help you reflect on? <textarea id="spread-question" rows="2" maxlength="1000" placeholder="Add your question or intention (optional)">'+e(state.spreadQuestion)+'</textarea></label>';
   out+=btn('✨ Interpret all my cards','interpret','',Object.keys(state.drawn).length===qs.length?'':'disabled')+' '+btn('🔀 Start again','reset-spread','cream');
-  if(state.reading)out+='<div class="glass"><h3>💗 Your combined reading</h3><p style="white-space:pre-wrap">'+e(state.reading)+'</p></div>';
+  if(state.reading)out+='<div class="glass"><h3>💗 Your Tarot Interpretation</h3>'+(state.readingNotice?notice(state.readingNotice,''):'')+'<p style="white-space:pre-wrap">'+e(state.reading)+'</p></div>';
   return out;
  }
  out+=artButton('spreads_randomize','Randomize a Spread','random-spread');
@@ -399,9 +399,20 @@ async function startAudio(){
 }
 window.addEventListener('pagehide',stopAudio);
 
-function pickSpread(s){state.selected=s;state.drawn={};state.reading='';state.spreadQuestion='';transition('spreads')}
+function pickSpread(s){state.selected=s;state.drawn={};state.reading='';state.readingNotice='';state.spreadQuestion='';transition('spreads')}
 async function draw(slot){if(state.drawn[slot])return;let card;try{if(!state.online)throw Error('offline');const d=await post('/tarot/spreads/deal-slot',{spread_id:state.selected.id,slot_num:slot,exclude_card_ids:Object.values(state.drawn).map(x=>x.card.id)});state.drawn[slot]=d;}catch{const available=state.cards.filter(c=>!Object.values(state.drawn).some(x=>x.card.id===c.id));card=available[Math.floor(Math.random()*available.length)];const reversed=Math.random()<.2;state.drawn[slot]={slot,card:{...card,orientation:reversed?'Reversed':'Upright',meaning:reversed?card.reversed:card.upright}};}render()}
-async function interpret(){state.spreadQuestion=val('spread-question').trim();try{if(!state.online)throw Error('offline');const d=await post('/tarot/spreads/synthesize',{spread_id:state.selected.id,question:state.spreadQuestion,drawn_cards:Object.values(state.drawn).map(x=>({slot:x.slot,card_id:x.card.id,orientation:x.card.orientation})),save_to_journal:false});state.reading=d.synthesis||'';}catch{const positions=Object.entries(state.drawn).map(([slot,item])=>{const prompt=(state.selected.questions||[]).find(q=>String(q.slot)===String(slot));return (prompt?.title||('Position '+slot))+': '+item.card.name+' ('+item.card.orientation+') — '+item.card.meaning;});state.reading=state.selected.title+' — combined reflection'+(state.spreadQuestion?'\nYour question: '+state.spreadQuestion:'')+'\n\n'+positions.join('\n\n')+'\n\nRead the cards as a connected sequence: the opening position describes where you are starting, the middle positions add context and tension, and the final position offers a possible next step. Which card feels most relevant, and what practical action does its meaning suggest?';}render()}
+async function interpret(){
+ state.spreadQuestion=val('spread-question').trim();state.reading='';state.readingNotice='';render();
+ if(!state.online){state.readingNotice='The live tarot interpreter is not connected. Reconnect to the server to request a fresh AI interpretation.';render();return}
+ try{
+  const d=await post('/tarot/spreads/synthesize',{spread_id:state.selected.id,question:state.spreadQuestion,drawn_cards:Object.values(state.drawn).map(x=>({slot:x.slot,card_id:x.card.id,orientation:x.card.orientation})),save_to_journal:false},60000);
+  state.reading=d.synthesis||'No interpretation was returned.';
+  if(d.synthesis_status==='ai')state.readingNotice='AI interpretation'+(d.synthesis_model?' · '+d.synthesis_model:'')+'.';
+  else if(d.synthesis_status==='fallback_no_key')state.readingNotice='Live AI interpretation is not enabled yet. Add OPENROUTER_API_KEY to the Render backend environment; this is the local fallback.';
+  else state.readingNotice='The free AI provider was unavailable or rate-limited, so this is the local fallback. No paid model was used.';
+ }catch(error){state.readingNotice='The live interpretation request failed. Please try again when the backend is available.';state.reading='';state.error=error.message||'Could not generate the interpretation.'}
+ render();
+}
 function fallbackLifePath(year,month,day){let num=(v)=>{let x=v;while(x>9&&![11,22,33].includes(x))x=String(x).split('').reduce((a,b)=>a+Number(b),0);return x};return num(num(year)+num(month)+num(day))}
 async function runTool(){if(['natal','moon','asteroids','astro'].includes(state.tool))return calculateBirth();const id=state.tool;if(id==='metadata')return calculateMetadata();if(id==='calendar')return loadEquinoxCalendar();const dob=val('birth-date'),birthTime=val('birth-time')||'12:00',[y,m,d]=(dob||'').split('-').map(Number);state.error='';state.result=null;
  if(['natal','moon','bazi','life','numbers'].includes(id)&&(!dob||Number.isNaN(Date.parse(dob)))){state.error='Please enter a valid birth date.';render();return}
