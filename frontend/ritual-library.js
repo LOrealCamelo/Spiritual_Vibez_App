@@ -20,9 +20,9 @@
    return '<details class="sv-ritual-card" data-collection="'+i+'">'+
     '<summary aria-label="Explore '+escape(f.title)+' collection">'+
      '<span class="sv-ritual-card-art" role="img" aria-label="Illustration for '+escape(f.title)+'" style="--sv-art-x:'+x+';--sv-art-y:'+y+'"></span>'+
-     '<span class="sv-ritual-card-label"><span><strong>'+escape(f.title)+'</strong><small>'+escape(f.subtitle)+'</small></span><span class="sv-ritual-card-action" aria-hidden="true">Explore ＋</span></span>'+
+     '<span class="sv-ritual-card-label"><span><strong>'+escape(f.title)+'</strong><small>'+escape(f.subtitle)+'</small></span><span class="sv-ritual-card-action" aria-hidden="true">Open collection →</span></span>'+
     '</summary>'+
-    '<div class="sv-ritual-card-inside"><span class="sv-ritual-label">✦ A practice you can try</span><h4>'+escape(f.practice)+'</h4><p>'+escape(f.body)+'</p><p class="sv-ritual-label">Explore these themes:</p><ul>'+topics+'</ul>'+
+    '<div class="sv-ritual-card-inside"><span class="sv-ritual-label">✦ A practice you can try</span><h4>'+escape(f.practice)+'</h4><p>'+escape(f.body)+'</p><p class="sv-ritual-label">Included themes:</p><ul>'+topics+'</ul>'+
     (i===2?'<p>Want to explore a repeating pattern? <button type="button" class="sv-ritual-text-button" data-action="tool:shadow">Open the guided Shadow Work Journey</button></p>':'')+
     '<p class="sv-ritual-context">This is a modern reflection. Historical and living religious practices will be explained with their cultural context and sources.</p></div>'+
     '</details>';
