@@ -68,6 +68,7 @@ class DealSlotRequest(BaseModel):
 
 class DealSpreadRequest(BaseModel):
     spread_id: str = Field("reset-energy")
+    question: str = Field('', max_length=1000, description='Optional question or intention for the reading')
     save_to_journal: bool = Field(False)
 
 class DrawnCardItem(BaseModel):
@@ -78,6 +79,7 @@ class DrawnCardItem(BaseModel):
 class SynthesizeSpreadRequest(BaseModel):
     spread_id: str = Field("reset-energy")
     drawn_cards: List[DrawnCardItem]
+    question: str = Field('', max_length=1000, description='Optional question or intention for the reading')
     save_to_journal: bool = Field(True)
 
 class StudyAnswerRequest(BaseModel):
