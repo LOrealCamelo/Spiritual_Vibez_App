@@ -108,7 +108,7 @@ def combined_reading(spread: Dict[str, Any], positions: List[Dict[str, Any]], qu
     if repeated:
         lines.append("Recurring element: " + ", ".join(repeated) + ". Notice where that element's themes recur across the spread.")
     lines.append("Reflection: Which card feels most relevant to your situation right now, and what is one realistic next step it suggests? These cards are reflective prompts, not fixed predictions.")
-    return "\\n".join(lines), None
+    return "\n\n".join(lines), None
 
 
 def enrich_card_study_data(card: Dict[str, Any]) -> Dict[str, Any]:
@@ -433,6 +433,8 @@ def synthesize_custom_spread(req: SynthesizeSpreadRequest):
             "card_name": card["name"],
             'image_url': card['image_url'],
             "orientation": item.orientation,
+            "element": card.get("element", ""),
+            "decan": card.get("decan", ""),
             "meaning": meaning,
             "interpretation": f"{card['name']} ({item.orientation}) illuminates '{q_obj['title']}': {meaning}."
         })
