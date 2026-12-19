@@ -101,7 +101,7 @@ def ensure_schema(schema,membership):
                 paths = [path]
                 if membership:
                     paths.extend(Path(__file__).parent/'sql'/name for name in [
-                        'memberships_v2.sql','memberships_v3.sql','memberships_v4.sql','memberships_v5.sql','memberships_v6.sql','memberships_v7.sql'])
+                        'memberships_v2.sql','memberships_v3.sql','memberships_v4.sql','memberships_v5.sql','memberships_v6.sql','memberships_v7.sql','memberships_v8.sql'])
                 for migration in paths:
                     # Trusted scripts contain comments and quoted values that can
                     # include semicolons. Let PostgreSQL parse the complete file.
