@@ -59,6 +59,6 @@ test('researched country entries show cultural context and source links',()=>{
  const html=window.SpiritualRitualLibrary.render({features,book,letter:'M',country:'Mexico'});
  assert.ok(html.includes('Día de los Muertos'));
  assert.ok(html.includes('Indigenous communities'));
- assert.ok(html.includes('https://ich.unesco.org/en/RL/day-of-the-dead-heritage-00054'));
+ assert.ok(html.includes('https://ich.unesco.org/es/RL/la-fiesta-indigena-dedicada-a-los-muertos-en-mexico-00054'));
  assert.ok(html.includes('data-action="ritual-country-close"'));
 });
