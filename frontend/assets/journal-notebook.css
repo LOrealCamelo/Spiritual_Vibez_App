@@ -86,3 +86,31 @@ body[data-page="journal"] .bottomdock button{color:#47284f;text-shadow:0 1px 1px
 .journal-saved-entry{padding:10px 0;border-bottom:1px solid #e6c3d166}
 .journal-saved-entry:last-child{border-bottom:0}
 .journal-saved-entry p{margin:0 0 8px;white-space:pre-wrap}
+
+/* Notebook personalization: paper choices, complete color spectrum and stickers. */
+.journal-customize{margin:8px 0 14px;padding:10px 12px;border:1px solid #d8b6d0;border-radius:12px;background:#fff8fc}
+.journal-customize>summary{font-weight:800;cursor:pointer}
+.journal-paper-options{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.journal-paper-options label{display:grid;gap:5px;font-weight:700}
+.journal-paper-options select{min-height:40px;padding:7px 10px;border:1px solid #b895b9;border-radius:8px;background:#fff;color:#34213f}
+.journal-ink-tools input[type=color]{width:46px;height:40px;padding:3px;border:1px solid #b895b9;border-radius:9px;background:#fff;cursor:pointer}
+.journal-color-palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(28px,1fr));gap:6px;margin:10px 0}
+.journal-color-swatch{width:100%;min-width:26px;height:28px;border:2px solid #ffffff;border-radius:7px;background:var(--swatch);box-shadow:0 0 0 1px #8e7898;cursor:pointer}
+.journal-color-swatch:focus-visible,.journal-sticker-choice:focus-visible{outline:3px solid #5c42c7;outline-offset:2px}
+.journal-sticker-palette{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.journal-sticker-palette>div{display:flex;flex-wrap:wrap;gap:5px}
+.journal-sticker-choice{width:40px;height:40px;border:1px solid #d5b7d3;border-radius:10px;background:#fff;font-size:23px;cursor:pointer}
+.journal-sticker-choice:hover{background:#f4e5ff}
+.journal-upload-sticker{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border:1px dashed #8e65a2;border-radius:10px;color:#56336b;font-weight:800;cursor:pointer}
+.journal-upload-sticker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.journal-paper.paper-white{background-color:#fff}
+.journal-paper.paper-warm{background-color:#fff8e9}
+.journal-paper.paper-black{background-color:#171724;border-color:#514b6d;box-shadow:inset 5px 0 12px #0008,0 4px 12px #0005}
+.journal-paper.paper-black+.journal-typed textarea{background:#222232;color:#fff;border-color:#71628d}
+.journal-paper.paper-black+.journal-typed{color:#f4eaff}
+.journal-paper.pattern-lined{background-image:linear-gradient(90deg,transparent calc(8% - 1px),#dcaabc calc(8% - 1px),#dcaabc 8%,transparent 8%),repeating-linear-gradient(transparent 0 23px,#ead6db 23px 24px)}
+.journal-paper.paper-black.pattern-lined{background-image:linear-gradient(90deg,transparent calc(8% - 1px),#76516d calc(8% - 1px),#76516d 8%,transparent 8%),repeating-linear-gradient(transparent 0 23px,#40384f 23px 24px)}
+.journal-paper.pattern-dotted{background-image:radial-gradient(#cbb4c8 1px,transparent 1.2px);background-size:18px 18px}
+.journal-paper.paper-black.pattern-dotted{background-image:radial-gradient(#8a789f 1px,transparent 1.2px);background-size:18px 18px}
+.journal-paper.pattern-plain{background-image:none}
+@media(max-width:600px){.journal-color-palette{grid-template-columns:repeat(9,minmax(22px,1fr))}.journal-sticker-palette{align-items:flex-start}.journal-paper-options{display:grid;grid-template-columns:1fr 1fr}}
