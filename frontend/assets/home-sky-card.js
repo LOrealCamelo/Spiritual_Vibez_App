@@ -2,7 +2,7 @@
 const HomeSkyCard=(()=>{
  let requestId=0,loading=false,lastLoaded=0,timer=null;
  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const markup=()=>'<button type="button" class="home-sky-card" data-action="nav:cosmos" aria-label="Open the full Cosmos and Transits page"><span class="home-sky-head"><span class="home-sky-art"><span class="home-sky-moon">☾</span><span class="home-sky-star star-one">✦</span><span class="home-sky-star star-two">✧</span><span class="home-sky-star star-three">·</span><span class="home-sky-orbit"><i></i></span></span><span class="home-sky-heading"><span class="home-sky-eyebrow">YOUR CURRENT NIGHT SKY</span><strong>Daily Moon & Planetary Alignments</strong><span class="home-sky-date" data-home-sky-date>Loading today’s sky…</span></span><span class="home-sky-arrow" aria-hidden="true">↗</span></span><span class="home-sky-live" data-home-sky-live><span class="home-sky-moon-art" data-home-sky-moon-art></span><span class="home-sky-moon-info"><b data-home-sky-phase>Current lunar phase</b><span data-home-sky-moon-details>Moon phase and illumination</span><span data-home-sky-next>Next lunar phase</span></span></span><span class="home-sky-planet-title">CURRENT PLANETARY POSITIONS</span><span class="home-sky-planets" data-home-sky-planets>Loading planetary placements…</span><span class="home-sky-foot">Tap anywhere to explore the full sky, planetary details & Moon calendar <span aria-hidden="true">→</span></span></button>';
+ const markup=()=>'<button type="button" class="home-sky-card" data-action="nav:cosmos" aria-label="Open the full Cosmos and Transits page"><span class="home-sky-head"><span class="home-sky-art"><img src="assets/scenes/moon.webp" alt="" loading="eager"><span class="home-sky-star star-one">✦</span><span class="home-sky-star star-two">✧</span><span class="home-sky-orbit"><i></i></span></span><span class="home-sky-heading"><span class="home-sky-eyebrow">YOUR CURRENT NIGHT SKY</span><strong>Daily Moon & Planetary Alignments</strong><span class="home-sky-date" data-home-sky-date>Loading today’s sky…</span></span><span class="home-sky-arrow" aria-hidden="true">↗</span></span><span class="home-sky-live" data-home-sky-live><span class="home-sky-moon-art" data-home-sky-moon-art></span><span class="home-sky-moon-info"><b data-home-sky-phase>Current lunar phase</b><span data-home-sky-moon-details>Moon phase and illumination</span><span data-home-sky-next>Next lunar phase</span></span></span><span class="home-sky-planet-title">CURRENT PLANETARY POSITIONS</span><span class="home-sky-planets" data-home-sky-planets>Loading planetary placements…</span><span class="home-sky-foot">Tap anywhere to explore the full sky, planetary details & Moon calendar <span aria-hidden="true">→</span></span></button>';
  function schedule(delay){
   clearTimeout(timer);
   timer=setTimeout(()=>{if(!document.hidden&&document.querySelector('.home-sky-card')){lastLoaded=0;mount()}},delay);
@@ -17,7 +17,8 @@ const HomeSkyCard=(()=>{
    const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
    // This endpoint is intentionally public. Do not attach Membership headers,
    // trigger account access checks, or make the homepage preview depend on login.
-   const response=await fetch(API+'/astrology/daily-transits?'+new URLSearchParams({timezone,zodiac:'tropical'}),{
+   const apiBase=(typeof API==='string'&&API)?API:'/api';
+   const response=await fetch(apiBase+'/astrology/daily-transits?'+new URLSearchParams({timezone,zodiac:'tropical'}),{
     method:'GET',headers:{Accept:'application/json'},credentials:'omit',cache:'no-store',signal:controller.signal
    });
    if(!response.ok)throw Error('Sky service returned '+response.status);
@@ -40,7 +41,7 @@ const HomeSkyCard=(()=>{
    lastLoaded=Date.now();
    schedule(60000);
   }catch(error){
-   if(card.isConnected)card.querySelector('[data-home-sky-date]').textContent='Connecting to the live sky… retrying shortly';
+   if(card.isConnected){card.querySelector('[data-home-sky-date]').textContent='Live sky temporarily unavailable · retrying';card.querySelector('[data-home-sky-planets]').textContent='The public sky service is reconnecting. You do not need an account.';}
    // Render can take time to wake after inactivity. Retry without requiring
    // the visitor to sign in, navigate away, or refresh the homepage.
    schedule(8000);
@@ -49,5 +50,5 @@ const HomeSkyCard=(()=>{
   }
  }
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.querySelector('.home-sky-card')){lastLoaded=0;mount()}});
- return {markup,mount};
+ return {markup,mount,refresh:()=>{lastLoaded=0;return mount()}};
 })();

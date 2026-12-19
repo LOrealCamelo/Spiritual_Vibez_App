@@ -186,3 +186,46 @@
 @keyframes cosmosMoonFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
 @keyframes cosmosPlanetFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.cosmos-page:before,.cosmos-page .cosmos-moon-portrait svg,.cosmos-page .cosmos-planet-symbol{animation:none}}
+
+
+/* Period Tracker: a clear, clickable month grid with cycle logging. */
+.period-tracker{max-width:1040px;margin:16px auto 36px;padding:clamp(14px,3vw,30px);border:1px solid #e8c8ff66;border-radius:28px;color:#fff8ff;background:linear-gradient(145deg,#0b1028ee,#1a1439e8 55%,#321a43e8),url('cosmos-night-sky.png') center/cover;box-shadow:0 22px 60px #08051d88}
+.period-hero{text-align:center;padding:clamp(18px,3vw,30px);background:radial-gradient(ellipse at 50% 0%,#f18acb28,transparent 70%)}
+.period-eyebrow{color:#ffe2a5;font-size:.72rem;font-weight:900;letter-spacing:.18em}
+.period-hero h2{margin:8px 0;color:#fff;font-size:clamp(2rem,5vw,3.1rem)}
+.period-hero p{color:#e6dff6;max-width:580px;margin:0 auto;line-height:1.5}
+.period-calendar-card,.period-entry-card{margin-top:16px;padding:clamp(14px,2.5vw,26px);border:1px solid #d7c1f077;border-radius:22px;background:linear-gradient(135deg,#ffffff1b,#ffffff09);backdrop-filter:blur(16px);box-shadow:inset 0 1px #ffffff20,0 12px 32px #03030e55}
+.period-month-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.period-month-heading h3{font-size:clamp(1.2rem,3vw,1.7rem);color:#ffe5b4;margin:0}
+.period-month-heading button{width:44px;height:44px;border-radius:50%;border:1px solid #f6d59b99;background:#171d38;color:#fff;font-size:30px;line-height:1}
+.period-weekdays,.period-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.period-weekdays span{text-align:center;color:#f6dcae;font-weight:800;font-size:.82rem;padding:7px 0}
+.period-day,.period-calendar-blank{min-width:0;min-height:clamp(50px,8vw,82px);border:1px solid #c9c5ef4a;border-radius:13px;background:#11182e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.period-day span{font-size:clamp(.9rem,2vw,1.1rem);font-weight:800}
+.period-day small{font-size:.62rem;color:#f6d7e8}
+.period-day.is-period{background:linear-gradient(145deg,#a63d78,#66345e);border-color:#ffadd7}
+.period-day.is-start{background:linear-gradient(145deg,#e78bb7,#8c426e);border:2px solid #ffe0a6}
+.period-day.is-predicted{border:1px dashed #f4ce8d;background:#4b3b4e}
+.period-day.is-selected{outline:3px solid #ffe5a6;outline-offset:2px}
+.period-legend{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:17px;color:#e9e0f6;font-size:.78rem}
+.period-legend span{display:flex;align-items:center;gap:7px}
+.period-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#a63d78}
+.period-legend .legend-start{background:#e78bb7;border:1px solid #ffe0a6}
+.period-legend .legend-predicted{background:#4b3b4e;border:1px dashed #f4ce8d}
+.period-entry-card h3{color:#ffe5b4;margin:0 0 14px}
+.period-actions{display:flex;flex-wrap:wrap;gap:10px}
+.period-actions button,.period-settings button{border:1px solid #f6d59b99;border-radius:22px;padding:11px 17px;background:linear-gradient(135deg,#9b477b,#593a78);color:#fff;font-weight:800}
+.period-status,.period-estimate,.period-disclaimer{color:#e8e0f5;line-height:1.5}
+.period-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.period-settings label{display:flex;flex-direction:column;gap:7px;color:#f6dcae;font-size:.82rem;font-weight:800}
+.period-settings input{min-height:44px;padding:10px 12px;border:1px solid #d5b8ec88;border-radius:12px;background:#11182e;color:#fff}
+.period-settings button{grid-column:1/-1;justify-self:start}
+.period-estimate{margin-top:18px;padding:12px;border-radius:13px;background:#fff1}
+.period-estimate strong{color:#ffe5b4}
+.period-disclaimer{font-size:.76rem;color:#cfc5e4}
+.cosmos-moon-portrait{overflow:hidden}
+.cosmos-moon-portrait img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;filter:drop-shadow(0 0 16px #c9d8ff88)}
+.cosmos-page{background-image:linear-gradient(145deg,#080b1ce8,#12152be8 55%,#1d1738e8),url('cosmos-night-sky.png');background-size:cover;background-position:center}
+.cosmos-page .cosmos-moon-portrait{width:clamp(130px,19vw,230px);border-color:#ffe0a6;box-shadow:0 0 36px #d9d9ff55}
+.cosmos-page .cosmos-placements{margin-top:18px}
+@media(max-width:600px){.period-weekdays,.period-calendar-grid{gap:4px}.period-day,.period-calendar-blank{min-height:49px;border-radius:9px}.period-day small{font-size:.55rem}.period-legend{gap:9px}.period-settings{grid-template-columns:1fr}.period-settings button{grid-column:auto}}
