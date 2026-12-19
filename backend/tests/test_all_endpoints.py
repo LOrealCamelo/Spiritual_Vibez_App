@@ -101,7 +101,7 @@ def run_all_tests():
 
     # 4. Solfeggio Frequencies, Rituals & Ancient Fertility
     freqs = rituals.get_solfeggio_frequencies()
-    assert len(freqs["frequencies"]) == 8
+    assert len(freqs["frequencies"]) >= 9 and len(freqs["binaural_beats"]) == 5
 
     rits = rituals.search_rituals(category="money", query=None)
     assert rits["count"] >= 2
