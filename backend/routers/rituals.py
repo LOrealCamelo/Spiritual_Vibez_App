@@ -44,13 +44,36 @@ ANCIENT_FERTILITY_PRACTICES = [
     }
 ]
 
+SOLFEGGIO_TONES = [
+    {"hz": 174, "name": "174 Hz", "theme": "Grounding & settling", "description": "A low tone often used in modern sound-meditation playlists for a grounded, quiet atmosphere."},
+    {"hz": 285, "name": "285 Hz", "theme": "Rest & renewal", "description": "A contemporary Solfeggio-associated tone used symbolically for restoration and renewal."},
+    {"hz": 396, "name": "396 Hz", "theme": "Release & courage", "description": "Often associated in modern spiritual practice with releasing fear and guilt."},
+    {"hz": 417, "name": "417 Hz", "theme": "Change & fresh starts", "description": "Often used as a symbolic focus for transitions and new beginnings."},
+    {"hz": 528, "name": "528 Hz", "theme": "Transformation", "description": "A popular modern meditation tone associated symbolically with transformation."},
+    {"hz": 639, "name": "639 Hz", "theme": "Connection & compassion", "description": "Often associated with relationships, empathy and communication."},
+    {"hz": 741, "name": "741 Hz", "theme": "Clarity & expression", "description": "Often associated with clear thinking and self-expression."},
+    {"hz": 852, "name": "852 Hz", "theme": "Intuition & reflection", "description": "Often used as a symbolic focus for intuition and quiet reflection."},
+    {"hz": 963, "name": "963 Hz", "theme": "Contemplation", "description": "Often associated with contemplative or crown-chakra themes in modern spiritual practice."},
+    {"hz": 432, "name": "432 Hz", "theme": "Meditation tone", "description": "An optional reference tone used in some meditation music; it is not one of the nine tones listed above."}
+]
+
+BINAURAL_BEATS = [
+    {"name": "Delta", "beat_hz": 2, "range_hz": "0.5–4 Hz", "theme": "Deep rest", "carrier_hz": 220},
+    {"name": "Theta", "beat_hz": 6, "range_hz": "4–8 Hz", "theme": "Dreamy relaxation", "carrier_hz": 220},
+    {"name": "Alpha", "beat_hz": 10, "range_hz": "8–13 Hz", "theme": "Calm focus", "carrier_hz": 220},
+    {"name": "Beta", "beat_hz": 18, "range_hz": "13–30 Hz", "theme": "Alert focus", "carrier_hz": 220},
+    {"name": "Gamma", "beat_hz": 40, "range_hz": "30–50 Hz", "theme": "Focused attention", "carrier_hz": 220}
+]
+
+
 @router.get("/frequencies")
 def get_solfeggio_frequencies():
-    """Returns all 8 Sacred Solfeggio frequencies with Hz, somatic benefits, and tuning fork pairing notes."""
+    """Returns clearly labelled reference tones and binaural-beat presets."""
     return {
-        "brand": "NeuroSpicy Mystic",
-        "store_pairing": "Pairs with 528Hz Weighted & Unweighted Biosonic Tuning Forks at https://www.neurospicymystic.com",
-        "frequencies": FREQUENCIES
+        "brand": "Spiritual Vibz",
+        "frequencies": SOLFEGGIO_TONES,
+        "binaural_beats": BINAURAL_BEATS,
+        "listening_note": "Binaural beats use a slightly different tone in each ear and require stereo headphones for the intended effect. Research on specific effects is mixed; these presets are for personal listening, not medical treatment."
     }
 
 @router.get("/search")
