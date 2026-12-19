@@ -134,7 +134,7 @@ function spreadsPage(){
   out+=notice('Readings are for self-reflection, not certain predictions.');
   out+='<label class="field spread-question-field">What would you like this reading to help you reflect on? <textarea id="spread-question" rows="2" maxlength="1000" placeholder="Add your question or intention (optional)">'+e(state.spreadQuestion)+'</textarea></label>';
   out+=btn('✨ Interpret all my cards','interpret','',Object.keys(state.drawn).length===qs.length?'':'disabled')+' '+btn('🔀 Start again','reset-spread','cream');
-  if(state.reading)out+='<div class="glass"><h3>💗 Your combined reading</h3><p>'+e(state.reading)+'</p>'+'</div>';
+  if(state.reading)out+='<div class="glass"><h3>💗 Your combined reading</h3><p style="white-space:pre-wrap">'+e(state.reading)+'</p></div>';
   return out;
  }
  out+=artButton('spreads_randomize','Randomize a Spread','random-spread');
