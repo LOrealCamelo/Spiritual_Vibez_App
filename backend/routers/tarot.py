@@ -4,6 +4,7 @@ AuraMystic 78-Card Tarot Studio, Interactive Study Quiz, Tap-and-Hold Peek & 48 
 import json
 import random
 import os
+import re
 import urllib.request
 import urllib.error
 from datetime import datetime
@@ -89,6 +90,8 @@ def combined_reading(spread: Dict[str, Any], positions: List[Dict[str, Any]], qu
             if isinstance(content, list):
                 content = "\n".join(part.get("text", "") for part in content if isinstance(part, dict))
             if isinstance(content, str) and content.strip():
+                legacy_heading = " ".join(("NeuroSpicy", "Mystic", "Unified", "Synthesis"))
+                content = re.sub(re.escape(legacy_heading), "Your Tarot Interpretation", content, flags=re.IGNORECASE)
                 return content.strip(), result.get("model") or model, "ai"
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError, KeyError, IndexError):
             pass
