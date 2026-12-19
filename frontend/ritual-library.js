@@ -30,18 +30,24 @@
  }
  function bookmarks(){try{const v=JSON.parse((typeof Membership!=='undefined'?Membership.storage:root.localStorage).getItem('sv_ritual_page_bookmarks')||'[]');return Array.isArray(v)?v:[]}catch{return []}}
  const countryFirst=(name)=>name.normalize('NFD').replace(/[\u0300-\u036f]/g,'')[0].toUpperCase();
- function directory(letter){
+ function directory(letter,country=''){
   const countries=Array.isArray(root.SV_RITUAL_COUNTRIES)?root.SV_RITUAL_COUNTRIES:[];
+  const details=root.SV_RITUAL_COUNTRY_DETAILS||{};
   const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   const available=new Set(countries.map(countryFirst));
   const tabs=letters.map(v=>'<button type="button" data-action="ritual-letter" data-letter="'+v+'" aria-label="Browse countries beginning with '+v+'" aria-pressed="'+(letter===v?'true':'false')+'" class="sv-ritual-letter'+(letter===v?' is-current':'')+'" '+(!available.has(v)?'disabled':'')+'>'+v+'</button>').join('');
-  const items=countries.filter(n=>countryFirst(n)===letter).map(n=>'<li class="sv-ritual-country"><span>'+escape(n)+'</span><small>Historical chapter being researched</small></li>').join('');
-  return '<section class="sv-ritual-world" id="sv-ritual-world"><div class="sv-ritual-section-heading"><div><span class="sv-ritual-eyebrow">03 · Explore the globe</span><h2>Rituals Around the World — A–Z</h2></div><p>Browse 249 countries and territories. Future entries will distinguish documented traditions, women’s contributions, living religious customs and modern adaptations.</p></div>'+
+  const matches=countries.filter(n=>countryFirst(n)===letter);
+  const items=matches.map(n=>'<li class="sv-ritual-country"><button type="button" data-action="ritual-country" data-country="'+escape(n)+'" aria-pressed="'+(country===n?'true':'false')+'"><span>'+escape(n)+'</span><small>'+(details[n]?.length?details[n].length+' documented entries':'Open country overview')+'</small><span aria-hidden="true">›</span></button></li>').join('');
+  const articles=details[country]||[];
+  const countryPanel=country?'<article class="sv-ritual-country-detail"><div class="sv-ritual-section-heading"><div><span class="sv-ritual-eyebrow">COUNTRY GUIDE</span><h3>'+escape(country)+'</h3></div><button type="button" data-action="ritual-country-close">Close ×</button></div>'+
+   (articles.length?articles.map(item=>'<section class="sv-ritual-tradition"><span class="sv-ritual-label">'+escape(item.region||'Cultural tradition')+'</span><h4>'+escape(item.title)+'</h4><p>'+escape(item.summary)+'</p><p class="sv-ritual-context">'+escape(item.context)+'</p><a href="'+escape(item.source)+'" target="_blank" rel="noopener noreferrer">Read the UNESCO cultural-heritage source ↗</a></section>').join(''):'<p>We have not published a researched ritual article for this country yet. This country is selectable, and its entry will be added only after the cultural source material has been reviewed.</p>')+'</article>':'';
+  return '<section class="sv-ritual-world" id="sv-ritual-world"><div class="sv-ritual-section-heading"><div><span class="sv-ritual-eyebrow">03 · CULTURES & TRADITIONS</span><h2>Rituals Around the World — A–Z</h2></div><p>Select a country to open its cultural guide. Starter articles distinguish documented living traditions from modern personal practices and link to their sources.</p></div>'+
    '<label>Find a country or territory<input type="search" id="ritual-country-query" placeholder="Type a country name" autocomplete="off"></label><nav class="sv-ritual-letters" aria-label="Alphabetical country directory">'+tabs+'</nav>'+
-   '<h3>'+escape(letter)+' · '+(items?String(countries.filter(n=>countryFirst(n)===letter).length)+' places':'No entries yet')+'</h3><ul class="sv-ritual-countries">'+items+'</ul>'+
-   '<p class="sv-ritual-world-note">The directory is open for browsing; individual historical articles are not yet published. Indigenous nations, territories and diaspora traditions will receive their own researched entries rather than being folded into unrelated national histories.</p></section>';
+   '<h3>'+escape(letter)+' · '+matches.length+' countries and territories</h3><ul class="sv-ritual-countries">'+items+'</ul>'+countryPanel+
+   '<p class="sv-ritual-world-note">These are cultural overviews, not instructions to reproduce ceremonies. Some practices are sacred, community-held or restricted; learn from the people who carry them and respect local guidance.</p></section>';
  }
- function render({features=[],book=[],position=0,letter='A'}={}){
+
+ function render({features=[],book=[],position=0,letter='A',country=''}={}){
   const current=Math.max(0,Math.min(book.length-1,Number(position)||0)),chapter=book[current]||{title:'Reading preview',text:'The library is growing.'};
   const isSaved=bookmarks().includes(current),hasPrev=current>0,hasNext=current<book.length-1;
   return '<div class="sv-ritual-library" id="sv-ritual-library">'+
@@ -55,10 +61,10 @@
     '<div class="sv-ritual-book-option"><span class="sv-ritual-book-icon">👑</span><div><span class="sv-ritual-label">Stories in development</span><h3>Women in Spiritual History</h3><p>Documented lives and legacies across centuries and cultures.</p></div></div></div></div>'+
     '<div class="sv-ritual-reader" id="ritual-reader" aria-label="Rituals for Reflection e-book sample"><div class="sv-ritual-reader-top"><span class="sv-ritual-reader-bookmark">📖 Rituals for Reflection</span><span>Page '+(current+1)+' of '+book.length+'</span></div><div class="sv-ritual-progress"><span style="width:'+((current+1)/Math.max(1,book.length)*100)+'%"></span></div><div class="sv-ritual-reader-paper"><span class="sv-ritual-label">✦ A gentle place to start</span><h3>'+escape(chapter.title)+'</h3><p>'+escape(chapter.text)+'</p></div>'+
     '<div class="sv-ritual-reader-controls"><button type="button" data-action="ritual-book-prev" '+(hasPrev?'':'disabled')+'>← Previous page</button><button type="button" data-action="ritual-bookmark" aria-pressed="'+(isSaved?'true':'false')+'">'+(isSaved?'★ Page bookmarked':'☆ Bookmark page')+'</button><button type="button" data-action="ritual-page-journal">Save page to Journal</button><button type="button" data-action="ritual-book-next" '+(hasNext?'':'disabled')+'>Next page →</button></div><p class="sv-ritual-reader-note">Your bookmarks and Journal entries are kept in this browser. This is a short, original preview—not a completed historical volume.</p></div></section>'+
-    directory(letter)+
+    directory(letter,country)+
     '<p class="sv-ritual-footer-note">✦ The featured reflections are contemporary personal practices. Historical books and worldwide research will be clearly sourced before publication.</p>'+
    '</div>';
  }
- document.addEventListener('input',event=>{if(event.target.id!=='ritual-country-query')return;const q=event.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();const section=event.target.closest('.sv-ritual-world');if(!section)return;const selected=section.querySelector('[aria-pressed="true"]')?.dataset.letter||'A';const matches=(root.SV_RITUAL_COUNTRIES||[]).filter(n=>q?n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q):countryFirst(n)===selected);section.querySelector('h3').textContent=(q?'Search results':selected)+' · '+matches.length+' places';section.querySelector('.sv-ritual-countries').innerHTML=matches.map(n=>'<li class="sv-ritual-country"><span>'+escape(n)+'</span><small>Historical chapter being researched</small></li>').join('')||'<li>No matching countries. Try a different spelling.</li>';});
+ document.addEventListener('input',event=>{if(event.target.id!=='ritual-country-query')return;const q=event.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();const section=event.target.closest('.sv-ritual-world');if(!section)return;const selected=section.querySelector('[aria-pressed="true"]')?.dataset.letter||'A';const matches=(root.SV_RITUAL_COUNTRIES||[]).filter(n=>q?n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q):countryFirst(n)===selected);section.querySelector('h3').textContent=(q?'Search results':selected)+' · '+matches.length+' places';section.querySelector('.sv-ritual-countries').innerHTML=matches.map(n=>'<li class="sv-ritual-country"><button type="button" data-action="ritual-country" data-country="'+escape(n)+'"><span>'+escape(n)+'</span><small>'+((root.SV_RITUAL_COUNTRY_DETAILS||{})[n]?.length||0)+' documented entries</small><span aria-hidden="true">›</span></button></li>').join('')||'<li>No matching countries. Try a different spelling.</li>';});
  root.SpiritualRitualLibrary={render,bookmarks};
 })(window);
