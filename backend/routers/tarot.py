@@ -62,8 +62,7 @@ def combined_reading(spread: Dict[str, Any], positions: List[Dict[str, Any]], qu
             "pretending to know their circumstances. Give a grounded takeaway and 1-3 useful reflection questions. "
             "Vary the structure naturally to fit the spread and cards. Avoid repetitive filler, generic statements, "
             "certainty, unavoidable predictions, and medical/legal/financial advice.\n\n"
-            "Do not use any product, app, or legacy brand name as a heading. Never call this a "
-            "'NeuroSpicy Mystic Unified Synthesis'. Use 'Your Tarot Interpretation' only if a heading is useful. "
+            "Do not use product names, app names, legacy branding, or branded synthesis titles as headings. Use "
             "Write warmly, specifically, and in plain language.\n\n"
             + json.dumps({"spread": spread.get("title"), "spread_description": spread.get("desc", ""),
                           "question": question.strip() or None, "positions": prompt_data}, ensure_ascii=False)
@@ -80,7 +79,7 @@ def combined_reading(spread: Dict[str, Any], positions: List[Dict[str, Any]], qu
         request = urllib.request.Request(
             "https://openrouter.ai/api/v1/chat/completions", data=payload,
             headers={"Authorization": "Bearer " + api_key, "Content-Type": "application/json",
-                     "HTTP-Referer": os.getenv("OPENROUTER_SITE_URL", "https://spiritual-vibz.com"),
+                     "HTTP-Referer": os.getenv("OPENROUTER_SITE_URL", "https://app.neurospicymystic.com"),
                      "X-Title": "Spiritual Vibz Tarot"}, method="POST"
         )
         try:
