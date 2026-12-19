@@ -87,7 +87,7 @@ def run_all_tests():
     assert slot_deal["slot"] == 1 and "card" in slot_deal
 
     full_deal = tarot.deal_entire_spread(DealSpreadRequest(spread_id="reset-energy", save_to_journal=True))
-    assert len(full_deal["positions"]) == 4 and "NeuroSpicy Mystic" in full_deal["holistic_synthesis"]
+    assert len(full_deal["positions"]) == 4 and "combined reading" in full_deal["holistic_synthesis"].lower()
 
     synth = tarot.synthesize_custom_spread(SynthesizeSpreadRequest(
         spread_id="reset-energy",
