@@ -353,7 +353,13 @@ function syncHomeLayout(){
 }
 function val(id){return document.getElementById(id)?.value??''}
 function save(title,text){let arr=[];try{arr=JSON.parse((typeof Membership!=='undefined'?Membership.storage:localStorage).getItem('sv_private_journal')||'[]')}catch{}arr.push({title,text,date:new Date().toLocaleDateString()});(typeof Membership!=='undefined'?Membership.storage:localStorage).setItem('sv_private_journal',JSON.stringify(arr.slice(-100)));}
-let ac=null,osc=null;function stopAudio(){const oldOsc=osc,oldContext=ac;osc=null;ac=null;try{oldOsc?.stop()}catch{}try{oldContext?.close()?.catch(()=>{})}catch{}}
+let ac=null,oscillators=[];
+function stopAudio(){
+ const old=oscillators;oscillators=[];const context=ac;ac=null;
+ old.forEach(osc=>{try{osc.stop()}catch{}});
+ try{context?.close()?.catch(()=>{})}catch{}
+ state.audioPlaying=false;state.audioLabel='';
+}
 async function startAudio(){
  stopAudio();
  try{
@@ -361,13 +367,35 @@ async function startAudio(){
   if(!Audio)throw Error('This browser does not support Web Audio.');
   const context=new Audio();ac=context;
   if(context.state==='suspended')await context.resume();
-  if(ac!==context)return; // Stop or navigation may have happened while resuming.
-  osc=context.createOscillator();const gain=context.createGain();
-  const frequency=Number(val('hz')),volume=Number(val('volume'));
-  osc.type='sine';osc.frequency.value=Number.isFinite(frequency)&&frequency>0?frequency:528;
-  gain.gain.value=Number.isFinite(volume)?Math.max(0,Math.min(.10,volume)):.04;
-  osc.connect(gain);gain.connect(context.destination);osc.start();
- }catch(ex){stopAudio();alert('Audio could not start: '+ex.message)}
+  if(ac!==context)return;
+  const volume=Number(val('volume'));
+  const level=Number.isFinite(volume)?Math.max(0,Math.min(.1,volume)):.025;
+  const mode=val('audio-mode')||'solfeggio';
+  if(mode==='binaural'){
+   const beat=Math.max(.5,Math.min(50,Number(val('beat-hz'))||10));
+   const carrier=Math.max(80,Math.min(500,Number(val('carrier-hz'))||220));
+   const left=context.createOscillator(),right=context.createOscillator();
+   const leftGain=context.createGain(),rightGain=context.createGain();
+   const leftPan=context.createStereoPanner(),rightPan=context.createStereoPanner();
+   left.type=right.type='sine';
+   left.frequency.value=Math.max(40,carrier-beat/2);
+   right.frequency.value=carrier+beat/2;
+   leftGain.gain.value=rightGain.gain.value=level/2;
+   leftPan.pan.value=-1;rightPan.pan.value=1;
+   left.connect(leftGain);leftGain.connect(leftPan);leftPan.connect(context.destination);
+   right.connect(rightGain);rightGain.connect(rightPan);rightPan.connect(context.destination);
+   left.start();right.start();oscillators=[left,right];
+   const label=({2:'Delta',6:'Theta',10:'Alpha',18:'Beta',40:'Gamma'})[beat]||'Binaural';
+   state.audioLabel=label+' · '+beat+' Hz beat';
+  }else{
+   const tone=Math.max(20,Math.min(20000,Number(val('hz'))||528));
+   const oscillator=context.createOscillator(),gain=context.createGain();
+   oscillator.type='sine';oscillator.frequency.value=tone;gain.gain.value=level;
+   oscillator.connect(gain);gain.connect(context.destination);oscillator.start();
+   oscillators=[oscillator];state.audioLabel=tone+' Hz';
+  }
+  state.audioPlaying=true;render();
+ }catch(ex){stopAudio();render();alert('Audio could not start: '+ex.message)}
 }
 window.addEventListener('pagehide',stopAudio);
 
@@ -444,7 +472,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ac
  if(a==='tool-run'){state.toolView='result';return runTool()}
  if(a==='share-result')return previewContentShare(currentContent())
  if(a==='save-note')return JournalNotebook.save();
- if(a==='audio-play')return startAudio();if(a==='audio-stop')return stopAudio();if(a==='menu-toggle'){state.menuOpen=!state.menuOpen;render();return;}if(a==='menu-close'){state.menuOpen=false;render();return;}});
+ if(a==='audio-play')return startAudio();if(a==='audio-stop'){stopAudio();render();return;}if(a==='menu-toggle'){state.menuOpen=!state.menuOpen;render();return;}if(a==='menu-close'){state.menuOpen=false;render();return;}});
 document.addEventListener('toggle',ev=>{if(ev.target.matches?.('.spread-search'))state.searchOpen=ev.target.open},true);
 document.addEventListener('input',ev=>{if(ev.target.id==='birth-date'&&['life','numbers'].includes(state.tool))state.numerologyDate=ev.target.value;if(ev.target.id==='spread-question')state.spreadQuestion=ev.target.value;if(ev.target.id==='spread-search'){state.searchOpen=$('.spread-search')?.open||false;state.search=ev.target.value;state.spreadPage=0;const pos=ev.target.selectionStart;render();const inp=$('#spread-search');inp?.focus();inp?.setSelectionRange(pos,pos)}});
 window.addEventListener('hashchange',()=>{const [p,sub]=hashRouteParts(),tool=p==='explore'&&allTools.some(t=>t[0]===sub)?sub:null;if(['home','spreads','learn','cosmos','explore','journal','chat','sales','register','login','checkout','account'].includes(p)&&(p!==state.page||tool!==state.tool)){stopAudio();state.page=p;state.tool=tool;state.result=null;state.error='';state.toolView='result';render();if(p==='cosmos')fetchDailySky()}});
