@@ -98,7 +98,7 @@ def combined_reading(spread: Dict[str, Any], positions: List[Dict[str, Any]], qu
         meaning = str(p.get("meaning", "")).strip()
         lines.append(
             f"{index + 1}. {p.get('slot_title', 'Position')} — {p.get('card_name')} ({p.get('orientation')}). "
-            f"For “{p.get('question', 'this position')},” this card brings {meaning[:1].lower()+meaning[1:] if meaning else 'a prompt for reflection'}."
+            f"For “{p.get('question', 'this position')},” this card brings {meaning if meaning else 'a prompt for reflection'}."
         )
     if len(positions) > 1:
         first, last = positions[0], positions[-1]
