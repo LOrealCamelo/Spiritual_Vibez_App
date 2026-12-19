@@ -33,3 +33,13 @@ def test_search_handles_records_without_optional_fields(monkeypatch):
         response = client.get("/api/rituals/search", params={"query": "unmatched"})
     assert response.status_code == 200
     assert response.json()["count"] == 0
+
+
+def test_frequency_catalog_includes_solfeggio_and_binaural_presets():
+    response = client.get('/api/rituals/frequencies')
+    assert response.status_code == 200
+    payload = response.json()
+    hz = {item['hz'] for item in payload['frequencies']}
+    assert {174, 285, 396, 417, 528, 639, 741, 852, 963}.issubset(hz)
+    assert {2, 6, 10, 18, 40}.issubset({item['beat_hz'] for item in payload['binaural_beats']})
+    assert 'stereo headphones' in payload['listening_note']
