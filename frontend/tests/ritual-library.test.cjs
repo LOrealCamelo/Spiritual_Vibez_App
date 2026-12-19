@@ -62,3 +62,13 @@ test('researched country entries show cultural context and source links',()=>{
  assert.ok(html.includes('https://ich.unesco.org/es/RL/la-fiesta-indigena-dedicada-a-los-muertos-en-mexico-00054'));
  assert.ok(html.includes('data-action="ritual-country-close"'));
 });
+
+
+test('additional researched country guides open from their A-Z letter',()=>{
+ const window=setup();
+ const thailand=window.SpiritualRitualLibrary.render({features,book,letter:'T',country:'Thailand'});
+ assert.ok(thailand.includes('Songkran, traditional Thai New Year festival'));
+ assert.ok(thailand.includes('https://ich.unesco.org/en/RL/songkran-in-thailand-traditional-thai-new-year-festival-01719'));
+ const peru=window.SpiritualRitualLibrary.render({features,book,letter:'P',country:'Peru'});
+ assert.ok(peru.includes('Pilgrimage to the sanctuary of the Lord of Qoyllurit'));
+});
