@@ -43,7 +43,10 @@ def combined_reading(spread: Dict[str, Any], positions: List[Dict[str, Any]], qu
         "element": p.get("element", "not supplied"),
     } for p in positions]
     api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
-    model = os.getenv("OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
+    configured_model = os.getenv("OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
+    # Keep this integration on free inference unless a future, explicit code change
+    # introduces a separately approved paid-provider setting.
+    model = configured_model if configured_model == "openrouter/free" or configured_model.endswith(":free") else "openrouter/free"
     if api_key:
         prompt = (
             "Write a specific, thoughtful Tarot spread interpretation using every supplied position. "
