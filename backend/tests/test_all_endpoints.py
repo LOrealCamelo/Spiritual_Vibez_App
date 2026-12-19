@@ -87,7 +87,7 @@ def run_all_tests():
     assert slot_deal["slot"] == 1 and "card" in slot_deal
 
     full_deal = tarot.deal_entire_spread(DealSpreadRequest(spread_id="reset-energy", save_to_journal=True))
-    assert len(full_deal["positions"]) == 4 and "NeuroSpicy Mystic" in full_deal["holistic_synthesis"]
+    assert len(full_deal["positions"]) == 4 and "combined reading" in full_deal["holistic_synthesis"].lower()
 
     synth = tarot.synthesize_custom_spread(SynthesizeSpreadRequest(
         spread_id="reset-energy",
@@ -101,7 +101,7 @@ def run_all_tests():
 
     # 4. Solfeggio Frequencies, Rituals & Ancient Fertility
     freqs = rituals.get_solfeggio_frequencies()
-    assert len(freqs["frequencies"]) == 8
+    assert len(freqs["frequencies"]) >= 9 and len(freqs["binaural_beats"]) == 5
 
     rits = rituals.search_rituals(category="money", query=None)
     assert rits["count"] >= 2

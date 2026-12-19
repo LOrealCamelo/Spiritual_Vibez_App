@@ -474,3 +474,27 @@ body[data-page="chat"] .page-title{background:linear-gradient(95deg,#fff,#ffc5f4
  .community-friend-row select{max-width:100%;flex:1}
 }
 @media(prefers-reduced-motion:reduce){.community-root *{scroll-behavior:auto}}
+
+/* Compact all-features menu replaces the former Explore feed. */
+.topbar{background:linear-gradient(90deg,#fff,#fbf8ff 52%,#fff);border-bottom:1px solid #e7dced}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.sound-top-link,.sv-menu-toggle{min-height:38px;padding:8px 12px;border:1px solid #d8c8e4;border-radius:999px;background:#fff;color:#41245d;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.sound-top-link{background:#fff5fc;border-color:#e7c6e4}
+.sv-menu-toggle{background:#f1e8ff}
+.sv-audio-persistent{display:inline-flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid #b6a2dc;border-radius:999px;background:#f4efff;color:#3c245e;font-size:.76rem;font-weight:800}
+.sv-audio-persistent button{padding:5px 8px;border:0;border-radius:999px;background:#5d347e;color:#fff;font:inherit;font-size:.72rem;font-weight:900;cursor:pointer}
+.sv-feature-menu{position:relative;z-index:80;max-width:1240px;margin:10px auto 16px;padding:16px;border:1px solid #e1d4ed;border-radius:18px;background:#fff;color:#30203f;box-shadow:0 16px 38px #26113a24;max-height:72vh;overflow:auto}
+.sv-feature-menu-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #eee5f4}
+.sv-feature-menu-head>div{display:grid;gap:2px}.sv-feature-menu-head strong{font-size:1.05rem}.sv-feature-menu-head small{color:#75627f}
+.sv-feature-menu-head>button{width:36px;height:36px;border:0;border-radius:50%;background:#f2eaf8;color:#45245e;font-size:24px;cursor:pointer}
+.sv-feature-menu-primary,.sv-feature-menu>section:not(.sv-feature-menu-head){padding:12px 0;border-bottom:1px solid #eee5f4}
+.sv-feature-menu h3{margin:0 0 9px;color:#68427e;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+.sv-feature-menu-primary>div,.sv-feature-menu>section>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:7px}
+.sv-feature-menu button:not(.sv-feature-menu-head>button){min-height:40px;padding:8px 10px;border:1px solid #eee5f4;border-radius:10px;background:#fcfaff;color:#362343;text-align:left;font:inherit;font-size:.83rem;font-weight:700;cursor:pointer}
+.sv-feature-menu button:hover{border-color:#bd9ad6;background:#f5edff}
+.sv-feature-menu button span{margin-right:7px}
+.sound-sanctuary-art{display:flex;flex-direction:column;align-items:center;gap:5px;margin:14px auto 20px;color:#c9a9f3;text-align:center}
+.sound-sanctuary-art svg{width:min(230px,65vw);height:auto;filter:drop-shadow(0 0 12px #c78bff55)}
+.sound-sanctuary-art span{font-size:.68rem;letter-spacing:.2em;font-weight:900}
+.spread-question-field textarea{width:100%;min-height:72px;padding:10px;border:1px solid #c9b4d9;border-radius:10px;background:#fff;color:#30203f;font:inherit;resize:vertical}
+@media(max-width:760px){.topbar__inner{flex-wrap:wrap;gap:6px}.top-actions{width:100%;justify-content:center;padding:3px 0 8px}.sv-feature-menu{margin:6px 8px 12px;padding:12px;max-height:68vh}.sv-feature-menu-primary>div,.sv-feature-menu>section>div{grid-template-columns:repeat(2,minmax(0,1fr))}.sv-audio-persistent{width:100%;justify-content:center}.sound-top-link,.sv-menu-toggle{flex:1}.nav{width:100%;justify-content:center}}

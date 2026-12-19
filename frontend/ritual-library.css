@@ -76,3 +76,16 @@
 @media(max-width:920px){.sv-ritual-bookshelf-stage{grid-template-columns:1fr}.sv-ritual-bookshelf-art{min-height:400px;max-height:500px}.sv-ritual-country{min-width:0}.sv-ritual-countries{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.sv-ritual-library{margin:6px auto 25px;padding:12px;border-radius:16px}.sv-ritual-hero{min-height:340px;padding:14px;border-radius:14px;background-position:center}.sv-ritual-hero-shade{padding:20px 14px}.sv-ritual-hero h1{font-size:2.1rem}.sv-ritual-section-heading{display:block}.sv-ritual-section-heading p{margin-top:7px}.sv-ritual-card-grid{grid-template-columns:1fr;gap:16px}.sv-ritual-card-label{padding:13px 15px}.sv-ritual-card-art{aspect-ratio:5/4}.sv-ritual-bookshelf-art{min-height:370px}.sv-ritual-countries{grid-template-columns:1fr}.sv-ritual-reader-paper{padding:5px 9px}.sv-ritual-reader-controls button{flex:1 1 calc(50% - 8px)}}
 @media(prefers-reduced-motion:reduce){.sv-ritual-card,.sv-ritual-card-art{transition:none}}
+.sv-ritual-country{list-style:none;margin:0;padding:0}
+.sv-ritual-country button{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;gap:8px;width:100%;padding:11px 13px;border:1px solid #ffffff24;border-radius:11px;background:#ffffff0c;color:inherit;text-align:left;cursor:pointer}
+.sv-ritual-country button:hover,.sv-ritual-country button[aria-pressed="true"]{border-color:#d6a6f3;background:#ffffff1a}
+.sv-ritual-country button span:first-child{font-weight:800}
+.sv-ritual-country button small{color:inherit;opacity:.72}
+.sv-ritual-country-detail{margin-top:18px;padding:clamp(14px,2.5vw,24px);border:1px solid #c9a8e3;border-radius:18px;background:linear-gradient(145deg,#251b3c,#34204c);color:#fff;box-shadow:0 16px 38px #10091e55}
+.sv-ritual-country-detail .sv-ritual-section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sv-ritual-country-detail .sv-ritual-section-heading h3{margin:4px 0 0;font-size:1.5rem}
+.sv-ritual-country-detail .sv-ritual-section-heading button{padding:7px 11px;border:1px solid #ffffff45;border-radius:9px;background:#ffffff12;color:#fff;cursor:pointer}
+.sv-ritual-tradition{padding:14px 0;border-top:1px solid #ffffff24}
+.sv-ritual-tradition h4{margin:5px 0 8px;font-size:1.08rem}
+.sv-ritual-tradition p{line-height:1.6}
+.sv-ritual-tradition a{color:#f0d2ff;font-weight:800}

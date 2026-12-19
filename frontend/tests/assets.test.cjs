@@ -17,6 +17,7 @@ function appContext() {
   vm.runInContext(fs.readFileSync(path.join(root,'artwork.js'),'utf8'), context);
   vm.runInContext(fs.readFileSync(path.join(root,'learning.js'),'utf8'), context);
   vm.runInContext(fs.readFileSync(path.join(root,'assets/journal-notebook.js'),'utf8'), context);
+  vm.runInContext(fs.readFileSync(path.join(root,'assets/home-sky-card.js'),'utf8'), context);
   vm.runInContext(fs.readFileSync(path.join(root,'app.js'),'utf8'), context);
   return {context,app};
 }

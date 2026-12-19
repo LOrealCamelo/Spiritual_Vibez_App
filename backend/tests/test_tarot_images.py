@@ -30,3 +30,27 @@ def test_quiz_and_every_dealt_position_include_the_same_image():
     all_cards=client.post('/api/tarot/spreads/deal-all',json={'spread_id':'reset-energy'}).json()['positions']
     for card in all_cards:
         assert card['image_url']==cards[card['card_id']]
+
+
+def test_combined_tarot_reading_uses_each_position_card_and_question(monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    from backend.routers.tarot import ALL_CARDS, MASTER_SPREADS, combined_reading
+    spread = next(s for s in MASTER_SPREADS if s["id"] == "reset-energy")
+    cards = ALL_CARDS[:3]
+    positions = []
+    for index, card in enumerate(cards):
+        prompt = spread["questions"][index]
+        positions.append({
+            "slot_title": prompt["title"], "question": prompt["q"],
+            "card_name": card["name"], "orientation": "Upright" if index != 1 else "Reversed",
+            "meaning": card["upright"] if index != 1 else card["reversed"],
+            "element": card.get("element", "")
+        })
+    reading, model = combined_reading(spread, positions, "What should I focus on?")
+    assert model is None
+    assert "What should I focus on?" in reading
+    for position in positions:
+        assert position["card_name"] in reading
+        assert position["question"] in reading
+        assert position["meaning"] in reading
+    assert "Unified Synthesis" not in reading

@@ -40,7 +40,7 @@ test('book page navigation controls and private save action render',()=>{
  assert.ok(html.includes('Page 2 of 3'));
  assert.ok(html.includes('Continue'));
 });
-test('country browse includes territories but does not pretend articles are finished',()=>{
+test('country browse is clickable and opens researched ritual guides where available',()=>{
  const window=setup();
  assert.equal(window.SV_RITUAL_COUNTRIES.length,249);
  assert.equal(window.SV_RITUAL_COUNTRIES[0],'Afghanistan');
@@ -48,6 +48,27 @@ test('country browse includes territories but does not pretend articles are fini
  const html=window.SpiritualRitualLibrary.render({features,book,letter:'Z'});
  assert.ok(html.includes('Zimbabwe'));
  assert.ok(!html.includes('Afghanistan</span>'));
- assert.ok(html.includes('Historical chapter being researched'));
+ assert.ok(html.includes('data-action="ritual-country"'));
+ assert.ok(html.includes('Open country overview'));
  assert.ok(html.includes('Indigenous nations'));
+});
+
+
+test('researched country entries show cultural context and source links',()=>{
+ const window=setup();
+ const html=window.SpiritualRitualLibrary.render({features,book,letter:'M',country:'Mexico'});
+ assert.ok(html.includes('Día de los Muertos'));
+ assert.ok(html.includes('Indigenous communities'));
+ assert.ok(html.includes('https://ich.unesco.org/es/RL/la-fiesta-indigena-dedicada-a-los-muertos-en-mexico-00054'));
+ assert.ok(html.includes('data-action="ritual-country-close"'));
+});
+
+
+test('additional researched country guides open from their A-Z letter',()=>{
+ const window=setup();
+ const thailand=window.SpiritualRitualLibrary.render({features,book,letter:'T',country:'Thailand'});
+ assert.ok(thailand.includes('Songkran, traditional Thai New Year festival'));
+ assert.ok(thailand.includes('https://ich.unesco.org/en/RL/songkran-in-thailand-traditional-thai-new-year-festival-01719'));
+ const peru=window.SpiritualRitualLibrary.render({features,book,letter:'P',country:'Peru'});
+ assert.ok(peru.includes('Pilgrimage to the sanctuary of the Lord of Qoyllurit'));
 });
