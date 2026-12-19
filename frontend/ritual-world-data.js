@@ -24,5 +24,24 @@ window.SV_RITUAL_COUNTRY_DETAILS = {
  ],
  "South Korea":[
   {title:"Jongmyo Jerye and Jongmyo Jeryeak",region:"Jongmyo Shrine, Seoul",summary:"A Confucian royal ancestral rite involving formal offerings, song, dance and traditional music. It is organized by descendants of the Joseon royal family and preserves a carefully ordered ceremonial tradition.",context:"This is a specific royal ancestral rite, not a general practice of every Korean family or community.",source:"https://ich.unesco.org/en/RL/jongmyo-jerye-and-jongmyo-jeryeak-00016"}
+ ],
+ "Bangladesh":[
+  {title:"Mangal Shobhajatra on Pahela Baishakh",region:"Dhaka",summary:"A public procession organized by students and teachers of Dhaka University's Faculty of Fine Art to welcome the Bengali New Year. Handmade masks and floats express hopes for well-being, courage, peace and solidarity.",context:"This is a modern public cultural festival that began in 1989; it is not an ancient or universal Bangladeshi household ritual.",source:"https://ich.unesco.org/en/RL/mangal-shobhajatra-on-pahela-baishakh-01091"}
+ ],
+ "Ethiopia":[
+  {title:"Gada system ceremonies and knowledge",region:"Oromo communities",summary:"The Gada system is an Indigenous Oromo system of governance and social organization. Its knowledge includes rituals, time reckoning, cosmology, oral history and ceremonial practices transmitted across generations.",context:"This is a living Indigenous system with its own community protocols; this short guide is not a substitute for Oromo voices or teaching.",source:"https://ich.unesco.org/en/RL/gada-system-an-indigenous-democratic-socio-political-system-of-the-oromo-01164"}
+ ],
+ "Peru":[
+  {title:"Pilgrimage to the sanctuary of the Lord of Qoyllurit'i",region:"Sinakara Valley, near Cusco",summary:"A major Andean pilgrimage combining Catholic devotion with relationships to pre-Hispanic nature deities. Processions, music and many community dances connect pilgrims from different villages and altitudes.",context:"The pilgrimage is directed by its own Council of Pilgrim Nations and Brotherhood. It is a community-held religious tradition, not a tourist performance to imitate.",source:"https://ich.unesco.org/en/RL/pilgrimage-to-the-sanctuary-of-the-lord-of-qoylluriti-00567"}
+ ],
+ "Spain":[
+  {title:"Mystery Play of Elche",region:"Elche, Valencia",summary:"A sacred musical drama performed in the Basilica of Santa Maria and the streets of Elche. The two-act performance depicts the death, Assumption and crowning of the Virgin Mary and includes processions and community volunteers.",context:"This is a specific living tradition tied to the cultural and linguistic identity of Elche and the Valencian region.",source:"https://ich.unesco.org/en/RL/mystery-play-of-elche-00018"}
+ ],
+ "Thailand":[
+  {title:"Songkran, traditional Thai New Year festival",region:"Communities throughout Thailand",summary:"A New Year festival centered on family reunions, respect for elders and ancestors, temple visits and the bathing of Buddha images. Pouring water symbolizes cleansing, reverence and good fortune.",context:"Songkran is practiced by diverse communities across Thailand; observances vary by region and community.",source:"https://ich.unesco.org/en/RL/songkran-in-thailand-traditional-thai-new-year-festival-01719"}
+ ],
+ "Turkey":[
+  {title:"Mevlevi Sema ceremony",region:"Konya and other Mevlevi centers",summary:"A Sufi ceremonial tradition involving music, poetry and a structured whirling movement. The ceremony belongs to the Mevlevi order and has a specific spiritual and historical context.",context:"The ceremony is not simply a dance or generic meditation exercise; its meaning belongs to the Mevlevi tradition.",source:"https://ich.unesco.org/en/RL/sema-whirling-ceremony-of-the-mevlevi-order-00100"},
+  {title:"Semah, Alevi-Bektaşi ritual",region:"Alevi-Bektaşi communities",summary:"A set of rhythmic, symbolic movements performed by women and men side by side, accompanied by devotional music. Semah is part of Cem rituals and is an important way the tradition is transmitted.",context:"Different forms of Semah belong to Alevi-Bektaşi communities and their own ritual settings; they should not be detached from that context.",source:"https://ich.unesco.org/en/RL/semah-alevi-bektasi-ritual-00384"}
  ]
 };
