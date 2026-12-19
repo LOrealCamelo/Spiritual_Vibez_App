@@ -40,7 +40,7 @@ test('book page navigation controls and private save action render',()=>{
  assert.ok(html.includes('Page 2 of 3'));
  assert.ok(html.includes('Continue'));
 });
-test('country browse includes territories but does not pretend articles are finished',()=>{
+test('country browse is clickable and opens researched ritual guides where available',()=>{
  const window=setup();
  assert.equal(window.SV_RITUAL_COUNTRIES.length,249);
  assert.equal(window.SV_RITUAL_COUNTRIES[0],'Afghanistan');
@@ -48,6 +48,17 @@ test('country browse includes territories but does not pretend articles are fini
  const html=window.SpiritualRitualLibrary.render({features,book,letter:'Z'});
  assert.ok(html.includes('Zimbabwe'));
  assert.ok(!html.includes('Afghanistan</span>'));
- assert.ok(html.includes('Historical chapter being researched'));
+ assert.ok(html.includes('data-action="ritual-country"'));
+ assert.ok(html.includes('Open country overview'));
  assert.ok(html.includes('Indigenous nations'));
+});
+
+
+test('researched country entries show cultural context and source links',()=>{
+ const window=setup();
+ const html=window.SpiritualRitualLibrary.render({features,book,letter:'M',country:'Mexico'});
+ assert.ok(html.includes('Día de los Muertos'));
+ assert.ok(html.includes('Indigenous communities'));
+ assert.ok(html.includes('https://ich.unesco.org/en/RL/day-of-the-dead-heritage-00054'));
+ assert.ok(html.includes('data-action="ritual-country-close"'));
 });
