@@ -383,6 +383,7 @@ const st=StyleSheet.create({
 
  screenActionBar:{minHeight:46,marginHorizontal:12,marginTop:5,marginBottom:8,paddingHorizontal:12,flexDirection:'row',alignItems:'center',justifyContent:'space-between',backgroundColor:'#fff',borderRadius:14,borderWidth:1,borderColor:'#e5d5ed'},
  screenActionText:{color:'#4b2b62',fontWeight:'900',fontSize:13},
+ error:{color:'#ffb4bd',fontWeight:'700',marginTop:8},
  pageBackTop:{alignSelf:'flex-start',marginHorizontal:14,marginTop:6,marginBottom:7,paddingHorizontal:14,paddingVertical:8,borderWidth:1,borderColor:'#d7b9ef',borderRadius:18,backgroundColor:'#ffffff18'},
  pageBackBottom:{alignSelf:'center',marginTop:16,marginBottom:14,paddingHorizontal:22,paddingVertical:10,borderWidth:1,borderColor:'#d7b9ef',borderRadius:22,backgroundColor:'#ffffff20'},
  pageBackText:{color:'#f8eaff',fontWeight:'900',fontSize:14},
