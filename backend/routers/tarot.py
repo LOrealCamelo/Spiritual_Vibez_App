@@ -368,7 +368,7 @@ def deal_single_slot(req: DealSlotRequest):
 
 @router.post("/spreads/deal-all")
 def deal_entire_spread(req: DealSpreadRequest):
-    """Deals all card slots for a spread at once and produces a unified NeuroSpicy Mystic synthesis."""
+    """Deals all card slots and produces a card-aware combined interpretation."""
     spread = next((s for s in MASTER_SPREADS if s["id"] == req.spread_id), MASTER_SPREADS[0])
     count = spread["cardCount"]
     sampled = random.sample(ALL_CARDS, min(count, len(ALL_CARDS)))
@@ -418,7 +418,7 @@ def deal_entire_spread(req: DealSpreadRequest):
 @router.post("/synthesize-reading")
 @router.post("/spreads/synthesize")
 def synthesize_custom_spread(req: SynthesizeSpreadRequest):
-    """Generates a unified NeuroSpicy Mystic Oracle reading synthesis for user-drawn cards and optionally saves it."""
+    """Interprets user-drawn cards together, using their spread positions and optional question."""
     spread = next((s for s in MASTER_SPREADS if s["id"] == req.spread_id), MASTER_SPREADS[0])
     positions = []
     for item in req.drawn_cards:
