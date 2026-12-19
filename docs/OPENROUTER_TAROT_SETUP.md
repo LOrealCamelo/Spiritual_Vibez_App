@@ -12,7 +12,7 @@ After saving environment changes, redeploy the Render backend. The frontend does
 
 ## Free usage notes
 
-OpenRouter's free model variants currently have a daily request cap and provider availability can vary. The free router is intended for low-volume experimentation; it does not guarantee the same model or response quality on every request. If a free provider is busy, the app falls back to its local card-by-card interpretation rather than switching to a paid model.
+OpenRouter's free model variants currently allow up to 20 requests per minute and 50 requests per day without a credit purchase. The free router is intended for low-volume experimentation; it can choose different free models as availability changes, so response quality may vary. If a free provider is busy, the app falls back to its local card-by-card interpretation rather than switching to a paid model.
 
 The backend never automatically falls back to paid models. Review OpenRouter's current [free-model list](https://openrouter.ai/collections/free-models/) and [rate-limit documentation](https://openrouter.ai/docs/api-reference/limits) before enabling it.
 
