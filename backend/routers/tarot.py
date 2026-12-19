@@ -389,6 +389,7 @@ def deal_entire_spread(req: DealSpreadRequest):
             "icon": card["icon"],
             "decan": card["decan"],
             "element": card["element"],
+            "mantra": card.get("mantra", ""),
             "orientation": orientation,
             "meaning": meaning,
             "position_synthesis": f"{card['name']} ({orientation}) answers '{q_obj['q']}' through {meaning.lower()}."
@@ -437,6 +438,7 @@ def synthesize_custom_spread(req: SynthesizeSpreadRequest):
             "orientation": item.orientation,
             "element": card.get("element", ""),
             "decan": card.get("decan", ""),
+            "mantra": card.get("mantra", ""),
             "meaning": meaning,
             "interpretation": f"{card['name']} ({item.orientation}) illuminates '{q_obj['title']}': {meaning}."
         })
