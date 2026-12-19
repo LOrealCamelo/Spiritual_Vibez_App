@@ -44,7 +44,7 @@
   return '<section class="sv-ritual-world" id="sv-ritual-world"><div class="sv-ritual-section-heading"><div><span class="sv-ritual-eyebrow">03 · CULTURES & TRADITIONS</span><h2>Rituals Around the World — A–Z</h2></div><p>Select a country to open its cultural guide. Starter articles distinguish documented living traditions from modern personal practices and link to their sources.</p></div>'+
    '<label>Find a country or territory<input type="search" id="ritual-country-query" placeholder="Type a country name" autocomplete="off"></label><nav class="sv-ritual-letters" aria-label="Alphabetical country directory">'+tabs+'</nav>'+
    '<h3>'+escape(letter)+' · '+matches.length+' countries and territories</h3><ul class="sv-ritual-countries">'+items+'</ul>'+countryPanel+
-   '<p class="sv-ritual-world-note">These are cultural overviews, not instructions to reproduce ceremonies. Some practices are sacred, community-held or restricted; learn from the people who carry them and respect local guidance.</p></section>';
+   '<p class="sv-ritual-world-note">These are cultural overviews, not instructions to reproduce ceremonies. Some practices are sacred, community-held or restricted; learn from the people who carry them and respect local guidance. Country lists do not fully represent Indigenous nations and communities, which have their own histories, identities and cultural traditions.</p></section>';
  }
 
  function render({features=[],book=[],position=0,letter='A',country=''}={}){
