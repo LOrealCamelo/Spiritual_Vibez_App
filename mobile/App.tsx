@@ -49,7 +49,7 @@ const extendedCards=tarotCards;
 const exploreGroups=[
  {title:'Account & Community',items:[['account','👤','Account'],['register','✍️','Create Profile'],['login','🔐','Log In'],['chat','💬','Chat Rooms'],['space','🌐','Visit My Space']]},
  {title:'Astrology & Charts',items:[['moon','🌒','Natal Moon Phase'],['natal','🪐','Natal Birth Chart'],['bazi','🐲','Chinese Zodiac & BaZi'],['houses','🏡','Astrology Houses'],['asteroids','☄️','Asteroids'],['astro','🌍','Astrocartography'],['calendar','🗓️','13-Month Calendar']]},
- {title:'Numbers & Love',items:[['metadata','🔢','Your Metadata'],['life','🔢','Life Path'],['numbers','✨','Numerology Academy'],['love','💖','Love Match']]},
+ {title:'Numbers & Love',items:[['metadata','🔢','Your Metadata'],['life','🔢','Life Path Calculator'],['numbers','✨','Numerology'],['love','💖','Love Match']]},
  {title:'Wellness & Rituals',items:[['sound','🎵','Sound Frequencies'],['rituals','🕯️','Ritual Library'],['cycle','🌸','Moon & Fairy Tracker'],['shadow','🌗','Shadow Work Journey']]},
  {title:'Divination & More',items:[['runes','ᚠ','Cast the Runes'],['pendulum','🔮','Pendulum'],['oracle','💬','Mystic Companion'],['store','🛍️','Mystic Shop / Store']]}
 ];
