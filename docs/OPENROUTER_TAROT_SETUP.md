@@ -5,7 +5,7 @@ The spread endpoint has a useful card-aware interpretation even when no language
 ## Render environment variables
 
 - `OPENROUTER_API_KEY`: your private OpenRouter API key.
-- `OPENROUTER_MODEL`: optional. Defaults to `openrouter/free`, which routes to an available free model.
+- `OPENROUTER_MODEL`: optional. Defaults to `openrouter/free`, which routes to an available free model. The backend accepts only `openrouter/free` or model IDs ending in `:free`; a paid model slug is automatically reset to the free router.
 - `OPENROUTER_SITE_URL`: optional public app URL used as the request referer.
 
 After saving environment changes, redeploy the Render backend. The frontend does not need a separate API key or a Netlify environment variable.
