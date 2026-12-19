@@ -22,7 +22,7 @@ window.SV_RITUAL_COUNTRY_DETAILS = {
  "Morocco":[
   {title:"Gnawa music and lila ceremonies",region:"Urban and rural Gnawa communities",summary:"Gnawa culture includes Sufi brotherhood music, lyrics, fraternal practices, festivals and, in some communities, all-night therapeutic ceremonies combining rhythm and trance. Rural practices may include communal meals offered to marabout saints.",context:"Gnawa is a living tradition shaped by African ancestral practices, Arab-Muslim influences and Amazigh cultural expression. It is not a generic meditation exercise.",source:"https://ich.unesco.org/en/RL/gnawa-01170"}
  ],
- "Republic of Korea":[
+ "South Korea":[
   {title:"Jongmyo Jerye and Jongmyo Jeryeak",region:"Jongmyo Shrine, Seoul",summary:"A Confucian royal ancestral rite involving formal offerings, song, dance and traditional music. It is organized by descendants of the Joseon royal family and preserves a carefully ordered ceremonial tradition.",context:"This is a specific royal ancestral rite, not a general practice of every Korean family or community.",source:"https://ich.unesco.org/en/RL/jongmyo-jerye-and-jongmyo-jeryeak-00016"}
  ]
 };
