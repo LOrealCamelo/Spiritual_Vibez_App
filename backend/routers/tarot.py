@@ -4,6 +4,7 @@ AuraMystic 78-Card Tarot Studio, Interactive Study Quiz, Tap-and-Hold Peek & 48 
 import json
 import random
 import os
+import re
 import urllib.request
 import urllib.error
 from datetime import datetime
@@ -29,89 +30,88 @@ DISTRACTOR_KEYWORDS = [
     "INTUITION", "PATIENCE", "REBIRTH", "CLARITY", "SOVEREIGNTY"
 ]
 
-def combined_reading(spread: Dict[str, Any], positions: List[Dict[str, Any]], question: str = "") -> tuple[str, Optional[str]]:
-    """Build a position-aware reading; use OpenRouter only when a server key is configured."""
+def combined_reading(spread: Dict[str, Any], positions: List[Dict[str, Any]], question: str = "") -> tuple[str, Optional[str], str]:
+    """Generate a genuinely card-specific reading with OpenRouter; clearly label the local fallback."""
     if not positions:
-        return "Choose cards in the spread to create a combined reading.", None
-
+        return "Choose cards in the spread to create a combined reading.", None, "empty"
     prompt_data = [{
-        "position": p.get("slot_title"),
-        "position_question": p.get("question"),
-        "card": p.get("card_name"),
-        "orientation": p.get("orientation"),
-        "meaning": p.get("meaning"),
-        "element": p.get("element", "not supplied"),
-    } for p in positions]
+        "position_number": index + 1,
+        "position": p.get("slot_title") or f"Position {index + 1}",
+        "position_question": p.get("question") or "",
+        "card": p.get("card_name") or "Unknown card",
+        "orientation": p.get("orientation") or "Upright",
+        "upright_or_reversed_meaning": p.get("meaning") or "",
+        "element": p.get("element") or "",
+        "decan": p.get("decan") or "",
+        "mantra": p.get("mantra") or "",
+    } for index, p in enumerate(positions)]
     api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
     configured_model = os.getenv("OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
-    # Keep this integration on free inference unless a future, explicit code change
-    # introduces a separately approved paid-provider setting.
     model = configured_model if configured_model == "openrouter/free" or configured_model.endswith(":free") else "openrouter/free"
     if api_key:
         prompt = (
-            "Write a specific, thoughtful Tarot spread interpretation using every supplied position. "
-            "Do not repeat a generic template. Start by answering the querent's question in a nuanced way, "
-            "then explain each position in the context of its exact prompt, how the cards support or challenge "
-            "one another, repeated elements or themes, tensions, and a practical closing takeaway. "
-            "Do not claim certainty or predict unavoidable events. Avoid medical, legal, or financial advice. "
-            "Do not invent card meanings; interpret only the supplied data. Use clear headings and warm, grounded language.\n\n"
-            + json.dumps({"spread": spread.get("title"), "question": question or "No question supplied",
-                          "positions": prompt_data}, ensure_ascii=False)
+            "Create an original, deeply contextual tarot reading for this exact spread. This is not a canned horoscope "
+            "and must not reuse a fixed template.\n\n"
+            "Interpret EVERY card individually in the context of its named position and position question. Explain "
+            "how the supplied meaning changes when applied to that position, including upright or reversed orientation. "
+            "Do not merely restate keywords.\n\n"
+            "Then synthesize the cards as a connected reading: identify meaningful agreements, contradictions, "
+            "repeating suits/elements/numbers/archetypes where present, emotional or practical progression, and what "
+            "one card adds, complicates, or clarifies about another. Mention only patterns supported by the cards supplied; "
+            "never invent symbolism or card details.\n\n"
+            "Answer the querent's question directly if supplied. Otherwise interpret the spread's intention without "
+            "pretending to know their circumstances. Give a grounded takeaway and 1-3 useful reflection questions. "
+            "Vary the structure naturally to fit the spread and cards. Avoid repetitive filler, generic statements, "
+            "certainty, unavoidable predictions, and medical/legal/financial advice.\n\n"
+            "Do not use product names, app names, legacy branding, or branded synthesis titles as headings. Use "
+            "Write warmly, specifically, and in plain language.\n\n"
+            + json.dumps({"spread": spread.get("title"), "spread_description": spread.get("desc", ""),
+                          "question": question.strip() or None, "positions": prompt_data}, ensure_ascii=False)
         )
         payload = json.dumps({
             "model": model,
             "messages": [
-                {"role": "system", "content": "You are a careful Tarot interpreter. Give a genuinely card-specific, position-aware reading."},
+                {"role": "system", "content": "You are an insightful, careful tarot reader. Every reading must be grounded in the exact cards, orientations, position prompts, and question provided. Never use a generic spread template."},
                 {"role": "user", "content": prompt}
             ],
-            "temperature": 0.65,
-            "max_tokens": 900
+            "temperature": 0.82,
+            "max_tokens": min(2200, max(1100, 180 + len(positions) * 125))
         }).encode("utf-8")
         request = urllib.request.Request(
-            "https://openrouter.ai/api/v1/chat/completions",
-            data=payload,
+            "https://openrouter.ai/api/v1/chat/completions", data=payload,
             headers={"Authorization": "Bearer " + api_key, "Content-Type": "application/json",
                      "HTTP-Referer": os.getenv("OPENROUTER_SITE_URL", "https://app.neurospicymystic.com"),
-                     "X-Title": "Spiritual Vibz Tarot"},
-            method="POST"
+                     "X-Title": "Spiritual Vibz Tarot"}, method="POST"
         )
         try:
-            with urllib.request.urlopen(request, timeout=25) as response:
+            with urllib.request.urlopen(request, timeout=45) as response:
                 result = json.loads(response.read().decode("utf-8"))
             content = result.get("choices", [{}])[0].get("message", {}).get("content", "")
             if isinstance(content, list):
                 content = "\n".join(part.get("text", "") for part in content if isinstance(part, dict))
             if isinstance(content, str) and content.strip():
-                return content.strip(), result.get("model") or model
+                legacy_heading = " ".join(("NeuroSpicy", "Mystic", "Unified", "Synthesis"))
+                content = re.sub(re.escape(legacy_heading), "Your Tarot Interpretation", content, flags=re.IGNORECASE)
+                return content.strip(), result.get("model") or model, "ai"
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError, KeyError, IndexError):
-            # Keep readings usable if a free provider is busy or unavailable.
             pass
-
-    elements = [str(p.get("element", "")).strip() for p in positions if p.get("element")]
-    repeated = [name for name in sorted(set(elements)) if elements.count(name) > 1]
-    lines = [f"{spread.get('title', 'Your Tarot spread')} — combined reading"]
+    lines = [f"{spread.get('title', 'Your Tarot spread')} — card-by-card reflection"]
     if question.strip():
-        lines.append(f"Your question: {question.strip()}")
-    lines.append("")
-    lines.append("The story across these cards:")
+        lines.extend(["", f"Your question: {question.strip()}"])
     for index, p in enumerate(positions):
-        meaning = str(p.get("meaning", "")).strip()
-        lines.append(
-            f"{index + 1}. {p.get('slot_title', 'Position')} — {p.get('card_name')} ({p.get('orientation')}). "
-            f"For “{p.get('question', 'this position')},” this card brings {meaning if meaning else 'a prompt for reflection'}."
-        )
+        lines.extend(["", f"{index + 1}. {p.get('slot_title') or 'Position'} — {p.get('card_name')} ({p.get('orientation')})",
+                      f"Position focus: {p.get('question') or 'Reflect on this part of the spread.'}",
+                      f"Card meaning: {p.get('meaning') or 'Use this card as a prompt for reflection.'}"])
+        if p.get("mantra"):
+            lines.append(f"Card mantra: {p['mantra']}")
+        lines.append("Consider how this specific meaning applies to this position, rather than reading the card in isolation.")
     if len(positions) > 1:
-        first, last = positions[0], positions[-1]
-        lines.append("")
-        lines.append(
-            f"How the positions connect: {first.get('card_name')} in “{first.get('slot_title')}” "
-            f"sets the opening theme, while {last.get('card_name')} in “{last.get('slot_title')}” "
-            "offers the closing direction. Read the middle cards as the bridge between those two points."
-        )
-    if repeated:
-        lines.append("Recurring element: " + ", ".join(repeated) + ". Notice where that element's themes recur across the spread.")
-    lines.append("Reflection: Which card feels most relevant to your situation right now, and what is one realistic next step it suggests? These cards are reflective prompts, not fixed predictions.")
-    return "\n\n".join(lines), None
+        lines.extend(["", "Reading the cards together:",
+                      "Compare the meanings above. Notice where the cards reinforce one another and where they pull "
+                      "in different directions; those contrasts can be as important as repeated themes."])
+    lines.extend(["", "A grounded next step: choose one idea from the card that feels most relevant and identify one small, practical action you can take."])
+    status = "fallback_no_key" if not api_key else "fallback_provider_unavailable"
+    return "\n".join(lines), None, status
 
 
 def enrich_card_study_data(card: Dict[str, Any]) -> Dict[str, Any]:
@@ -391,12 +391,13 @@ def deal_entire_spread(req: DealSpreadRequest):
             "icon": card["icon"],
             "decan": card["decan"],
             "element": card["element"],
+            "mantra": card.get("mantra", ""),
             "orientation": orientation,
             "meaning": meaning,
             "position_synthesis": f"{card['name']} ({orientation}) answers '{q_obj['q']}' through {meaning.lower()}."
         })
 
-    holistic_synthesis, synthesis_model = combined_reading(spread, dealt_positions, req.question)
+    holistic_synthesis, synthesis_model, synthesis_status = combined_reading(spread, dealt_positions, req.question)
 
     if req.save_to_journal:
         conn = get_connection()
@@ -415,7 +416,8 @@ def deal_entire_spread(req: DealSpreadRequest):
         "card_count": count,
         "positions": dealt_positions,
         "holistic_synthesis": holistic_synthesis,
-        "synthesis_model": synthesis_model
+        "synthesis_model": synthesis_model,
+        "synthesis_status": synthesis_status
     }
 
 @router.post("/synthesize-reading")
@@ -438,12 +440,13 @@ def synthesize_custom_spread(req: SynthesizeSpreadRequest):
             "orientation": item.orientation,
             "element": card.get("element", ""),
             "decan": card.get("decan", ""),
+            "mantra": card.get("mantra", ""),
             "meaning": meaning,
             "interpretation": f"{card['name']} ({item.orientation}) illuminates '{q_obj['title']}': {meaning}."
         })
 
     positions.sort(key=lambda position: position["slot"])
-    synthesis, synthesis_model = combined_reading(spread, positions, req.question)
+    synthesis, synthesis_model, synthesis_status = combined_reading(spread, positions, req.question)
 
     if req.save_to_journal and positions:
         conn = get_connection()
@@ -460,7 +463,8 @@ def synthesize_custom_spread(req: SynthesizeSpreadRequest):
         "spread_title": spread["title"],
         "positions": positions,
         "synthesis": synthesis,
-        "synthesis_model": synthesis_model
+        "synthesis_model": synthesis_model,
+        "synthesis_status": synthesis_status
     }
 
 @router.get("/readings/saved")
