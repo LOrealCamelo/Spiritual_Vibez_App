@@ -439,6 +439,7 @@ def synthesize_custom_spread(req: SynthesizeSpreadRequest):
             "interpretation": f"{card['name']} ({item.orientation}) illuminates '{q_obj['title']}': {meaning}."
         })
 
+    positions.sort(key=lambda position: position["slot"])
     synthesis, synthesis_model = combined_reading(spread, positions, req.question)
 
     if req.save_to_journal and positions:
