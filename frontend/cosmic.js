@@ -101,30 +101,20 @@ async function loadMoonCalendar(force=false){
  moonUI.loading=false;if(state.page==='cosmos')render();
 }
 function changeMoonMonth(step){const [y,m]=moonUI.month.split('-').map(Number);const date=new Date(Date.UTC(y,m-1+step,1));const value=date.toISOString().slice(0,7);if(value<'1900-01'||value>'2100-12')return;moonUI.month=value;moonUI.pinned=true;moonUI.selectedDate='';loadMoonCalendar();}
-function dailySkyPage(){const d=state.transit;
- const today=new Date().toLocaleDateString(undefined,{timeZone:skyUI.timezone,dateStyle:'full'});
- const view=d?(state.cosmosView||'today'):'today';
- let out='<div class="cosmos-page">'+heading('Cosmos & Transits 🌙','The current Moon phase, Moon sign and planetary positions.');
- if(d)out+=pageChoices('Cosmos sections','cosmos-view',view,[['today','Today’s sky'],['planets','Planets'],['calendar','Moon calendar']]);
- out+='<section class="cosmos-overview section-content" '+(view==='today'?'':'hidden')+
-  ' aria-labelledby="cosmos-today-title"><div class="cosmos-today">'+
-  '<h2 id="cosmos-today-title">Daily Moon & Planetary Alignments</h2><p>Today: <b>'+e(today)+'</b></p>'+
-  '<p>The sky updates automatically for your timezone.</p>'+
-  btn(skyUI.loading?'Loading current sky…':'Refresh current sky','get-transit','',skyUI.loading?'disabled':'')+
-  (skyUI.error?notice(skyUI.error,'error'):'')+'</div>';
- if(d)out+=cosmosMoon(d);
- out+='</section>';
- if(d)out+='<div class="section-content" '+(view==='planets'?'':'hidden')+'>'+cosmosPlacements(d.planets)+'</div>'+
-  '<div class="cosmos-calendar section-content" '+(view==='calendar'?'':'hidden')+'>'+moonCalendar()+'</div>';
- return out+'<div class="cosmos-actions">'+btn('Create my birth chart','tool:natal')+' '+
-  btn('Explore astrology tools','nav:explore','cream')+'</div></div>';
+function dailySkyPage(){
+ const d=state.transit,today=new Date().toLocaleDateString(undefined,{timeZone:skyUI.timezone,dateStyle:'full'});
+ let out='<div class="cosmos-page">'+heading('Moon Alignment & Planetary Chart','Explore the current Moon alignment and the full planetary chart together on one page.');
+ out+='<section class="cosmos-overview" aria-labelledby="cosmos-today-title"><div class="cosmos-today"><h2 id="cosmos-today-title">Today’s sky</h2><p><b>'+e(today)+'</b></p><p>The Moon and planetary positions update for your timezone.</p>'+btn(skyUI.loading?'Loading current sky…':'Refresh current sky','get-transit','',skyUI.loading?'disabled':'')+(skyUI.error?notice(skyUI.error,'error'):'')+'</div>';
+ if(d){out+=cosmosMoon(d);out+='</section>'+cosmosPlacements(d.planets)}else out+='</section><section class="cosmos-placements"><h2>Planetary chart</h2><p>'+(skyUI.loading?'Loading the current planetary chart…':'The current sky is not available yet. Refresh to try again.')+'</p></section>';
+ out+='<div class="cosmos-calendar section-content">'+moonCalendar()+'</div>';
+ return out+'<div class="cosmos-actions">'+btn('Create my birth chart','tool:natal')+' '+btn('Explore astrology tools','nav:explore','cream')+'</div></div>';
 }
 function cosmosMoon(sky){
  const moon=sky.planets.find(p=>p.planet==='Moon');
  const updated=new Date(sky.as_of).toLocaleString(undefined,{timeZone:sky.timezone,dateStyle:'long',timeStyle:'short'});
  const nextPhaseAt=new Date(sky.moon.next_phase_at).toLocaleString();
  return '<div class="cosmos-moon moon-detail"><div class="cosmos-moon-portrait" aria-hidden="true">'+
-  (sky.moon.image_svg||'')+'</div><div class="cosmos-moon-copy">'+
+  '<img src="assets/scenes/moon.webp" alt="Detailed realistic view of the Moon’s surface" loading="lazy">'+ '</div><div class="cosmos-moon-copy">'+
   '<h2>'+e(sky.moon_phase)+'</h2><p>'+sky.illumination_percent+'% illuminated · '+(sky.moon.waxing?'Waxing':'Waning')+'</p>'+
   (moon?'<p class="current-moon-sign"><b>Moon in '+e(moon.sign)+'</b> · '+e(moon.degree_formatted||moon.formatted)+'</p>':'')+
   '<div class="cosmos-moon-dates"><p>Updated '+e(updated)+'</p><p>Next '+e(sky.moon.next_phase)+': '+e(nextPhaseAt)+'</p></div></div></div>';
