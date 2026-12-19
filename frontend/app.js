@@ -39,7 +39,7 @@ const tools={
 };
 const allTools=Object.values(tools).flat();
 const exploreGroups=Object.keys(tools);
-const state={page:'home',selected:null,drawn:{},reading:'',spreadQuestion:'',menuOpen:false,audioPlaying:false,audioLabel:'',cards:sampleCards,spreads:demoSpreads,online:false,sign:'Scorpio',transit:null,category:'All',vibe:'All',searchOpen:false,search:'',filter:'all',cardDetail:null,quiz:null,answer:'',tool:null,result:null,error:'',quizProgress:0,studied:[],learningModule:null,journalView:'home',ritualBookPage:0,shadowTheme:null,shadowStep:0,shadowAnswers:{},shadowMessage:'',shadowGround:false,cycles:null};
+const state={page:'home',selected:null,drawn:{},reading:'',spreadQuestion:'',menuOpen:false,audioPlaying:false,audioLabel:'',ritualCountry:'',cards:sampleCards,spreads:demoSpreads,online:false,sign:'Scorpio',transit:null,category:'All',vibe:'All',searchOpen:false,search:'',filter:'all',cardDetail:null,quiz:null,answer:'',tool:null,result:null,error:'',quizProgress:0,studied:[],learningModule:null,journalView:'home',ritualBookPage:0,shadowTheme:null,shadowStep:0,shadowAnswers:{},shadowMessage:'',shadowGround:false,cycles:null};
 const btn=(text,action,other='',extra='')=>'<button class="btn '+other+'" data-action="'+action+'" '+extra+'>'+text+'</button>';
 const field=(label,id,type='text',value='',attrs='')=>'<label class="field">'+e(label)+'<input id="'+id+'" type="'+type+'" value="'+e(value)+'" '+attrs+'></label>';
 const selector=(label,id,values,selected,labels={})=>'<label class="field">'+e(label)+'<select id="'+id+'">'+values.map(x=>'<option value="'+e(x)+'" '+(selected===x?'selected':'')+'>'+e(labels[x]||x)+'</option>').join('')+'</select></label>';
@@ -189,7 +189,7 @@ const RITUAL_FEATURES=[
  {icon:'👑',title:'Women in Spiritual History',subtitle:'People, knowledge and traditions',practice:'Remember a woman’s story',body:'Read about a documented female religious leader, artist, or healer. Write one question to research further and note the source you used.'}
 ];
 function ritualLibrary(){
- return window.SpiritualRitualLibrary.render({features:RITUAL_FEATURES,book:RITUAL_STARTER_BOOK,position:state.ritualBookPage||0,letter:state.ritualLetter||'A'});
+ return window.SpiritualRitualLibrary.render({features:RITUAL_FEATURES,book:RITUAL_STARTER_BOOK,position:state.ritualBookPage||0,letter:state.ritualLetter||'A',country:state.ritualCountry||''});
 }
 
 const SHADOW_THEMES=[
@@ -422,7 +422,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ac
  if(a==='ritual-book-prev'||a==='ritual-book-next'){const delta=a==='ritual-book-next'?1:-1;state.ritualBookPage=Math.max(0,Math.min(RITUAL_STARTER_BOOK.length-1,(state.ritualBookPage||0)+delta));render();document.querySelector('#ritual-reader')?.scrollIntoView({block:'nearest'});return;}
 
  if(a==='ritual-reader-scroll'){document.getElementById('ritual-reader')?.scrollIntoView({block:'start',behavior:'smooth'});return;}
- if(a==='ritual-letter'){const letter=b.dataset.letter;if(letter&&/^[A-Z]$/.test(letter)){state.ritualLetter=letter;render();document.getElementById('sv-ritual-world')?.scrollIntoView({block:'start'});}return;}
+ if(a==='ritual-letter'){const letter=b.dataset.letter;if(letter&&/^[A-Z]$/.test(letter)){state.ritualLetter=letter;state.ritualCountry='';render();document.getElementById('sv-ritual-world')?.scrollIntoView({block:'start'});}return;}if(a==='ritual-country'){state.ritualCountry=b.dataset.country||'';render();document.querySelector('.sv-ritual-country-detail')?.scrollIntoView({block:'nearest',behavior:'smooth'});return;}if(a==='ritual-country-close'){state.ritualCountry='';render();document.getElementById('sv-ritual-world')?.scrollIntoView({block:'start'});return;}
  if(a==='ritual-bookmark'){const page=state.ritualBookPage||0;let pages=[];try{pages=JSON.parse((typeof Membership!=='undefined'?Membership.storage:localStorage).getItem('sv_ritual_page_bookmarks')||'[]');if(!Array.isArray(pages))pages=[];}catch{}const next=pages.includes(page)?pages.filter(x=>x!==page):pages.concat(page);try{(typeof Membership!=='undefined'?Membership.storage:localStorage).setItem('sv_ritual_page_bookmarks',JSON.stringify(next))}catch{alert('Your browser could not store a bookmark.')}render();document.getElementById('ritual-reader')?.scrollIntoView({block:'nearest'});return;}
  if(a==='ritual-page-journal'){const chapter=RITUAL_STARTER_BOOK[state.ritualBookPage||0];if(!chapter)return;try{save('Rituals for Reflection · '+chapter.title,chapter.text);alert('This complete page was saved privately to your Journal on this browser.');}catch{alert('Unable to save to your Journal in this browser.')}return;}
 
