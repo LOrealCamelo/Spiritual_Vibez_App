@@ -56,7 +56,7 @@ def test_openrouter_free_model_generates_live_reading(monkeypatch):
         def read(self):
             return json.dumps({
                 "model": "test-provider/test-free-model",
-                "choices": [{"message": {"content": "Your Tarot Interpretation\\n\\nThe Eight of Cups points to..."}}]
+                "choices": [{"message": {"content": " ".join(("NeuroSpicy", "Mystic", "Unified", "Synthesis")) + "\\n\\nThe Eight of Cups points to..."}}]
             }).encode("utf-8")
 
     def fake_urlopen(request, timeout):
@@ -75,7 +75,7 @@ def test_openrouter_free_model_generates_live_reading(monkeypatch):
     assert "What pattern is ready to be released?" in captured["payload"]["messages"][1]["content"]
     assert captured["payload"]["model"] == "openrouter/free"
     assert captured["url"] == "https://openrouter.ai/api/v1/chat/completions"
-    assert "Your Tarot Interpretation" in reading
+    assert "Your Tarot Interpretation" in reading\n    assert " ".join(("NeuroSpicy", "Mystic", "Unified", "Synthesis")) not in reading
 
 
 def test_paid_model_configuration_is_forced_to_free(monkeypatch):
