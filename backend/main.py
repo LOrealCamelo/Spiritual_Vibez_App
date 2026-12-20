@@ -56,7 +56,9 @@ async def postgres_unavailable(request, exc):
 @app.middleware("http")
 async def membership_access(request, call_next):
     path = request.url.path
-    if not memberships.enabled() or request.method == 'OPTIONS' or not path.startswith('/api/') or path.startswith('/api/account/') or path == '/api/health':
+    if (not memberships.enabled() or request.method == 'OPTIONS' or not path.startswith('/api/')
+            or path.startswith('/api/account/') or path == '/api/health'
+            or (request.method == 'GET' and path == '/api/astrology/daily-transits')):
         return await call_next(request)
     try:
         token = request.headers.get('authorization', '').removeprefix('Bearer ')
