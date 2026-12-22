@@ -108,7 +108,7 @@ def database():
         CREATE UNIQUE INDEX IF NOT EXISTS one_pending_payment ON payments(user_id) WHERE status='pending';
         CREATE TABLE IF NOT EXISTS gifts(hash TEXT PRIMARY KEY, kind TEXT NOT NULL, created INTEGER NOT NULL,
           created_by INTEGER NOT NULL REFERENCES members(id), expires INTEGER NOT NULL, redeemed_by INTEGER REFERENCES members(id),
-          redeemed INTEGER, revoked INTEGER NOT NULL DEFAULT 0);
+          redeemed INTEGER, revoked INTEGER NOT NULL DEFAULT 0, recipient_name TEXT NOT NULL DEFAULT '');
         CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY, actor INTEGER, action TEXT NOT NULL,
           target TEXT NOT NULL, created INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS paypal_checkouts(hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES members(id),
@@ -122,6 +122,9 @@ def database():
         # Additive migration: retain every existing request and its monthly price.
         # Serialize inspection + ALTER across processes, not only Python threads.
         conn.execute('BEGIN IMMEDIATE')
+        gift_columns = {row['name'] for row in conn.execute('PRAGMA table_info(gifts)')}
+        if 'recipient_name' not in gift_columns:
+            conn.execute("ALTER TABLE gifts ADD COLUMN recipient_name TEXT NOT NULL DEFAULT ''")
         columns = {row['name'] for row in conn.execute('PRAGMA table_info(payments)')}
         for name, definition in [
             ('plan', "TEXT NOT NULL DEFAULT 'month'"),
