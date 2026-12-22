@@ -517,3 +517,11 @@ body[data-page="chat"] .page-title{background:linear-gradient(95deg,#fff,#ffc5f4
 .home-sky-planet small{color:#d9e1f1!important}
 .home-sky-foot{border-color:#d8bd8255!important;color:#e9dfc9!important}
 @media(max-width:560px){.home-sky-art>img{width:54px;height:54px}.home-sky-art .home-sky-orbit{width:66px;height:23px}}
+
+
+/* Launch-readiness navigation and Coming Soon states */
+.sv-back-top{align-self:center;margin-inline:10px;padding:8px 14px;border:1px solid #c7a6dc;border-radius:999px;background:#fff7ff;color:#3b2051;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.sv-back-bottom{position:fixed;z-index:80;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:11px 22px;border:1px solid #e7c9f4;border-radius:999px;background:#261744f2;color:#fff;font:inherit;font-weight:800;box-shadow:0 8px 24px #12092366;cursor:pointer}
+.sv-coming-soon{max-width:760px;margin:40px auto;padding:40px;text-align:center}
+.learn-menu-panel{display:grid;gap:12px;margin:18px 0 26px}
+.learn-menu-panel>h2,.learn-menu-panel>p{margin:0}
