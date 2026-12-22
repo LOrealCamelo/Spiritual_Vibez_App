@@ -45,6 +45,7 @@ class ReviewInput(BaseModel):
 class GiftInput(BaseModel):
     kind: str
     valid_days: int = Field(default=30, ge=1, le=365)
+    recipient_name: str = Field(default='', max_length=120)
 
 
 class CodeInput(BaseModel):
@@ -268,8 +269,8 @@ def gift(body: GiftInput, account=Depends(admin)):
         raise HTTPException(422, 'Choose month or lifetime.')
     code = 'SV-' + m.secrets.token_hex(16).upper()
     with m.database() as db:
-        db.execute('INSERT INTO gifts(hash,kind,created,created_by,expires) VALUES(?,?,?,?,?)',
-                   (m.digest(code), body.kind, m.now(), account['id'], m.now() + body.valid_days * 86400))
+        db.execute('INSERT INTO gifts(hash,kind,created,created_by,expires,recipient_name) VALUES(?,?,?,?,?,?)',
+                   (m.digest(code), body.kind, m.now(), account['id'], m.now() + body.valid_days * 86400, body.recipient_name.strip()))
         m.audit(db, account['id'], 'gift-created-'+body.kind, m.digest(code)[:12])
     return {'code': code, 'kind': body.kind, 'message': 'Copy now. This unique code is shown once and can be redeemed once.'}
 
@@ -277,7 +278,21 @@ def gift(body: GiftInput, account=Depends(admin)):
 @router.get('/admin/gifts')
 def gifts(account=Depends(admin)):
     with m.database() as db:
-        return [dict(row) for row in db.execute('SELECT hash,kind,created,expires,redeemed_by,redeemed,revoked FROM gifts ORDER BY created DESC LIMIT 200')]
+        rows = db.execute('SELECT hash,kind,created,expires,redeemed_by,redeemed,revoked,recipient_name FROM gifts ORDER BY created DESC LIMIT 200')
+        result = []
+        current = m.now()
+        for row in rows:
+            item = dict(row)
+            if item['redeemed_by'] is not None or item['redeemed'] is not None:
+                item['status'] = 'Used'
+            elif item['revoked']:
+                item['status'] = 'Revoked'
+            elif item['expires'] <= current:
+                item['status'] = 'Expired'
+            else:
+                item['status'] = 'Unused'
+            result.append(item)
+        return result
 
 
 @router.post('/admin/gifts/{code_hash}/revoke')
