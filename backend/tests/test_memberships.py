@@ -71,6 +71,31 @@ def test_payment_claim_does_not_unlock_and_owner_approval_is_idempotent(setup):
     assert not client.get('/api/account/me', headers=other).json()['active']
 
 
+def test_gift_recipient_name_is_owner_only_and_persists_through_redemption(setup):
+    client, owner = setup
+    customer = signup(client)
+    created = client.post('/api/account/admin/gifts', headers=owner,
+                          json={'kind': 'month', 'valid_days': 30, 'recipient_name': 'Ari Example'})
+    assert created.status_code == 200
+    code = created.json()['code']
+    h = m.digest(code)
+
+    listed = client.get('/api/account/admin/gifts', headers=owner)
+    assert listed.status_code == 200
+    record = next(item for item in listed.json() if item['hash'] == h)
+    assert record['recipient_name'] == 'Ari Example'
+    assert record['status'] == 'Unused'
+
+    redeemed = client.post('/api/account/redeem', headers=customer, json={'code': code})
+    assert redeemed.status_code == 200
+    assert 'Ari Example' not in redeemed.text
+
+    record = next(item for item in client.get('/api/account/admin/gifts', headers=owner).json()
+                  if item['hash'] == h)
+    assert record['recipient_name'] == 'Ari Example'
+    assert record['status'] == 'Used'
+
+
 @pytest.mark.parametrize('kind', ['month', 'lifetime'])
 def test_single_use_gifts_are_unique_and_cannot_be_redeemed_twice(setup, kind):
     client, owner = setup
