@@ -525,3 +525,6 @@ body[data-page="chat"] .page-title{background:linear-gradient(95deg,#fff,#ffc5f4
 .sv-coming-soon{max-width:760px;margin:40px auto;padding:40px;text-align:center}
 .learn-menu-panel{display:grid;gap:12px;margin:18px 0 26px}
 .learn-menu-panel>h2,.learn-menu-panel>p{margin:0}
+
+/* Worldwide ritual guide media and practical steps */
+.sv-ritual-photo{margin:14px 0 18px}.sv-ritual-photo img{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:16px}.sv-ritual-photo figcaption{margin-top:6px;color:#75627f;font-size:.75rem}.sv-ritual-tradition h5{margin:18px 0 6px;color:#68427e;font-size:.92rem}.sv-ritual-tradition ol,.sv-ritual-tradition ul{padding-left:1.35rem;line-height:1.65}.sv-ritual-tradition li{margin:.4rem 0}.sv-ritual-tradition a{overflow-wrap:anywhere}
