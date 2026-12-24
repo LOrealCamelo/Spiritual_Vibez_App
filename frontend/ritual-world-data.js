@@ -711,14 +711,15 @@ window.SV_RITUAL_COUNTRY_DETAILS = {
  const details=window.SV_RITUAL_COUNTRY_DETAILS||{};
  const alias={"Bolivia (Plurinational State of)":"Bolivia","Venezuela (Bolivarian Republic of)":"Venezuela","Democratic People’s Republic of Korea":"North Korea","Democratic People's Republic of Korea":"North Korea","Republic of Korea":"South Korea","Republic of Moldova":"Moldova","Iran (Islamic Republic of)":"Iran","Islamic Republic of Iran":"Iran","State of Palestine":"Palestine","Viet Nam":"Vietnam","Türkiye":"Turkey","United Republic of Tanzania":"Tanzania","Netherlands (Kingdom of the)":"Netherlands","Syrian Arab Republic":"Syria","Congo":"Republic of the Congo","Congo, Democratic Republic of the":"Democratic Republic of the Congo","Democratic Republic of the Congo":"Democratic Republic of the Congo"};
  Object.entries(sourced).forEach(([sourceName,items])=>{
+  items.forEach(item=>item.status='documented');
   const target=countryNames.includes(sourceName)?sourceName:(Object.entries(alias).find(([from,to])=>to===sourceName&&countryNames.includes(to))?.[1]||sourceName);
   if(!details[target]||!details[target].length)details[target]=items;
  });
- const norm=s=>String(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
  countryNames.forEach(country=>{
   if(details[country]?.length)return;
   const query=encodeURIComponent(country+' traditional rituals women herbal knowledge cultural heritage');
   details[country]=[{
+   status:'guide',
    title:'Cultural traditions and women’s knowledge in '+country,
    region:'Country research guide · source links for further reading',
    summary:'This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for '+country+' and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.',
