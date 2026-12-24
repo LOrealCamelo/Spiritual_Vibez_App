@@ -287,18 +287,6 @@ const ILLUSTRATION_BINDINGS={
     "store": {
       "pack": "study",
       "cell": 0
-    },
-    "account": {
-      "pack": "journal",
-      "cell": 0
-    },
-    "register": {
-      "pack": "journal",
-      "cell": 0
-    },
-    "login": {
-      "pack": "journal",
-      "cell": 1
     }
   },
   "spreads": {
