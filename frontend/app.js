@@ -300,8 +300,7 @@ function explorePage(){
 
  if(id==='shadow')form+=notice('Journal reflections are saved locally in the Journal tab; public server-side storage is disabled until authentication is built.');
  if(id==='oracle')form+=notice('Rule-based interpretations require no paid AI API. The backend is not a large language model.');
- out+=toolResultViews((id==='sound'?'<section class="sound-frequency-shell">'+form+'</section>':'<div class="glass"><h3>'+ico+' '+e(title)+'</h3>'+form+btn('Calculate','tool-run')+'</div>')+
-  (state.error?notice(state.error,'error'):'')+'</div>',state.result?renderResult(state.result):'');
+ out+=toolResultViews(id==='sound'?'<section class="sound-frequency-shell">'+form+(state.error?notice(state.error,'error'):'')+'</section>':'<div class="glass"><h3>'+ico+' '+e(title)+'</h3>'+form+btn('Calculate','tool-run')+(state.error?notice(state.error,'error'):'')+'</div>',state.result?renderResult(state.result):'');
  if(id==='love')out+=(window.SpiritualLoveExperience?.render()||'');
  return out;
 }
@@ -385,9 +384,9 @@ function syncHomeLayout(){
 }
 function val(id){return document.getElementById(id)?.value??''}
 function save(title,text){let arr=[];try{arr=JSON.parse((typeof Membership!=='undefined'?Membership.storage:localStorage).getItem('sv_private_journal')||'[]')}catch{}arr.push({title,text,date:new Date().toLocaleDateString()});(typeof Membership!=='undefined'?Membership.storage:localStorage).setItem('sv_private_journal',JSON.stringify(arr.slice(-100)));}
-let ac=null,oscillators=[];
+let ac=null,oscillators=[],audioGains=[];
 function stopAudio(){
- const old=oscillators;oscillators=[];const context=ac;ac=null;
+ const old=oscillators;oscillators=[];audioGains=[];const context=ac;ac=null;
  old.forEach(osc=>{try{osc.stop()}catch{}});
  try{context?.close()?.catch(()=>{})}catch{}
  state.audioPlaying=false;state.audioLabel='';
@@ -412,7 +411,7 @@ async function startAudio(){
    const higherOnLeft=state.audioEar==='left';
    left.frequency.value=higherOnLeft?carrier+beat/2:Math.max(40,carrier-beat/2);
    right.frequency.value=higherOnLeft?Math.max(40,carrier-beat/2):carrier+beat/2;
-   leftGain.gain.value=rightGain.gain.value=level/2;
+   leftGain.gain.value=rightGain.gain.value=level/2;audioGains=[leftGain,rightGain];
    leftPan.pan.value=-1;rightPan.pan.value=1;
    left.connect(leftGain);leftGain.connect(leftPan);leftPan.connect(context.destination);
    right.connect(rightGain);rightGain.connect(rightPan);rightPan.connect(context.destination);
@@ -423,7 +422,7 @@ async function startAudio(){
    const tone=Math.max(20,Math.min(20000,Number(state.audioHz)||528));
    const oscillator=context.createOscillator(),gain=context.createGain();
    oscillator.type='sine';oscillator.frequency.value=tone;gain.gain.value=level;
-   oscillator.connect(gain);gain.connect(context.destination);oscillator.start();
+   oscillator.connect(gain);gain.connect(context.destination);oscillator.start();audioGains=[gain];
    oscillators=[oscillator];state.audioLabel=tone+' Hz';
   }
   state.audioPlaying=true;render();
@@ -514,7 +513,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ac
  if(a==='audio-ear'){state.audioEar=b.dataset.ear==='right'?'right':'left';state.audioMode='binaural';return startAudio();}
  if(a==='audio-play')return startAudio();if(a==='audio-stop'){stopAudio();render();return;}if(a==='menu-toggle'){state.menuOpen=!state.menuOpen;render();return;}if(a==='menu-close'){state.menuOpen=false;render();return;}});
 document.addEventListener('toggle',ev=>{if(ev.target.matches?.('.spread-search'))state.searchOpen=ev.target.open},true);
-document.addEventListener('input',ev=>{if(ev.target.id==='sound-volume'){state.audioVolume=Math.max(.005,Math.min(.1,Number(ev.target.value)||.025));const output=$('#sound-volume-value');if(output)output.textContent=(state.audioVolume*100).toFixed(1)+'%';return;}if(ev.target.id==='birth-date'&&['life','numbers'].includes(state.tool))state.numerologyDate=ev.target.value;if(ev.target.id==='spread-question')state.spreadQuestion=ev.target.value;if(ev.target.id==='spread-search'){state.searchOpen=$('.spread-search')?.open||false;state.search=ev.target.value;state.spreadPage=0;const pos=ev.target.selectionStart;render();const inp=$('#spread-search');inp?.focus();inp?.setSelectionRange(pos,pos)}});
+document.addEventListener('input',ev=>{if(ev.target.id==='sound-volume'){state.audioVolume=Math.max(.005,Math.min(.1,Number(ev.target.value)||.025));const output=$('#sound-volume-value');if(output)output.textContent=(state.audioVolume*100).toFixed(1)+'%';audioGains.forEach(g=>{try{g.gain.setTargetAtTime(state.audioVolume/(state.audioMode==='binaural'?2:1),ac.currentTime,.04)}catch{}});return;}if(ev.target.id==='birth-date'&&['life','numbers'].includes(state.tool))state.numerologyDate=ev.target.value;if(ev.target.id==='spread-question')state.spreadQuestion=ev.target.value;if(ev.target.id==='spread-search'){state.searchOpen=$('.spread-search')?.open||false;state.search=ev.target.value;state.spreadPage=0;const pos=ev.target.selectionStart;render();const inp=$('#spread-search');inp?.focus();inp?.setSelectionRange(pos,pos)}});
 window.addEventListener('hashchange',()=>{const [p,sub]=hashRouteParts(),tool=p==='explore'&&allTools.some(t=>t[0]===sub)?sub:null;if(['home','spreads','learn','cosmos','explore','journal','chat','sales','register','login','checkout','account'].includes(p)&&(p!==state.page||tool!==state.tool)){stopAudio();state.page=p;state.tool=tool;state.result=null;state.error='';state.toolView='result';render();if(p==='cosmos')fetchDailySky()}});
 window.addEventListener('resize',syncHomeLayout);
 window.addEventListener('beforeunload',stopAudio);
