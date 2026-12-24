@@ -30,7 +30,7 @@ const demoSpreads=[
 ];
 const spreadLabels={'reset-energy':'Reset Your Energy','trust-your-gut':'Trust Your Gut','at-a-crossroads':'At a Crossroads','stepping-into-new-timeline':'The Next Phase','mindfulness-calm':'Grounding'};
 const normalizeSpreads=spreads=>spreads.map(s=>({...s,originalTitle:s.title,title:spreadLabels[s.id]||s.title}));
-const menu=[['home','⌂','Home'],['spreads','⤨','Spreads'],['learn','▣','Learn Tarot'],['cosmos','☾','Cosmos'],['journal','▤','Digital Journal'],['chat','…','Coming Soon']];
+const menu=[['home','⌂','Home'],['spreads','⤨','Spreads'],['learn','▣','Learn Tarot'],['cosmos','☾','Cosmos'],['explore','✦','Explore'],['journal','▤','Digital Journal'],['chat','…','Coming Soon']];
 const tools={
  'Astrology & Cosmos':[['natal','🪐','Natal Birth Chart','Planetary placements and house themes'],['moon','🌙','Natal Moon Phase','The Moon phase at your birth'],['bazi','🐲','Chinese Zodiac & BaZi','Zodiac animal and four pillars'],['houses','🏘️','Astrology Houses','The meaning of all 12 houses'],['asteroids','☄️','Asteroids','Chiron, Juno, Vesta and more'],['astro','🌍','Astrocartography','Your birth-based planetary world map'],['calendar','🗓️','13-Month Calendar','28-day months from the spring equinox']],
  'Numbers & Relationships':[['metadata','🔢','Your Metadata','Pythagorean name values, birth code & lifetime themes'],['life','🔢','Life Path Calculator','One part of the Numerology guide'],['numbers','✨','Numerology','Core numbers, Tarot numbers & master numbers'],['love','💖','Love Match','Zodiac compatibility']],
