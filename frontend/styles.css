@@ -212,3 +212,7 @@ html{scroll-padding-top:100px;scroll-padding-bottom:140px}.main-page:has(.art-pa
 @media(max-width:1050px){.sound-bowl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sound-binaural-layout{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.sound-frequency-shell{padding:28px 14px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}.sound-frequency-intro{text-align:left;margin-bottom:26px}.sound-section-heading{align-items:flex-start;flex-direction:column;gap:10px}.sound-bowl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sound-bowl{min-height:198px;padding:10px 7px}.sound-binaural-layout{grid-template-columns:1fr;gap:16px}.sound-headphones-wrap{min-height:285px}.sound-ear-hit{width:88px;top:45%}.sound-ear-left{left:0}.sound-ear-right{right:0}.sound-beat-picker{padding:17px}.sound-beat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sound-live-label{white-space:normal}}
 @media(max-width:380px){.sound-bowl-grid{grid-template-columns:1fr 1fr}.sound-bowl-art{height:86px}.sound-bowl-art svg{height:95px}.sound-ear-hit{width:76px;padding:8px 3px}.sound-ear-hit strong{font-size:9px}.sound-ear-hit span{font-size:9px}}
+
+/* Clear tactile feedback for bowl and ear selections */
+.sound-bowl:active,.sound-ear-hit:active,.sound-beat:active{transform:scale(.97)}
+.sound-ear-hit:focus-visible,.sound-beat:focus-visible{outline:3px solid #ffe2a2;outline-offset:3px}
