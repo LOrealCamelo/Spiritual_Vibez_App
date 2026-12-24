@@ -75,6 +75,10 @@
     "store": {
       "pack": "study",
       "cell": 0
+    },
+    "account": {
+      "pack": "journal",
+      "cell": 0
     }
   },
   "spreads": {
