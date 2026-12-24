@@ -39,7 +39,7 @@ const tools={
 };
 const allTools=Object.values(tools).flat();
 const exploreGroups=Object.keys(tools);
-const state={page:'home',selected:null,drawn:{},reading:'',spreadQuestion:'',menuOpen:false,audioPlaying:false,audioLabel:'',ritualCountry:'',cards:sampleCards,spreads:demoSpreads,online:false,sign:'Scorpio',transit:null,category:'All',vibe:'All',searchOpen:false,search:'',filter:'all',cardDetail:null,quiz:null,answer:'',tool:null,result:null,error:'',quizProgress:0,studied:[],learningModule:null,journalView:'home',ritualBookPage:0,shadowTheme:null,shadowStep:0,shadowAnswers:{},shadowMessage:'',shadowGround:false,cycles:null};
+const state={page:'home',selected:null,drawn:{},reading:'',spreadQuestion:'',menuOpen:false,audioPlaying:false,audioLabel:'',audioMode:'solfeggio',audioHz:528,audioBeat:10,audioCarrier:220,audioEar:'left',audioVolume:.025,ritualCountry:'',cards:sampleCards,spreads:demoSpreads,online:false,sign:'Scorpio',transit:null,category:'All',vibe:'All',searchOpen:false,search:'',filter:'all',cardDetail:null,quiz:null,answer:'',tool:null,result:null,error:'',quizProgress:0,studied:[],learningModule:null,journalView:'home',ritualBookPage:0,shadowTheme:null,shadowStep:0,shadowAnswers:{},shadowMessage:'',shadowGround:false,cycles:null};
 const btn=(text,action,other='',extra='')=>'<button class="btn '+other+'" data-action="'+action+'" '+extra+'>'+text+'</button>';
 const field=(label,id,type='text',value='',attrs='')=>'<label class="field">'+e(label)+'<input id="'+id+'" type="'+type+'" value="'+e(value)+'" '+attrs+'></label>';
 const selector=(label,id,values,selected,labels={})=>'<label class="field">'+e(label)+'<select id="'+id+'">'+values.map(x=>'<option value="'+e(x)+'" '+(selected===x?'selected':'')+'>'+e(labels[x]||x)+'</option>').join('')+'</select></label>';
@@ -296,14 +296,26 @@ function explorePage(){
  if(id==='rituals')form+='<div class="controls">'+field('Search intentions','search','search')+selector('Category','ritual-category',['all','money','love','protection'],'all')+'</div>';
  if(id==='oracle'||id==='pendulum')form+=field('Your question','search','text');
  if(id==='cycle')form+='<div class="controls">'+field('First day of last period','period-date','date')+field('Average cycle length','period-length','number','28','min="20" max="45"')+'</div>'+notice('This preview stores period information locally only. Cycle predictions are rough estimates and cannot establish fertility or safe contraception days.');
- if(id==='sound')form+='<div class="sound-sanctuary-art" aria-label="Sacred geometry illustration of Metatron’s Cube"><svg viewBox="0 0 220 220" role="img" aria-label="Metatron’s Cube sacred geometry"><g fill="none" stroke="currentColor" stroke-width="1.25" opacity=".82"><circle cx="110" cy="110" r="80"/><circle cx="110" cy="110" r="52"/><circle cx="110" cy="110" r="26"/><circle cx="110" cy="30" r="26"/><circle cx="179" cy="70" r="26"/><circle cx="179" cy="150" r="26"/><circle cx="110" cy="190" r="26"/><circle cx="41" cy="150" r="26"/><circle cx="41" cy="70" r="26"/><path d="M110 30 179 70 179 150 110 190 41 150 41 70Z M110 30 179 150 41 150 110 30 M110 190 179 70 41 70 110 190 M41 70 179 150 M179 70 41 150 M110 30 110 190 M41 70 179 70 M41 150 179 150"/></g></svg><span>METATRON’S CUBE · SACRED GEOMETRY</span></div><div class="sound-explanation"><h4>A quiet space for listening</h4><p>Frequency is measured in hertz (Hz), or cycles per second. The Solfeggio meanings shown here are modern spiritual associations, not proven medical effects.</p><p>Binaural beats use a slightly different tone in the left and right ears; stereo headphones are required for the intended effect. Research on specific benefits is mixed. Stop if listening feels uncomfortable.</p></div><div class="controls">'+selector('Listening mode','audio-mode',['solfeggio','binaural'],'solfeggio',{solfeggio:'Solfeggio / single tone',binaural:'Binaural beats'})+selector('Single tone (Hz)','hz',['174','285','396','417','432','528','639','741','852','963'],'528',{174:'174 Hz · Grounding',285:'285 Hz · Renewal',396:'396 Hz · Release',417:'417 Hz · Change',432:'432 Hz · Reference tone',528:'528 Hz · Transformation',639:'639 Hz · Connection',741:'741 Hz · Clarity',852:'852 Hz · Intuition',963:'963 Hz · Contemplation'})+selector('Binaural beat','beat-hz',['2','6','10','18','40'],'10',{2:'Delta · 2 Hz',6:'Theta · 6 Hz',10:'Alpha · 10 Hz',18:'Beta · 18 Hz',40:'Gamma · 40 Hz'})+field('Binaural carrier (Hz)','carrier-hz','number','220','min="80" max="500"')+field('Volume (0–0.1)','volume','number','0.025','step="0.005" min="0" max="0.1"')+'</div>'+btn('▶ Play tone','audio-play')+(state.audioPlaying?btn('■ Stop tone','audio-stop','cream'):'')+notice('Use a comfortable listening level. A binaural beat is a perceptual difference between stereo tones, not a guaranteed treatment.');
+ if(id==='sound')form=renderSoundFrequencies();
 
  if(id==='shadow')form+=notice('Journal reflections are saved locally in the Journal tab; public server-side storage is disabled until authentication is built.');
  if(id==='oracle')form+=notice('Rule-based interpretations require no paid AI API. The backend is not a large language model.');
- out+=toolResultViews('<div class="glass"><h3>'+ico+' '+e(title)+'</h3>'+form+(id==='sound'?'':btn('Calculate','tool-run'))+
+ out+=toolResultViews((id==='sound'?'<section class="sound-frequency-shell">'+form+'</section>':'<div class="glass"><h3>'+ico+' '+e(title)+'</h3>'+form+btn('Calculate','tool-run')+'</div>')+
   (state.error?notice(state.error,'error'):'')+'</div>',state.result?renderResult(state.result):'');
  if(id==='love')out+=(window.SpiritualLoveExperience?.render()||'');
  return out;
+}
+function renderSoundFrequencies(){
+ const bowls=[[174,'Grounding','Deep earth'],[285,'Renewal','Gentle reset'],[396,'Release','Let go'],[417,'Change','Fresh start'],[432,'Balance','Reference tone'],[528,'Transformation','Heart of the collection'],[639,'Connection','Harmony'],[741,'Clarity','Clear focus'],[852,'Intuition','Inner listening'],[963,'Contemplation','Quiet awareness']];
+ const bowlCards=bowls.map(([hz,name,desc],i)=>{const playing=state.audioPlaying&&state.audioMode==='solfeggio'&&state.audioHz===hz;return '<button type="button" class="sound-bowl '+(playing?'is-playing':'')+'" data-action="audio-bowl" data-hz="'+hz+'" aria-pressed="'+playing+'"><span class="sound-bowl-art" aria-hidden="true"><svg viewBox="0 0 180 118"><defs><linearGradient id="bowlMetal'+i+'" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".24" stop-color="#b77a42"/><stop offset=".52" stop-color="#f8d98a"/><stop offset=".78" stop-color="#80502f"/><stop offset="1" stop-color="#f7dca0"/></linearGradient></defs><ellipse cx="90" cy="103" rx="70" ry="12" fill="#d18cff" opacity=".28"/><path d="M24 48 Q90 66 156 48 L143 91 Q90 112 37 91Z" fill="url(#bowlMetal'+i+')" stroke="#ffe9b6" stroke-width="3"/><ellipse cx="90" cy="48" rx="66" ry="14" fill="#f4d48e" stroke="#fff0c7" stroke-width="3"/><ellipse cx="90" cy="48" rx="54" ry="8" fill="#49304d" stroke="#b77b53" stroke-width="2"/><path d="M39 74 Q90 91 141 74 M52 94 Q90 105 128 94" fill="none" stroke="#fff1c8" stroke-opacity=".75" stroke-width="2"/></svg></span><strong>'+hz+' Hz</strong><span class="sound-bowl-name">'+name+'</span><small>'+desc+'</small><span class="sound-bowl-action">'+(playing?'Playing now':'Tap bowl to play')+'</span></button>';}).join('');
+ const beats=[[2,'Delta','Deep rest'],[6,'Theta','Dreamy calm'],[10,'Alpha','Relaxed focus'],[18,'Beta','Active focus'],[40,'Gamma','Alert awareness']];
+ const beatButtons=beats.map(([hz,name,desc])=>'<button type="button" class="sound-beat '+(state.audioBeat===hz?'active':'')+'" data-action="audio-beat" data-beat="'+hz+'" aria-pressed="'+(state.audioBeat===hz)+'"><strong>'+name+'</strong><span>'+hz+' Hz</span><small>'+desc+'</small></button>').join('');
+ const headphones='<svg class="sound-headphones" viewBox="0 0 420 300" role="img" aria-label="Over-ear headphones with left and right ear cups"><defs><linearGradient id="headband" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9bb"/><stop offset=".45" stop-color="#c38bff"/><stop offset="1" stop-color="#7c39c9"/></linearGradient><linearGradient id="earcup" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6c8ff"/><stop offset=".5" stop-color="#8740c6"/><stop offset="1" stop-color="#34135d"/></linearGradient></defs><path d="M77 167 V128 C77 48 136 20 210 20 C284 20 343 48 343 128 V167" fill="none" stroke="url(#headband)" stroke-width="27" stroke-linecap="round"/><path d="M91 164 V127 C91 65 142 40 210 40 C278 40 329 65 329 127 V164" fill="none" stroke="#fff0d7" stroke-opacity=".55" stroke-width="5"/><rect x="47" y="139" width="83" height="130" rx="35" fill="url(#earcup)" stroke="#ffe6b8" stroke-width="5"/><rect x="290" y="139" width="83" height="130" rx="35" fill="url(#earcup)" stroke="#ffe6b8" stroke-width="5"/><rect x="62" y="154" width="53" height="100" rx="24" fill="#24123e" stroke="#d6a0ff" stroke-width="3"/><rect x="305" y="154" width="53" height="100" rx="24" fill="#24123e" stroke="#d6a0ff" stroke-width="3"/><path d="M73 175 Q88 164 103 175 M316 175 Q331 164 346 175" fill="none" stroke="#fce7ff" stroke-width="3" opacity=".8"/></svg>';
+ return '<div class="sound-frequency-intro"><span class="sound-kicker">SPIRITUAL VIBZ · SOUND SANCTUARY</span><h2>Sound Frequencies</h2><p>Choose a singing bowl to play a single tone, or select a binaural beat and tap an ear.</p></div>'+
+ '<section class="sound-bowl-section"><div class="sound-section-heading"><div><span class="sound-eyebrow">01 · SOLFEGGIO COLLECTION</span><h3>Choose your singing bowl</h3><p>Each bowl plays its own pure tone when tapped.</p></div><span class="sound-live-label">'+(state.audioPlaying&&state.audioMode==='solfeggio'?'♪ '+state.audioLabel:'10 tones')+'</span></div><div class="sound-bowl-grid">'+bowlCards+'</div></section>'+
+ '<section class="sound-binaural-section"><div class="sound-section-heading"><div><span class="sound-eyebrow">02 · STEREO LISTENING</span><h3>Binaural beats</h3><p>Choose a beat, then tap the left or right ear to choose which side receives the higher tone.</p></div><span class="sound-live-label">'+(state.audioPlaying&&state.audioMode==='binaural'?'♪ '+state.audioLabel:'Headphones recommended')+'</span></div><div class="sound-binaural-layout"><div class="sound-headphones-wrap">'+headphones+'<button type="button" class="sound-ear-hit sound-ear-left '+(state.audioEar==='left'?'selected':'')+'" data-action="audio-ear" data-ear="left" aria-pressed="'+(state.audioEar==='left')+'"><strong>LEFT EAR</strong><span>'+(state.audioEar==='left'?'Higher tone':'Tap to assign')+'</span></button><button type="button" class="sound-ear-hit sound-ear-right '+(state.audioEar==='right'?'selected':'')+'" data-action="audio-ear" data-ear="right" aria-pressed="'+(state.audioEar==='right')+'"><strong>RIGHT EAR</strong><span>'+(state.audioEar==='right'?'Higher tone':'Tap to assign')+'</span></button><p class="sound-ear-hint">Tap either ear to start the selected beat with the higher tone on that side.</p></div><div class="sound-beat-picker"><span class="sound-eyebrow">SELECT A BEAT FREQUENCY</span><div class="sound-beat-grid">'+beatButtons+'</div><label class="sound-volume-control" for="sound-volume">Listening level <output id="sound-volume-value">'+(state.audioVolume*100).toFixed(1)+'%</output><input id="sound-volume" type="range" min="0.005" max="0.1" step="0.005" value="'+state.audioVolume+'"></label><p class="sound-carrier-note">Carrier tone: 220 Hz · Stereo headphones required</p></div></div></section>'+
+ '<div class="sound-player-status" role="status" aria-live="polite"><span class="sound-player-pulse '+(state.audioPlaying?'playing':'')+'"></span><span>'+(state.audioPlaying?'Now playing · '+state.audioLabel:'Nothing playing · Choose a bowl or binaural beat')+'</span>'+(state.audioPlaying?'<button type="button" data-action="audio-stop">Stop audio</button>':'')+'</div>'+
+ '<p class="sound-safety-note">Listen at a comfortable, low volume. Binaural beats require stereo headphones. Spiritual associations are reflective traditions, not proven treatments. Stop if listening feels uncomfortable.</p>';
 }
 function readableResult(value){
  if(value===null||value===undefined)return '';
@@ -388,18 +400,18 @@ async function startAudio(){
   const context=new Audio();ac=context;
   if(context.state==='suspended')await context.resume();
   if(ac!==context)return;
-  const volume=Number(val('volume'));
-  const level=Number.isFinite(volume)?Math.max(0,Math.min(.1,volume)):.025;
-  const mode=val('audio-mode')||'solfeggio';
+  const level=Math.max(0,Math.min(.1,Number(state.audioVolume)||.025));
+  const mode=state.audioMode||'solfeggio';
   if(mode==='binaural'){
-   const beat=Math.max(.5,Math.min(50,Number(val('beat-hz'))||10));
-   const carrier=Math.max(80,Math.min(500,Number(val('carrier-hz'))||220));
+   const beat=Math.max(.5,Math.min(50,Number(state.audioBeat)||10));
+   const carrier=Math.max(80,Math.min(500,Number(state.audioCarrier)||220));
    const left=context.createOscillator(),right=context.createOscillator();
    const leftGain=context.createGain(),rightGain=context.createGain();
    const leftPan=context.createStereoPanner(),rightPan=context.createStereoPanner();
    left.type=right.type='sine';
-   left.frequency.value=Math.max(40,carrier-beat/2);
-   right.frequency.value=carrier+beat/2;
+   const higherOnLeft=state.audioEar==='left';
+   left.frequency.value=higherOnLeft?carrier+beat/2:Math.max(40,carrier-beat/2);
+   right.frequency.value=higherOnLeft?Math.max(40,carrier-beat/2):carrier+beat/2;
    leftGain.gain.value=rightGain.gain.value=level/2;
    leftPan.pan.value=-1;rightPan.pan.value=1;
    left.connect(leftGain);leftGain.connect(leftPan);leftPan.connect(context.destination);
@@ -408,7 +420,7 @@ async function startAudio(){
    const label=({2:'Delta',6:'Theta',10:'Alpha',18:'Beta',40:'Gamma'})[beat]||'Binaural';
    state.audioLabel=label+' · '+beat+' Hz beat';
   }else{
-   const tone=Math.max(20,Math.min(20000,Number(val('hz'))||528));
+   const tone=Math.max(20,Math.min(20000,Number(state.audioHz)||528));
    const oscillator=context.createOscillator(),gain=context.createGain();
    oscillator.type='sine';oscillator.frequency.value=tone;gain.gain.value=level;
    oscillator.connect(gain);gain.connect(context.destination);oscillator.start();
@@ -497,9 +509,12 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ac
  if(a==='tool-run'){state.toolView='result';return runTool()}
  if(a==='share-result')return previewContentShare(currentContent())
  if(a==='save-note')return JournalNotebook.save();
+ if(a==='audio-bowl'){state.audioMode='solfeggio';state.audioHz=Math.max(20,Math.min(20000,Number(b.dataset.hz)||528));return startAudio();}
+ if(a==='audio-beat'){state.audioBeat=Math.max(.5,Math.min(50,Number(b.dataset.beat)||10));render();return;}
+ if(a==='audio-ear'){state.audioEar=b.dataset.ear==='right'?'right':'left';state.audioMode='binaural';return startAudio();}
  if(a==='audio-play')return startAudio();if(a==='audio-stop'){stopAudio();render();return;}if(a==='menu-toggle'){state.menuOpen=!state.menuOpen;render();return;}if(a==='menu-close'){state.menuOpen=false;render();return;}});
 document.addEventListener('toggle',ev=>{if(ev.target.matches?.('.spread-search'))state.searchOpen=ev.target.open},true);
-document.addEventListener('input',ev=>{if(ev.target.id==='birth-date'&&['life','numbers'].includes(state.tool))state.numerologyDate=ev.target.value;if(ev.target.id==='spread-question')state.spreadQuestion=ev.target.value;if(ev.target.id==='spread-search'){state.searchOpen=$('.spread-search')?.open||false;state.search=ev.target.value;state.spreadPage=0;const pos=ev.target.selectionStart;render();const inp=$('#spread-search');inp?.focus();inp?.setSelectionRange(pos,pos)}});
+document.addEventListener('input',ev=>{if(ev.target.id==='sound-volume'){state.audioVolume=Math.max(.005,Math.min(.1,Number(ev.target.value)||.025));const output=$('#sound-volume-value');if(output)output.textContent=(state.audioVolume*100).toFixed(1)+'%';return;}if(ev.target.id==='birth-date'&&['life','numbers'].includes(state.tool))state.numerologyDate=ev.target.value;if(ev.target.id==='spread-question')state.spreadQuestion=ev.target.value;if(ev.target.id==='spread-search'){state.searchOpen=$('.spread-search')?.open||false;state.search=ev.target.value;state.spreadPage=0;const pos=ev.target.selectionStart;render();const inp=$('#spread-search');inp?.focus();inp?.setSelectionRange(pos,pos)}});
 window.addEventListener('hashchange',()=>{const [p,sub]=hashRouteParts(),tool=p==='explore'&&allTools.some(t=>t[0]===sub)?sub:null;if(['home','spreads','learn','cosmos','explore','journal','chat','sales','register','login','checkout','account'].includes(p)&&(p!==state.page||tool!==state.tool)){stopAudio();state.page=p;state.tool=tool;state.result=null;state.error='';state.toolView='result';render();if(p==='cosmos')fetchDailySky()}});
 window.addEventListener('resize',syncHomeLayout);
 window.addEventListener('beforeunload',stopAudio);
