@@ -104,5 +104,22 @@
    '</div>';
  }
  document.addEventListener('input',event=>{if(event.target.id!=='ritual-country-query')return;const q=event.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();const section=event.target.closest('.sv-ritual-world');if(!section)return;const selected=section.querySelector('[aria-pressed="true"]')?.dataset.letter||'A';const matches=(root.SV_RITUAL_COUNTRIES||[]).filter(n=>q?n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q):countryFirst(n)===selected);section.querySelector('h3').textContent=(q?'Search results':selected)+' · '+matches.length+' places';section.querySelector('.sv-ritual-countries').innerHTML=matches.map(n=>'<li class="sv-ritual-country"><button type="button" data-action="ritual-country" data-country="'+escape(n)+'"><span>'+escape(n)+'</span><small>'+((root.SV_RITUAL_COUNTRY_DETAILS||{})[n]?.length||0)+' documented entries</small><span aria-hidden="true">›</span></button></li>').join('')||'<li>No matching countries. Try a different spelling.</li>';});
+ document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-action="ritual-manifest-select"]');
+  if(!button)return;
+  const collection=Number(button.dataset.collection),choice=Number(button.dataset.choice);
+  if(!Number.isInteger(collection)||!Number.isInteger(choice)||collection<0||collection>=MANIFESTATIONS.length||choice<0||choice>=5)return;
+  const saved=selectedManifestations();saved[collection]=choice;
+  try{(typeof Membership!=='undefined'?Membership.storage:root.localStorage).setItem('sv_manifestation_choices',JSON.stringify(saved))}catch{}
+  const card=button.closest('.sv-ritual-card');
+  card?.querySelectorAll('.sv-manifest-select').forEach(control=>{
+   const active=Number(control.dataset.choice)===choice;
+   control.setAttribute('aria-pressed',active?'true':'false');
+   control.textContent=active?'✓ Selected':'Choose this';
+  });
+  const status=card?.querySelector('.sv-manifest-selection-status');
+  if(status)status.textContent='Your selected practice has been saved on this device.';
+  else if(card){const note=root.document.createElement('p');note.className='sv-manifest-selection-status';note.setAttribute('role','status');note.textContent='Your selected practice has been saved on this device.';card.querySelector('.sv-ritual-card-inside')?.prepend(note);}
+ });
  root.SpiritualRitualLibrary={render,bookmarks};
 })(window);
