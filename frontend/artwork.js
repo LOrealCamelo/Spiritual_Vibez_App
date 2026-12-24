@@ -212,7 +212,10 @@ function clearGlassFilter(){return '<svg width="0" height="0" aria-hidden="true"
 // Both clients reuse the original high-resolution illustrations for their complete directories.
 const ILLUSTRATION_BINDINGS={
   "tools": {
-    "metadata": {"pack":"ritual","cell":0},
+    "metadata": {
+      "pack": "ritual",
+      "cell": 0
+    },
     "natal": {
       "pack": "cosmic",
       "cell": 3
@@ -283,6 +286,10 @@ const ILLUSTRATION_BINDINGS={
     },
     "store": {
       "pack": "study",
+      "cell": 0
+    },
+    "account": {
+      "pack": "journal",
       "cell": 0
     }
   },
