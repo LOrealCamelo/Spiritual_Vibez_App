@@ -89,3 +89,17 @@
 .sv-ritual-tradition h4{margin:5px 0 8px;font-size:1.08rem}
 .sv-ritual-tradition p{line-height:1.6}
 .sv-ritual-tradition a{color:#f0d2ff;font-weight:800}
+
+/* Five substantial, selectable manifestations inside every collection. */
+.sv-manifest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.sv-manifest-option{min-width:0;padding:17px;border:1px solid #d7b4d5;border-radius:17px;background:linear-gradient(145deg,#fffaf1,#f8e8f2);box-shadow:0 5px 15px #3a214018}
+.sv-manifest-option h4{margin:8px 0 9px;font-size:1.13rem;color:#4c2d59}
+.sv-manifest-option p{font-size:.9rem;line-height:1.55}
+.sv-manifest-option ol{padding-left:22px;margin:9px 0 12px;color:#4f3b55;line-height:1.6}
+.sv-manifest-option li{padding-left:3px;margin:5px 0}
+.sv-manifest-option-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sv-manifest-select{flex:0 0 auto;border:1px solid #8d5895;border-radius:22px;padding:8px 13px;background:#fff;color:#633d70;font-weight:800;font-size:.8rem}
+.sv-manifest-select[aria-pressed="true"]{background:linear-gradient(120deg,#7a3d9b,#c03c91);border-color:#fff;color:white}
+.sv-manifest-affirmation{margin:12px 0 0!important;padding:11px 13px;border-radius:12px;background:#f0e1f0;color:#5c3562!important;font-weight:750;font-style:italic}
+.sv-manifest-selection-status{padding:10px 13px;border-radius:12px;background:#e8f6e9;color:#285b3c;font-weight:750}
+@media(max-width:760px){.sv-manifest-grid{grid-template-columns:1fr}.sv-manifest-option{padding:14px}}
