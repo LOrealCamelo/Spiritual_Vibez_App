@@ -47,7 +47,6 @@ const exampleSpreads=[
 ];
 const extendedCards=tarotCards;
 const exploreGroups=[
- {title:'Account & Community',items:[['account','👤','Account'],['register','✍️','Create Profile'],['login','🔐','Log In'],['chat','💬','Chat Rooms'],['space','🌐','Visit My Space']]},
  {title:'Astrology & Charts',items:[['moon','🌒','Natal Moon Phase'],['natal','🪐','Natal Birth Chart'],['bazi','🐲','Chinese Zodiac & BaZi'],['houses','🏡','Astrology Houses'],['asteroids','☄️','Asteroids'],['astro','🌍','Astrocartography'],['calendar','🗓️','13-Month Calendar']]},
  {title:'Numbers & Love',items:[['metadata','🔢','Your Metadata'],['life','🔢','Life Path Calculator'],['numbers','✨','Numerology'],['love','💖','Love Match']]},
  {title:'Wellness & Rituals',items:[['sound','🎵','Sound Frequencies'],['rituals','🕯️','Ritual Library'],['cycle','🌸','Moon & Fairy Tracker'],['shadow','🌗','Shadow Work Journey']]},
@@ -64,7 +63,7 @@ function Screen({children,home=false,header,route='home'}:{children:React.ReactN
 function HomeTopBar({navigation}:any){
  return <LinearGradient colors={['#ffffff','#fbf8ff','#ffffff']} start={{x:0,y:0}} end={{x:1,y:0}} style={st.homeTopBar}>
   <TouchableOpacity accessibilityRole="button" accessibilityLabel="Spiritual Vibz Home" onPress={()=>navigation.navigate('Home')} style={st.homeAvatar}><Image source={require('./assets/home-portrait-avatar.png')} resizeMode="contain" style={{width:56,height:56}} accessible={false}/></TouchableOpacity>
-  <TouchableOpacity accessibilityRole="button" accessibilityLabel="Menu" onPress={()=>navigation.navigate('Menu')} style={st.homeExplore}><Star size={23} color="#35174d"/><Text style={st.homeExploreLabel}>Menu</Text></TouchableOpacity>
+  <TouchableOpacity accessibilityRole="button" accessibilityLabel="Explore" onPress={()=>navigation.navigate('Menu')} style={st.homeExplore}><Star size={23} color="#35174d"/><Text style={st.homeExploreLabel}>Explore</Text></TouchableOpacity>
   <TouchableOpacity accessibilityRole="button" accessibilityLabel="Sound Frequencies" onPress={()=>navigation.navigate('Menu',{tool:'sound'})} style={st.homeExplore}><Text style={st.homeExploreLabel}>♫ Sound Frequencies</Text></TouchableOpacity>
  </LinearGradient>
 }

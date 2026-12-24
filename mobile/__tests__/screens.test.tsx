@@ -26,7 +26,7 @@ afterEach(async()=>{
 async function render(element:React.ReactElement){await act(async()=>{tree=TestRenderer.create(element)});return tree;}
 async function press(label:string){
   const button=tree.root.findAllByType(TouchableOpacity).find(x=>x.props.accessibilityLabel===label);
-  expect(button).toBeDefined();
+  if(!button)throw new Error('Missing accessibility button: '+label);
   await act(async()=>button!.props.onPress());
 }
 const text=()=>tree.root.findAllByType(Text).map(x=>x.props.children).flat(Infinity).join(' ');
@@ -35,7 +35,7 @@ test('Home clean PNG cards navigate independently to learning, spreads, cosmos, 
   const navigate=jest.fn();
   await render(<HomeScreen navigation={{navigate}}/>);
   for(const [label,route,params] of [
-    ['Explore','Explore',undefined],['Daily Readings','Learn',{daily:true}],['Moon Cycles','Cosmos',undefined],
+    ['Explore','Menu',undefined],['Daily Readings','Learn',{daily:true}],['Moon Cycles','Cosmos',undefined],
     ['Manifest','Explore',{tool:'rituals'}],['Natal Reading','Explore',{tool:'natal'}],['Tarot','Spreads',undefined],['Journal','Journal',undefined],
   ] as const){
     await press(label);
@@ -61,9 +61,14 @@ test('all 19 Explore features use clear illustrated cards and open their own too
  expect(cards).toHaveLength(19);expect(tree.root.findAllByType(PanelIllustration)).toHaveLength(19);
  const labels=cards.map(c=>c.props.title);
  for(const label of labels){
-  await press(label);
+  const card=tree.root.findAllByType(IllustratedToolCard).find(x=>x.props.title===label);
+  if(!card)throw new Error('Missing illustrated tool card: '+label);
+  const action=card.findByType(TouchableOpacity);
+  await act(async()=>action.props.onPress());
   expect(text()).toContain(label);
-  await press('Back to all features');
+  const back=tree.root.findAllByType(TouchableOpacity).find(x=>x.props.accessibilityLabel==='Back to all features');
+  if(!back)throw new Error('Back button missing after feature: '+label);
+  await act(async()=>back.props.onPress());
   expect(tree.root.findAllByType(IllustratedToolCard)).toHaveLength(19);
  }
 });
@@ -164,15 +169,14 @@ test.each([
 
 
   ['life','/synastry/life-path','POST'],['numbers','/synastry/life-path','POST'],
-  ['love','/synastry/compatibility','POST'],['sound','/rituals/frequencies','GET'],
-  ['rituals','/rituals/search','GET'],['pendulum','/divination/pendulum','POST'],
+  ['love','/synastry/compatibility','POST'],['pendulum','/divination/pendulum','POST'],
   ['oracle','/oracle/chat','POST'],
 ])('native %s action calls the correct backend method and path',async(tool,path,method)=>{
   globalThis.fetch=jest.fn().mockResolvedValue({ok:true,json:async()=>({connected:true})});
   await render(<ExploreScreen route={{params:{tool}}} navigation={{goBack:jest.fn()}}/>);
   const date=tree.root.findAllByType(TextInput).find(x=>x.props.placeholder==='1996-11-05');
   if(date)await act(async()=>date.props.onChangeText('1996-11-05'));
-  const run=tree.root.findAllByType(TouchableOpacity).find(x=>x.findAllByType(Text).some(t=>t.props.children==='✨ Explore this feature'))!;
+  const run=tree.root.findAllByType(TouchableOpacity).find(x=>x.findAllByType(Text).some(t=>t.props.children==='Open this feature'))!;
   await act(async()=>run.props.onPress());
   const [url,options]=(globalThis.fetch as jest.Mock).mock.calls.at(-1)!;
   expect(String(url).replace(/^https?:\/\/[^/]+/,'').split('?')[0]).toBe('/api'+path);
@@ -181,6 +185,19 @@ test.each([
   expect(text()).toContain('true');
 });
 
+test('native sound frequency presets load from the backend when the tool opens',async()=>{
+ globalThis.fetch=jest.fn().mockResolvedValue({ok:true,json:async()=>({frequencies:[],binaural_beats:[]})});
+ await render(<ExploreScreen route={{params:{tool:'sound'}}} navigation={{goBack:jest.fn()}}/>);
+ await act(async()=>{await Promise.resolve()});
+ expect((globalThis.fetch as jest.Mock).mock.calls.some(([url])=>String(url).includes('/api/rituals/frequencies'))).toBe(true);
+});
+test('native ritual library opens its locally bundled country guides',async()=>{
+ globalThis.fetch=jest.fn();
+ await render(<ExploreScreen route={{params:{tool:'rituals'}}} navigation={{goBack:jest.fn()}}/>);
+ expect(text()).toContain('Rituals Around the World A–Z');
+ expect(text()).toContain('India');
+ expect(globalThis.fetch).not.toHaveBeenCalled();
+});
 test('store shows one website link without loading a product catalog',async()=>{
   const open=jest.spyOn(Linking,'openURL').mockResolvedValue(true);
   await render(<ExploreScreen route={{params:{tool:'store'}}} navigation={{goBack:jest.fn()}}/>);
@@ -324,8 +341,8 @@ test('mobile Home restores the original portal cards alongside the six approved 
  const hero=tree.root.findByType(ReferenceHome);
  expect(hero.findAllByType(TouchableOpacity).map(n=>n.props.accessibilityLabel)).toEqual(['Daily Readings','Moon Cycles','Manifest','Natal Reading','Tarot','Journal']);
  for(const [label,screen,params] of [
-  ['Daily','Learn',{daily:true}],['Spreads','Spreads',undefined],['Learn','Learn',undefined],['Birth','Explore',{tool:'natal'}],
-  ['Moon Phase','Cosmos',undefined],['Numerology','Explore',{tool:'numbers'}],['Saved Readings','Journal',undefined],['Rituals','Explore',{tool:'rituals'}],
+  ['Daily','Learn',{daily:true}],['Spreads','Spreads',undefined],['Learn','Learn',undefined],['Birth','Menu',{tool:'natal'}],
+  ['Moon Phase','Cosmos',undefined],['Numerology','Menu',{tool:'numbers'}],['Saved Readings','Journal',undefined],['Rituals','Menu',{tool:'rituals'}],
   ['Trust Your Gut','Spreads',{favorite:'Trust Your Gut'}],['At a Crossroads','Spreads',{favorite:'At a Crossroads'}],['The Next Phase','Spreads',{favorite:'The Next Phase'}],['Reset Your Energy','Spreads',{favorite:'Reset Your Energy'}],['Grounding','Spreads',{favorite:'Grounding'}],
  ] as const){await press(label);expect(navigate.mock.calls.at(-1)[0]).toBe(screen);if(params)expect(navigate.mock.calls.at(-1)[1]).toEqual(params);}
  expect(tree.root.findAllByType(Image).some(n=>n.props.source===require('../assets/home-light-portal.png'))).toBe(true);

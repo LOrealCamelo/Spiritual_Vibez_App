@@ -16,6 +16,7 @@ function setup({suspended=false,delayed=false}={}){
  const window={webkitAudioContext:Audio,addEventListener(){},scrollTo(){}};
  const context=vm.createContext({window,location:{hash:'',hostname:'localhost'},
   document:{querySelector:()=>app,addEventListener(){},getElementById:id=>({value:id==='volume'?'0':'432'})},
+  HomeSkyCard:{markup:()=>'<div class="home-sky-card"></div>',mount(){}},
   AbortController,AbortSignal,setTimeout,clearTimeout,
   localStorage:{getItem:()=>null},fetch:async()=>{throw Error('offline')},alert:message=>{throw Error(message)}});
  for(const file of ['artwork.js','learning.js','app.js'])vm.runInContext(fs.readFileSync(require.resolve('../'+file),'utf8'),context);
@@ -23,6 +24,7 @@ function setup({suspended=false,delayed=false}={}){
 }
 test('Safari AudioContext fallback resumes, honors mute and stops resources',async()=>{
  const {context,nodes,contexts}=setup({suspended:true});
+ vm.runInContext('state.audioVolume=0;state.audioHz=432',context);
  await vm.runInContext('startAudio()',context);
  assert.equal(contexts[0].resumed,true);assert.equal(contexts[0].gain.gain.value,0);
  assert.equal(nodes[0].frequency.value,432);assert.equal(nodes[0].started,true);

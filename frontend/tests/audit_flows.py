@@ -37,15 +37,18 @@ def exercise_audit(page, base):
   assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'), ('metadata', width)
 
  page.evaluate('transition("explore","sound")')
- page.locator('[data-action="audio-play"]').click()
- page.wait_for_function('ac?.state==="running" && osc!==null')
- assert page.evaluate('osc.frequency.value') > 0
+ page.locator('[data-action="audio-bowl"]').first.click()
+ page.wait_for_function('ac?.state==="running" && oscillators.length===1')
+ assert page.evaluate('oscillators[0].frequency.value') > 0
+ page.locator('[data-action="audio-stop"]').first.click()
+ assert page.evaluate('ac===null && oscillators.length===0')
+ page.locator('[data-action="audio-beat"][data-beat="10"]').click()
+ page.locator('[data-action="audio-ear"][data-ear="right"]').click()
+ page.wait_for_function('ac?.state==="running" && state.audioMode==="binaural" && oscillators.length===2')
+ assert page.evaluate('state.audioEar==="right" && oscillators[0].frequency.value<oscillators[1].frequency.value')
  page.locator('[data-action="audio-stop"]').click()
- assert page.evaluate('ac===null && osc===null')
- page.locator('[data-action="audio-play"]').click()
- page.wait_for_function('ac?.state==="running"')
  page.evaluate('transition("home")')
- assert page.evaluate('ac===null && osc===null')
+ assert page.evaluate('ac===null && oscillators.length===0')
  print(json.dumps({'url_cleanup': 'one document, legitimate query and natal hash preserved',
                    'metadata': 'arithmetic, full reading, PNG preview, clean invite and journal',
                    'audio': 'real Web Audio Play, Stop and navigation cleanup'}))

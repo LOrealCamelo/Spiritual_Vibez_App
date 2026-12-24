@@ -212,3 +212,81 @@ html{scroll-padding-top:100px;scroll-padding-bottom:140px}.main-page:has(.art-pa
 @media(max-width:1050px){.sound-bowl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sound-binaural-layout{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.sound-frequency-shell{padding:28px 14px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}.sound-frequency-intro{text-align:left;margin-bottom:26px}.sound-section-heading{align-items:flex-start;flex-direction:column;gap:10px}.sound-bowl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sound-bowl{min-height:198px;padding:10px 7px}.sound-binaural-layout{grid-template-columns:1fr;gap:16px}.sound-headphones-wrap{min-height:285px}.sound-ear-hit{width:88px;top:45%}.sound-ear-left{left:0}.sound-ear-right{right:0}.sound-beat-picker{padding:17px}.sound-beat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sound-live-label{white-space:normal}}
 @media(max-width:380px){.sound-bowl-grid{grid-template-columns:1fr 1fr}.sound-bowl-art{height:86px}.sound-bowl-art svg{height:95px}.sound-ear-hit{width:76px;padding:8px 3px}.sound-ear-hit strong{font-size:9px}.sound-ear-hit span{font-size:9px}}
+
+/* Clear tactile feedback for bowl and ear selections */
+.sound-bowl:active,.sound-ear-hit:active,.sound-beat:active{transform:scale(.97)}
+.sound-ear-hit:focus-visible,.sound-beat:focus-visible{outline:3px solid #ffe2a2;outline-offset:3px}
+
+
+/* Explore directory: keep the three utility actions grouped on the left,
+   before the primary navigation, so labels never collide. */
+.topbar__inner{gap:12px;flex-wrap:nowrap}
+.top-actions{order:3;display:flex;align-items:center;justify-content:flex-start;gap:9px;flex:0 0 auto;margin:0;white-space:nowrap}
+.nav{order:4;margin-left:auto;flex:0 1 auto;min-width:0}
+.top-actions button{white-space:nowrap;flex:0 0 auto}
+.header-identity{order:1;flex:0 0 auto}
+.sv-back-top{order:2;flex:0 0 auto;white-space:nowrap}
+@media(max-width:1150px) and (min-width:751px){
+ .topbar__inner{gap:7px;padding-left:14px;padding-right:14px}
+ .top-actions{gap:5px}
+ .top-actions button{font-size:12px;padding-left:6px;padding-right:6px}
+ .nav button{font-size:11px;padding:8px 7px}
+}
+@media(max-width:750px){
+ .topbar__inner{flex-wrap:nowrap}
+ .top-actions{order:3;margin-left:auto;gap:5px}
+ .top-actions .sound-top-link{font-size:12px!important}
+ .top-actions .sv-menu-toggle{display:grid!important}
+ .top-actions .membership-account-button{display:none}
+}
+
+/* Each Explore category gets its own full-page visual atmosphere. */
+.container:has(.explore-heading){
+ max-width:none;
+ min-height:calc(100vh - 80px);
+ padding:20px max(18px,calc((100vw - 1448px)/2 + 34px)) 110px;
+ background-size:cover;
+ background-position:center center;
+ background-repeat:no-repeat;
+ background-attachment:fixed;
+ border-radius:0;
+}
+body[data-page="explore"][data-explore-group="Astrology & Cosmos"] .container:has(.explore-heading){
+ background-image:linear-gradient(90deg,#210b48b8,#36106c85 52%,#210b48a8),url("assets/cosmos-night-sky.png");
+}
+body[data-page="explore"][data-explore-group="Numbers & Relationships"] .container:has(.explore-heading){
+ background-image:linear-gradient(90deg,#311047c9,#64165d8a 52%,#311047b8),url("assets/scenes/numbers.webp");
+}
+body[data-page="explore"][data-explore-group="Wellness & Rituals"] .container:has(.explore-heading){
+ background-image:linear-gradient(90deg,#183d38c9,#4b276a8a 52%,#183d38b8),url("assets/ritual-garden-circle.webp");
+}
+body[data-page="explore"][data-explore-group="Divination & More"] .container:has(.explore-heading){
+ background-image:linear-gradient(90deg,#190d3fc9,#3c146c8a 52%,#190d3fb8),url("assets/galaxy-crystal-ball.png");
+}
+.container:has(.explore-heading) .explore-heading,
+.container:has(.explore-heading) .page-choices,
+.container:has(.explore-heading) .tool-group,
+.container:has(.explore-heading) .sv-explore-welcome{position:relative;z-index:1}
+.container:has(.explore-heading) .tool-group h2{color:#fff4c9;text-shadow:0 2px 8px #180629}
+.container:has(.explore-heading) .page-choices{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}
+.container:has(.explore-heading) .page-choices button{border:1px solid #ffe3fa;border-radius:24px;padding:10px 16px;background:#29104bc9;color:#fff;font-weight:900;box-shadow:0 4px 15px #17052b66}
+.container:has(.explore-heading) .page-choices button[aria-pressed="true"]{background:linear-gradient(135deg,#ff54b8,#9c45ed);border-color:#fff1c8;box-shadow:0 0 15px #ffb1ed}
+@media(max-width:750px){
+ .container:has(.explore-heading){padding:14px 12px 100px;background-attachment:scroll}
+ .container:has(.explore-heading) .page-choices{gap:7px}
+ .container:has(.explore-heading) .page-choices button{font-size:11px;padding:9px 11px}
+}
+
+/* High-resolution, scalable page-specific scenes: replace the old low-resolution house/calendar art. */
+body[data-page="explore"][data-tool="houses"]{background:#170d36 url("assets/scenes/astrology-houses-bg.svg") center top/cover fixed no-repeat}
+body[data-page="explore"][data-tool="houses"]::before{background-image:linear-gradient(90deg,#130b32d9 0%,#1e104d99 48%,#160a31c9 100%);background-size:cover;background-position:center;opacity:1}
+body[data-page="explore"][data-tool="calendar"]{background:#160d38 url("assets/scenes/thirteen-month-calendar-bg.svg") center top/cover fixed no-repeat}
+body[data-page="explore"][data-tool="calendar"]::before{background-image:linear-gradient(90deg,#130b32d9 0%,#2010468f 48%,#100c30c9 100%);background-size:cover;background-position:center;opacity:1}
+body[data-page="explore"][data-tool="houses"] .container,
+body[data-page="explore"][data-tool="calendar"] .container{max-width:none;min-height:calc(100vh - 80px);padding-left:max(18px,calc((100vw - 1448px)/2 + 34px));padding-right:max(18px,calc((100vw - 1448px)/2 + 34px));background:transparent}
+body[data-page="explore"][data-tool="houses"] .page-title,
+body[data-page="explore"][data-tool="calendar"] .page-title{text-shadow:0 3px 12px #100622,0 0 20px #b66cff}
+@media(max-width:750px){
+ body[data-page="explore"][data-tool="houses"],body[data-page="explore"][data-tool="calendar"]{background-attachment:scroll;background-position:center top}
+ body[data-page="explore"][data-tool="houses"] .container,body[data-page="explore"][data-tool="calendar"] .container{padding-left:12px;padding-right:12px}
+}
