@@ -64,7 +64,7 @@ test('all 19 Explore features use clear illustrated cards and open their own too
   await press(label);
   expect(text()).toContain(label);
   await press('Back to all features');
-  expect(tree.root.findAllByType(IllustratedToolCard)).toHaveLength(19);
+  expect(tree.root.findAllByType(IllustratedToolCard)).toHaveLength(22);
  }
 });
 
