@@ -35,8 +35,8 @@ test('Home clean PNG cards navigate independently to learning, spreads, cosmos, 
   const navigate=jest.fn();
   await render(<HomeScreen navigation={{navigate}}/>);
   for(const [label,route,params] of [
-    ['Explore','Explore',undefined],['Daily Readings','Learn',{daily:true}],['Moon Cycles','Cosmos',undefined],
-    ['Manifest','Explore',{tool:'rituals'}],['Natal Reading','Explore',{tool:'natal'}],['Tarot','Spreads',undefined],['Journal','Journal',undefined],
+    ['Explore','Menu',undefined],['Daily Readings','Learn',{daily:true}],['Moon Cycles','Cosmos',undefined],
+    ['Manifest','Menu',{tool:'rituals'}],['Natal Reading','Menu',{tool:'natal'}],['Tarot','Spreads',undefined],['Journal','Journal',undefined],
   ] as const){
     await press(label);
     expect(navigate.mock.calls.at(-1)?.[0]).toBe(route);
@@ -64,7 +64,7 @@ test('all 19 Explore features use clear illustrated cards and open their own too
   await press(label);
   expect(text()).toContain(label);
   await press('Back to all features');
-  expect(tree.root.findAllByType(IllustratedToolCard)).toHaveLength(22);
+  expect(tree.root.findAllByType(IllustratedToolCard)).toHaveLength(19);
  }
 });
 
