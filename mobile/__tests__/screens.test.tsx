@@ -35,7 +35,7 @@ test('Home clean PNG cards navigate independently to learning, spreads, cosmos, 
   const navigate=jest.fn();
   await render(<HomeScreen navigation={{navigate}}/>);
   for(const [label,route,params] of [
-    ['Explore','Explore',undefined],['Daily Readings','Learn',{daily:true}],['Moon Cycles','Cosmos',undefined],
+    ['Explore','Menu',undefined],['Daily Readings','Learn',{daily:true}],['Moon Cycles','Cosmos',undefined],
     ['Manifest','Explore',{tool:'rituals'}],['Natal Reading','Explore',{tool:'natal'}],['Tarot','Spreads',undefined],['Journal','Journal',undefined],
   ] as const){
     await press(label);
@@ -63,7 +63,9 @@ test('all 19 Explore features use clear illustrated cards and open their own too
  for(const label of labels){
   await press(label);
   expect(text()).toContain(label);
-  await press('Back to all features');
+  const back=tree.root.findAllByType(TouchableOpacity).find(x=>x.props.accessibilityLabel==='Back to all features');
+  if(!back)throw new Error('Back button missing after feature: '+label);
+  await act(async()=>back.props.onPress());
   expect(tree.root.findAllByType(IllustratedToolCard)).toHaveLength(19);
  }
 });
@@ -164,8 +166,7 @@ test.each([
 
 
   ['life','/synastry/life-path','POST'],['numbers','/synastry/life-path','POST'],
-  ['love','/synastry/compatibility','POST'],['sound','/rituals/frequencies','GET'],
-  ['rituals','/rituals/search','GET'],['pendulum','/divination/pendulum','POST'],
+  ['love','/synastry/compatibility','POST'],['pendulum','/divination/pendulum','POST'],
   ['oracle','/oracle/chat','POST'],
 ])('native %s action calls the correct backend method and path',async(tool,path,method)=>{
   globalThis.fetch=jest.fn().mockResolvedValue({ok:true,json:async()=>({connected:true})});
@@ -181,6 +182,19 @@ test.each([
   expect(text()).toContain('true');
 });
 
+test('native sound frequency presets load from the backend when the tool opens',async()=>{
+ globalThis.fetch=jest.fn().mockResolvedValue({ok:true,json:async()=>({frequencies:[],binaural_beats:[]})});
+ await render(<ExploreScreen route={{params:{tool:'sound'}}} navigation={{goBack:jest.fn()}}/>);
+ await act(async()=>{await Promise.resolve()});
+ expect((globalThis.fetch as jest.Mock).mock.calls.some(([url])=>String(url).includes('/api/rituals/frequencies'))).toBe(true);
+});
+test('native ritual library opens its locally bundled country guides',async()=>{
+ globalThis.fetch=jest.fn();
+ await render(<ExploreScreen route={{params:{tool:'rituals'}}} navigation={{goBack:jest.fn()}}/>);
+ expect(text()).toContain('Rituals Around the World A–Z');
+ expect(text()).toContain('India');
+ expect(globalThis.fetch).not.toHaveBeenCalled();
+});
 test('store shows one website link without loading a product catalog',async()=>{
   const open=jest.spyOn(Linking,'openURL').mockResolvedValue(true);
   await render(<ExploreScreen route={{params:{tool:'store'}}} navigation={{goBack:jest.fn()}}/>);
