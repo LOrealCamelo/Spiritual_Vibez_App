@@ -175,7 +175,7 @@ const Membership=(()=>{
  function adminScreen(){
   return '<section class="membership-admin"><h2>Owner dashboard</h2>'+button('Refresh owner dashboard','admin')+'<h3>Payment verification</h3><p>Open your payment app and independently verify the completed receipt for the plan and exact amount shown below, recipient, sender handle and payment date/time. A handle alone is not proof of payment. Never approve based only on this form, an email or a screenshot.</p>'+adminPayments.map(p=>'<article><p>#'+p.id+' · '+esc(p.email)+' · '+esc(p.provider)+' · '+esc(planFor(p.plan||'month').label)+' · '+money(p.price_cents??599)+' · '+(p.sender_handle?'Sender: '+esc(p.sender_handle):'Submitted reference: '+esc(p.reference))+' · '+esc(p.status)+'</p>'+(p.status==='pending'?button('Approve verified '+money(p.price_cents??599)+' receipt','approve:'+p.id)+button('Reject request','reject:'+p.id):'')+'</article>').join('')+
    '<h3>Create a unique single-use gift</h3><form data-member-form="gift"><label>Access granted<select name="kind"><option value="month">One calendar month</option><option value="lifetime">Lifetime</option></select></label><label>Recipient name (private owner note)<input name="recipient_name" type="text" maxlength="120" autocomplete="off" placeholder="Optional — who is this code for?"></label><label>Code must be redeemed within (days)<input name="valid_days" type="number" min="1" max="365" value="30" required></label><button '+(busy?'disabled':'')+'>Generate new gift code</button></form>'+(oneTime?'<p>Copy and deliver privately now. This secret is shown only in this session:</p><output class="membership-secret">'+esc(oneTime)+'</output>':'')+
-   '<h3>Gift status</h3>'+adminGifts.map(g=>'<article class="gift-record"><strong>'+esc(g.recipient_name||'No recipient name assigned')+'</strong><p>'+esc(g.kind)+' access · '+esc(g.status||'Unused')+' · Code ID '+esc(g.hash.slice(0,10))+'</p>'+(g.status==='Unused'?button('Revoke unused code','revoke:'+g.hash):'')+'</article>').join('')+
+   '<h3>Gift status</h3>'+adminGifts.map(g=>'<article class="gift-record"><strong>'+esc(g.recipient_name||'No recipient name assigned')+'</strong><p>'+esc(g.kind)+' access · '+esc(g.status||'Unused')+' · Code ID '+esc(g.hash.slice(0,10))+'</p>'+(g.status==='Unused'?button(g.recipient_name?'Edit recipient name':'Assign recipient name','recipient:'+g.hash)+button('Revoke unused code','revoke:'+g.hash):'')+'</article>').join('')+
    '<h3>Account recovery and access</h3><p>Issue a recovery code only after privately verifying the account owner. Suspending access or granting a gift does not cancel existing PayPal billing; manage that separately in PayPal.</p>'+adminMembers.map(u=>'<article>'+esc(u.email)+' · '+(u.active?'Active':'Inactive')+button('Issue private recovery code','recover:'+u.id)+(u.admin?'':button(u.disabled?'Restore account access':'Suspend account access',(u.disabled?'restore:':'suspend:')+u.id))+'</article>').join('')+'</section>';
  }
  function cleanPrivateState(){
@@ -296,6 +296,15 @@ const Membership=(()=>{
     let amount=null;
     if(name==='approve'){const input=prompt('Enter the completed receipt amount in USD (for example 45.00):');if(input===null)return;if(!/^\d+(?:\.\d{1,2})?$/.test(input.trim()))throw Error('Enter the exact completed amount in dollars and cents.');amount=Math.round(Number(input)*100);if(!Number.isSafeInteger(amount)||amount!==(payment.price_cents??599))throw Error('The completed receipt amount must match this plan exactly.');}
     await request('/admin/payments/'+value+'/review',{approve:name==='approve',note,verified_reference:name==='approve'?note:'',verified_amount_cents:amount});await loadAdmin();message='Request reviewed.';
+   }
+   if(name==='recipient'){
+    const current=adminGifts.find(g=>g.hash===value);
+    if(!current||current.status!=='Unused')throw Error('Only unused gift codes can be assigned or edited.');
+    const entered=prompt('Recipient name for this gift code:',current.recipient_name||'');
+    if(entered===null)return;
+    await request('/admin/gifts/'+value+'/recipient',{recipient_name:entered.trim()});
+    await loadAdmin();
+    message=entered.trim()?'Recipient name saved.':'Recipient name cleared.';
    }
    if(name==='revoke'){await request('/admin/gifts/'+value+'/revoke',{});await loadAdmin();message='Unused gift code revoked.';}
    if(name==='suspend'||name==='restore'){const reason=prompt('Reason for this access change:');if(!reason||reason.trim().length<3)return;await request('/admin/members/'+value+'/access',{disabled:name==='suspend',reason});await loadAdmin();message='Account access updated; saved data was preserved.';}
