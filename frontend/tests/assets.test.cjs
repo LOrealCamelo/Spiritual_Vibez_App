@@ -197,3 +197,25 @@ test('reference homepage has exactly six live cards and shared native routes',()
  const font=fs.readFileSync(path.join(root,'assets/fonts/GreatVibes-Regular.ttf'));
  for(const file of ['android/app/src/main/assets/fonts/GreatVibes-Regular.ttf','ios/SpiritualVibez/Fonts/GreatVibes-Regular.ttf'])assert.deepEqual(font,fs.readFileSync(path.join(root,'../mobile',file)));
 });
+
+test('period tracker retains all logged months in a side history list',()=>{
+ const {context}=appContext();
+ context.localStorage.getItem=key=>key==='sv_period_tracker_v1'?JSON.stringify({
+  starts:['2026-01-03','2026-02-01'],
+  days:['2026-01-03','2026-01-04','2026-01-05','2026-02-01','2026-02-02'],
+  cycleLength:28,periodLength:5
+ }):null;
+ const html=vm.runInContext('state.tool="cycle";explorePage()',context);
+ assert.ok(html.includes('period-history-card'));
+ assert.ok(html.includes('2026-02-01 – 2026-02-02'));
+ assert.ok(html.includes('2026-01-03 – 2026-01-05'));
+ assert.ok(html.includes('data-action="period-view-date"'));
+ const css=fs.readFileSync(path.join(root,'assets/cosmos.css'),'utf8');
+ assert.ok(css.includes('Period tracker: dedicated blush botanical scene'));
+});
+test('create profile opens registration directly and completes sign-in after registration',()=>{
+ const membership=fs.readFileSync(path.join(root,'membership.js'),'utf8');
+ assert.ok(membership.includes('href="#register" data-action="nav:register"'));
+ assert.ok(membership.includes("else if(route==='register')"));
+ assert.ok(membership.includes("if(kind==='register'){\n    message=(await request('/register',values)).message;\n    await signIn(values);"));
+});
