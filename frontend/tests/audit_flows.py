@@ -40,7 +40,7 @@ def exercise_audit(page, base):
  page.locator('[data-action="audio-bowl"]').first.click()
  page.wait_for_function('ac?.state==="running" && oscillators.length===1')
  assert page.evaluate('oscillators[0].frequency.value') > 0
- page.locator('[data-action="audio-stop"]').click()
+ page.locator('[data-action="audio-stop"]').first.click()
  assert page.evaluate('ac===null && oscillators.length===0')
  page.locator('[data-action="audio-beat"][data-beat="10"]').click()
  page.locator('[data-action="audio-ear"][data-ear="right"]').click()
