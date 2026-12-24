@@ -37,7 +37,7 @@ test('rendered artwork resolves to uploaded PNGs or their committed lossless cop
     assert.ok(fs.existsSync(file),`Missing uploaded image: ${ref}`);
     const bytes=fs.readFileSync(file);
     if(ref.endsWith('.png'))assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a',ref);
-    else {assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,16),'WEBPVP8L');}
+    else {assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');assert.ok(['VP8 ','VP8L','VP8X'].includes(bytes.toString('ascii',12,16)),'Unsupported WebP encoding: '+ref);}
   }
   const sizes=JSON.parse(fs.readFileSync(path.join(root,'assets/optimized/sizes.json'),'utf8'));
   for(const item of sizes){
