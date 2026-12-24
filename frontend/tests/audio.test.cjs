@@ -18,7 +18,7 @@ function setup({suspended=false,delayed=false}={}){
   document:{querySelector:()=>app,addEventListener(){},getElementById:id=>({value:id==='volume'?'0':'432'})},
   AbortController,AbortSignal,setTimeout,clearTimeout,
   localStorage:{getItem:()=>null},fetch:async()=>{throw Error('offline')},alert:message=>{throw Error(message)}});
- for(const file of ['artwork.js','learning.js','app.js'])vm.runInContext(fs.readFileSync(require.resolve('../'+file),'utf8'),context);
+ for(const file of ['artwork.js','learning.js','assets/home-sky-card.js','app.js'])vm.runInContext(fs.readFileSync(require.resolve('../'+file),'utf8'),context);
  return {context,nodes,contexts,release:()=>resume?.()};
 }
 test('Safari AudioContext fallback resumes, honors mute and stops resources',async()=>{
