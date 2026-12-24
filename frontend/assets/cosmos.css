@@ -229,3 +229,35 @@
 .cosmos-page .cosmos-moon-portrait{width:clamp(130px,19vw,230px);border-color:#ffe0a6;box-shadow:0 0 36px #d9d9ff55}
 .cosmos-page .cosmos-placements{margin-top:18px}
 @media(max-width:600px){.period-weekdays,.period-calendar-grid{gap:4px}.period-day,.period-calendar-blank{min-height:49px;border-radius:9px}.period-day small{font-size:.55rem}.period-legend{gap:9px}.period-settings{grid-template-columns:1fr}.period-settings button{grid-column:auto}}
+
+/* Period tracker: dedicated blush botanical scene and persistent side history. */
+.period-tracker{max-width:1180px;background:radial-gradient(ellipse at 8% 8%,#ffe3ed 0,transparent 38%),radial-gradient(ellipse at 94% 88%,#f8d9e5 0,transparent 42%),linear-gradient(145deg,#fff8f4 0%,#f8e5e9 48%,#f4dce8 100%);border:1px solid #e8b8c8;color:#513442;box-shadow:0 22px 55px #8f536033;position:relative;overflow:hidden}
+.period-tracker:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;background:radial-gradient(ellipse 30px 58px at 7% 22%,#e7a7bd 0 40%,transparent 43%),radial-gradient(ellipse 24px 48px at 11% 18%,#f2bfd0 0 40%,transparent 43%),radial-gradient(ellipse 30px 58px at 93% 80%,#e6a9bd 0 40%,transparent 43%),radial-gradient(ellipse 24px 48px at 89% 84%,#f2bfd0 0 40%,transparent 43%)}
+.period-hero,.period-main-grid,.period-entry-card{position:relative;z-index:1}
+.period-hero{padding:clamp(20px,4vw,34px);margin-bottom:18px;border:1px solid #e7b5c7;border-radius:22px;background:linear-gradient(120deg,#f7d9e4,#fff1e9 58%,#f3d5e3);color:#513442}
+.period-hero h2{margin:7px 0;color:#713b55;font:700 clamp(1.6rem,3vw,2.2rem) 'DM Sans',sans-serif}
+.period-hero p,.period-history-heading p{color:#745968}
+.period-eyebrow,.period-history-heading>span{font-size:.72rem;letter-spacing:.16em;font-weight:900;color:#a04e70}
+.period-main-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);gap:18px;align-items:stretch}
+.period-calendar-card,.period-history-card,.period-entry-card{background:#fffaf8ed;border:1px solid #e7c4ce;border-radius:22px;color:#513442;box-shadow:0 12px 28px #9c60701c}
+.period-calendar-card{padding:clamp(14px,2.5vw,24px)}
+.period-history-card{padding:20px;max-height:480px;overflow:auto}
+.period-history-heading h3{font-size:1.35rem;margin:6px 0;color:#713b55}
+.period-history-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
+.period-history-list li{margin:0}
+.period-history-date{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #edcfda;border-radius:14px;background:#fff0f4;color:#60394b;text-align:left}
+.period-history-date span{white-space:nowrap;color:#a04e70;font-size:.85rem}
+.period-history-empty{padding:14px;border-radius:14px;background:#fff0f4;color:#785b67;line-height:1.5}
+.period-month-heading h3,.period-entry-card h3{color:#713b55}
+.period-weekdays{color:#946477}
+.period-day{background:#fff;border-color:#efd8df;color:#674657}
+.period-day.is-period{background:#f6d4e0;color:#793b55;border-color:#d98da8}
+.period-day.is-start{background:#d97799;color:#fff;border-color:#b95e81}
+.period-day.is-predicted{background:#f9e9ee;color:#986f80}
+.period-day.is-selected{outline:3px solid #9c526f;outline-offset:1px}
+.period-legend,.period-status,.period-estimate,.period-disclaimer{color:#765866}
+.period-entry-card{margin-top:18px;padding:20px}
+.period-actions button,.period-settings button{background:#a84f73;color:#fff;border:1px solid #a84f73;border-radius:12px;padding:10px 14px}
+.period-settings label{color:#694b59}
+.period-settings input{border:1px solid #dfb8c7;background:#fff;color:#513442}
+@media(max-width:760px){.period-main-grid{grid-template-columns:1fr}.period-history-card{max-height:300px}.period-history-list{grid-template-columns:1fr}}
