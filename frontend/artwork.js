@@ -299,14 +299,6 @@ const ILLUSTRATION_BINDINGS={
     "login": {
       "pack": "journal",
       "cell": 1
-    },
-    "chat": {
-      "pack": "journal",
-      "cell": 2
-    },
-    "space": {
-      "pack": "cosmic",
-      "cell": 1
     }
   },
   "spreads": {
