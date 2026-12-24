@@ -291,6 +291,10 @@ const ILLUSTRATION_BINDINGS={
     "account": {
       "pack": "journal",
       "cell": 0
+    },
+    "register": {
+      "pack": "journal",
+      "cell": 0
     }
   },
   "spreads": {
