@@ -404,7 +404,7 @@ async function startAudio(){
   const context=new Audio();ac=context;
   if(context.state==='suspended')await context.resume();
   if(ac!==context)return;
-  const level=Math.max(0,Math.min(.1,Number(state.audioVolume)||.025));
+  const rawLevel=Number(state.audioVolume);const level=Math.max(0,Math.min(.1,Number.isFinite(rawLevel)?rawLevel:.025));
   const mode=state.audioMode||'solfeggio';
   if(mode==='binaural'){
    const beat=Math.max(.5,Math.min(50,Number(state.audioBeat)||10));
