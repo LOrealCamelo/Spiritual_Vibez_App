@@ -106,7 +106,7 @@ const Membership=(()=>{
     (checkoutStep==='manual'?'<p>'+manualTerms(plan)+'</p>':'')+
     '<p>'+description+'</p>'+authForm();
    if(mode==='register')html+='<p>Already have an account? '+button('Log in','mode:login')+'</p>';
-   else if(mode==='login')html+='<div class="membership-options">'+button('Create account','mode:register')+button('Forgot password','mode:forgot')+button('Reset password','mode:reset')+'</div>';
+   else if(mode==='login')html+='<div class="membership-options">'+'<a class="membership-checkout-link" href="#register" data-action="nav:register">Create your profile</a>'+button('Forgot password','mode:forgot')+button('Reset password','mode:reset')+'</div>';
    else html+='<p>'+button('Back to login','mode:login')+(mode==='forgot'?button('Enter a reset code','mode:reset'):'')+'</p>';
    return html+'<div class="checkout-footer">'+button('Back to plans','checkout-step:plans')+'</div></section>';
   }
@@ -154,7 +154,7 @@ const Membership=(()=>{
   if(config.unavailable)return html+'<p role="alert">'+esc(message)+'</p>'+button('Retry','retry')+'</section>';
   if(message)html+='<p role="status">'+esc(message)+'</p>';
   if(!user){
-   html+='<div class="membership-options">'+button('Log in','mode:login')+button('Sign up','mode:register')+button('Forgot password','mode:forgot')+button('Reset password','mode:reset')+'</div>';
+   html+='<div class="membership-options">'+button('Log in','mode:login')+'<a class="membership-checkout-link" href="#register" data-action="nav:register">Create your profile</a>'+button('Forgot password','mode:forgot')+button('Reset password','mode:reset')+'</div>';
    if(mode==='register')html+=route==='chat'?'<p>Create a free account to join the conversation.</p>':
     '<p>Create an account to pay for access or redeem a code.</p>';
    html+=authForm();
@@ -217,7 +217,9 @@ const Membership=(()=>{
   if(route==='checkout'){
    selectedPlan=plan;checkoutStep=step;message='';
    if(step==='manual')manualProvider=provider;
-  }else if(['register','login'].includes(route)&&!user.active&&!user.admin){
+  }else if(route==='register'){
+   history.replaceState(history.state,'','#account');
+  }else if(route==='login'&&!user.active&&!user.admin){
    history.replaceState(history.state,'','#checkout');
   }else message='You are signed in.';
   if(user.admin)await loadAdmin();
@@ -229,8 +231,8 @@ const Membership=(()=>{
   action(async()=>{
    if(kind==='login')await signIn(values);
    if(kind==='register'){
-    message=(await request('/register',values)).message;mode='login';
-    if(document.body.dataset.page==='checkout')await signIn(values);
+    message=(await request('/register',values)).message;
+    await signIn(values);
    }
    if(kind==='forgot'){message=(await request('/forgot-password',values)).message;}
    if(kind==='reset'){message=(await request('/reset-password',values)).message;mode='login';}
