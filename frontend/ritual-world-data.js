@@ -708,6 +708,7 @@ window.SV_RITUAL_COUNTRY_DETAILS = {
   ]
 };
  const countryNames=window.SV_RITUAL_COUNTRIES||[];
+ Object.values(window.SV_RITUAL_COUNTRY_DETAILS||{}).flat().forEach(item=>{if(item.source&&!item.source.includes('?text='))item.status='documented';});
  const details=window.SV_RITUAL_COUNTRY_DETAILS||{};
  const alias={"Bolivia (Plurinational State of)":"Bolivia","Venezuela (Bolivarian Republic of)":"Venezuela","Democratic People’s Republic of Korea":"North Korea","Democratic People's Republic of Korea":"North Korea","Republic of Korea":"South Korea","Republic of Moldova":"Moldova","Iran (Islamic Republic of)":"Iran","Islamic Republic of Iran":"Iran","State of Palestine":"Palestine","Viet Nam":"Vietnam","Türkiye":"Turkey","United Republic of Tanzania":"Tanzania","Netherlands (Kingdom of the)":"Netherlands","Syrian Arab Republic":"Syria","Congo":"Republic of the Congo","Congo, Democratic Republic of the":"Democratic Republic of the Congo","Democratic Republic of the Congo":"Democratic Republic of the Congo"};
  Object.entries(sourced).forEach(([sourceName,items])=>{
