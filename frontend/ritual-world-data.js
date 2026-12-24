@@ -5,45 +5,2520 @@ window.SV_RITUAL_COUNTRIES=["Afghanistan","Albania","Algeria","American Samoa","
 /* Starter entries grounded in UNESCO Intangible Cultural Heritage descriptions.
    These are cultural overviews, not instructions to reproduce sacred ceremonies. */
 window.SV_RITUAL_COUNTRY_DETAILS = {
- "India":[
-  {title:"Deepavali (Diwali)",region:"Celebrated by diverse communities across India",summary:"A multi-day festival around the new moon in October or November. Families and communities clean and decorate homes, light lamps, share food and gifts, and offer prayers. Meanings and observances vary across religious and regional communities.",context:"UNESCO describes Deepavali as a living, diverse tradition that strengthens family and community ties. The page should not imply that every Indian household celebrates in the same way.",source:"https://ich.unesco.org/en/RL/deepavali-02312"},
-  {title:"Durga Puja in Kolkata",region:"West Bengal, with wider Bengali and diaspora observances",summary:"A ten-day festival honoring the Hindu goddess Durga. Community-made clay images, temporary pavilions, music, public art and processions are central to the Kolkata tradition; the images are immersed at the close.",context:"This entry focuses on the documented Kolkata tradition, not all Durga worship or all of India.",source:"https://ich.unesco.org/en/RL/durga-puja-in-kolkata-00703"}
- ],
- "Indonesia":[
-  {title:"Subak water-temple practices",region:"Bali",summary:"Rituals, offerings and artistic performances are connected with the cooperative subak irrigation system. Water-temple networks help farming communities coordinate water and rice cultivation.",context:"The practices are part of a living Balinese cultural landscape and should be understood through the communities that maintain it.",source:"https://ich.unesco.org/en/individual-case-study-00988?id=00013"}
- ],
- "Japan":[
-  {title:"Oku-noto no Aenokoto",region:"Noto Peninsula, Ishikawa Prefecture",summary:"A rice-farming ritual performed before planting and after harvest. In the documented tradition, a farmer welcomes the rice-field deity into the home, offers a bath and a meal, and expresses gratitude for the harvest.",context:"This is a specific agricultural tradition of the Noto Peninsula, not a general description of Japanese religion.",source:"https://ich.unesco.org/en/RL/oku-noto-no-aenokoto-00271"},
-  {title:"Washoku and New Year preparations",region:"Across Japan, with regional variation",summary:"New Year food preparations and shared meals express respect for nature and seasonal ingredients. Special dishes carry symbolic meanings and knowledge is passed through families and communities.",context:"This is a food culture and seasonal social practice; observances vary by household and region.",source:"https://ich.unesco.org/en/RL/washoku-traditional-dietary-cultures-of-the-japanese-notably-for-the-celebration-of-the-new-year-00869"}
- ],
- "Mexico":[
-  {title:"Indigenous festivity dedicated to the dead (Día de los Muertos)",region:"Indigenous communities in Mexico; forms differ by region",summary:"Families commemorate deceased relatives and loved ones with home and cemetery offerings, flowers, candles, favorite foods and handmade decorations. The observances connect remembrance, community identity and the agricultural calendar.",context:"UNESCO's description specifically discusses Indigenous communities. The page should avoid reducing diverse local traditions to one national stereotype or treating family altars as generic decor.",source:"https://ich.unesco.org/es/RL/la-fiesta-indigena-dedicada-a-los-muertos-en-mexico-00054"}
- ],
- "Morocco":[
-  {title:"Gnawa music and lila ceremonies",region:"Urban and rural Gnawa communities",summary:"Gnawa culture includes Sufi brotherhood music, lyrics, fraternal practices, festivals and, in some communities, all-night therapeutic ceremonies combining rhythm and trance. Rural practices may include communal meals offered to marabout saints.",context:"Gnawa is a living tradition shaped by African ancestral practices, Arab-Muslim influences and Amazigh cultural expression. It is not a generic meditation exercise.",source:"https://ich.unesco.org/en/RL/gnawa-01170"}
- ],
- "South Korea":[
-  {title:"Jongmyo Jerye and Jongmyo Jeryeak",region:"Jongmyo Shrine, Seoul",summary:"A Confucian royal ancestral rite involving formal offerings, song, dance and traditional music. It is organized by descendants of the Joseon royal family and preserves a carefully ordered ceremonial tradition.",context:"This is a specific royal ancestral rite, not a general practice of every Korean family or community.",source:"https://ich.unesco.org/en/RL/jongmyo-jerye-and-jongmyo-jeryeak-00016"}
- ],
- "Bangladesh":[
-  {title:"Mangal Shobhajatra on Pahela Baishakh",region:"Dhaka",summary:"A public procession organized by students and teachers of Dhaka University's Faculty of Fine Art to welcome the Bengali New Year. Handmade masks and floats express hopes for well-being, courage, peace and solidarity.",context:"This is a modern public cultural festival that began in 1989; it is not an ancient or universal Bangladeshi household ritual.",source:"https://ich.unesco.org/en/RL/mangal-shobhajatra-on-pahela-baishakh-01091"}
- ],
- "Ethiopia":[
-  {title:"Gada system ceremonies and knowledge",region:"Oromo communities",summary:"The Gada system is an Indigenous Oromo system of governance and social organization. Its knowledge includes rituals, time reckoning, cosmology, oral history and ceremonial practices transmitted across generations.",context:"This is a living Indigenous system with its own community protocols; this short guide is not a substitute for Oromo voices or teaching.",source:"https://ich.unesco.org/en/RL/gada-system-an-indigenous-democratic-socio-political-system-of-the-oromo-01164"}
- ],
- "Peru":[
-  {title:"Pilgrimage to the sanctuary of the Lord of Qoyllurit'i",region:"Sinakara Valley, near Cusco",summary:"A major Andean pilgrimage combining Catholic devotion with relationships to pre-Hispanic nature deities. Processions, music and many community dances connect pilgrims from different villages and altitudes.",context:"The pilgrimage is directed by its own Council of Pilgrim Nations and Brotherhood. It is a community-held religious tradition, not a tourist performance to imitate.",source:"https://ich.unesco.org/en/RL/pilgrimage-to-the-sanctuary-of-the-lord-of-qoylluriti-00567"}
- ],
- "Spain":[
-  {title:"Mystery Play of Elche",region:"Elche, Valencia",summary:"A sacred musical drama performed in the Basilica of Santa Maria and the streets of Elche. The two-act performance depicts the death, Assumption and crowning of the Virgin Mary and includes processions and community volunteers.",context:"This is a specific living tradition tied to the cultural and linguistic identity of Elche and the Valencian region.",source:"https://ich.unesco.org/en/RL/mystery-play-of-elche-00018"}
- ],
- "Thailand":[
-  {title:"Songkran, traditional Thai New Year festival",region:"Communities throughout Thailand",summary:"A New Year festival centered on family reunions, respect for elders and ancestors, temple visits and the bathing of Buddha images. Pouring water symbolizes cleansing, reverence and good fortune.",context:"Songkran is practiced by diverse communities across Thailand; observances vary by region and community.",source:"https://ich.unesco.org/en/RL/songkran-in-thailand-traditional-thai-new-year-festival-01719"}
- ],
- "Turkey":[
-  {title:"Mevlevi Sema ceremony",region:"Konya and other Mevlevi centers",summary:"A Sufi ceremonial tradition involving music, poetry and a structured whirling movement. The ceremony belongs to the Mevlevi order and has a specific spiritual and historical context.",context:"The ceremony is not simply a dance or generic meditation exercise; its meaning belongs to the Mevlevi tradition.",source:"https://ich.unesco.org/en/RL/sema-whirling-ceremony-of-the-mevlevi-order-00100"},
-  {title:"Semah, Alevi-Bektaşi ritual",region:"Alevi-Bektaşi communities",summary:"A set of rhythmic, symbolic movements performed by women and men side by side, accompanied by devotional music. Semah is part of Cem rituals and is an important way the tradition is transmitted.",context:"Different forms of Semah belong to Alevi-Bektaşi communities and their own ritual settings; they should not be detached from that context.",source:"https://ich.unesco.org/en/RL/semah-alevi-bektasi-ritual-00384"}
- ]
+  "India": [
+    {
+      "title": "Deepavali (Diwali)",
+      "region": "Celebrated by diverse communities across India",
+      "summary": "A multi-day festival around the new moon in October or November. Families and communities clean and decorate homes, light lamps, share food and gifts, and offer prayers. Meanings and observances vary across religious and regional communities.",
+      "context": "UNESCO describes Deepavali as a living, diverse tradition that strengthens family and community ties. The page should not imply that every Indian household celebrates in the same way.",
+      "source": "https://ich.unesco.org/en/RL/deepavali-02312",
+      "status": "documented"
+    },
+    {
+      "title": "Durga Puja in Kolkata",
+      "region": "West Bengal, with wider Bengali and diaspora observances",
+      "summary": "A ten-day festival honoring the Hindu goddess Durga. Community-made clay images, temporary pavilions, music, public art and processions are central to the Kolkata tradition; the images are immersed at the close.",
+      "context": "This entry focuses on the documented Kolkata tradition, not all Durga worship or all of India.",
+      "source": "https://ich.unesco.org/en/RL/durga-puja-in-kolkata-00703",
+      "status": "documented"
+    }
+  ],
+  "Indonesia": [
+    {
+      "title": "Subak water-temple practices",
+      "region": "Bali",
+      "summary": "Rituals, offerings and artistic performances are connected with the cooperative subak irrigation system. Water-temple networks help farming communities coordinate water and rice cultivation.",
+      "context": "The practices are part of a living Balinese cultural landscape and should be understood through the communities that maintain it.",
+      "source": "https://ich.unesco.org/en/individual-case-study-00988?id=00013",
+      "status": "documented"
+    }
+  ],
+  "Japan": [
+    {
+      "title": "Oku-noto no Aenokoto",
+      "region": "Noto Peninsula, Ishikawa Prefecture",
+      "summary": "A rice-farming ritual performed before planting and after harvest. In the documented tradition, a farmer welcomes the rice-field deity into the home, offers a bath and a meal, and expresses gratitude for the harvest.",
+      "context": "This is a specific agricultural tradition of the Noto Peninsula, not a general description of Japanese religion.",
+      "source": "https://ich.unesco.org/en/RL/oku-noto-no-aenokoto-00271",
+      "status": "documented"
+    },
+    {
+      "title": "Washoku and New Year preparations",
+      "region": "Across Japan, with regional variation",
+      "summary": "New Year food preparations and shared meals express respect for nature and seasonal ingredients. Special dishes carry symbolic meanings and knowledge is passed through families and communities.",
+      "context": "This is a food culture and seasonal social practice; observances vary by household and region.",
+      "source": "https://ich.unesco.org/en/RL/washoku-traditional-dietary-cultures-of-the-japanese-notably-for-the-celebration-of-the-new-year-00869",
+      "status": "documented"
+    }
+  ],
+  "Mexico": [
+    {
+      "title": "Indigenous festivity dedicated to the dead (Día de los Muertos)",
+      "region": "Indigenous communities in Mexico; forms differ by region",
+      "summary": "Families commemorate deceased relatives and loved ones with home and cemetery offerings, flowers, candles, favorite foods and handmade decorations. The observances connect remembrance, community identity and the agricultural calendar.",
+      "context": "UNESCO's description specifically discusses Indigenous communities. The page should avoid reducing diverse local traditions to one national stereotype or treating family altars as generic decor.",
+      "source": "https://ich.unesco.org/es/RL/la-fiesta-indigena-dedicada-a-los-muertos-en-mexico-00054",
+      "status": "documented"
+    }
+  ],
+  "Morocco": [
+    {
+      "title": "Gnawa music and lila ceremonies",
+      "region": "Urban and rural Gnawa communities",
+      "summary": "Gnawa culture includes Sufi brotherhood music, lyrics, fraternal practices, festivals and, in some communities, all-night therapeutic ceremonies combining rhythm and trance. Rural practices may include communal meals offered to marabout saints.",
+      "context": "Gnawa is a living tradition shaped by African ancestral practices, Arab-Muslim influences and Amazigh cultural expression. It is not a generic meditation exercise.",
+      "source": "https://ich.unesco.org/en/RL/gnawa-01170",
+      "status": "documented"
+    }
+  ],
+  "South Korea": [
+    {
+      "title": "Jongmyo Jerye and Jongmyo Jeryeak",
+      "region": "Jongmyo Shrine, Seoul",
+      "summary": "A Confucian royal ancestral rite involving formal offerings, song, dance and traditional music. It is organized by descendants of the Joseon royal family and preserves a carefully ordered ceremonial tradition.",
+      "context": "This is a specific royal ancestral rite, not a general practice of every Korean family or community.",
+      "source": "https://ich.unesco.org/en/RL/jongmyo-jerye-and-jongmyo-jeryeak-00016",
+      "status": "documented"
+    }
+  ],
+  "Bangladesh": [
+    {
+      "title": "Mangal Shobhajatra on Pahela Baishakh",
+      "region": "Dhaka",
+      "summary": "A public procession organized by students and teachers of Dhaka University's Faculty of Fine Art to welcome the Bengali New Year. Handmade masks and floats express hopes for well-being, courage, peace and solidarity.",
+      "context": "This is a modern public cultural festival that began in 1989; it is not an ancient or universal Bangladeshi household ritual.",
+      "source": "https://ich.unesco.org/en/RL/mangal-shobhajatra-on-pahela-baishakh-01091",
+      "status": "documented"
+    }
+  ],
+  "Ethiopia": [
+    {
+      "title": "Gada system ceremonies and knowledge",
+      "region": "Oromo communities",
+      "summary": "The Gada system is an Indigenous Oromo system of governance and social organization. Its knowledge includes rituals, time reckoning, cosmology, oral history and ceremonial practices transmitted across generations.",
+      "context": "This is a living Indigenous system with its own community protocols; this short guide is not a substitute for Oromo voices or teaching.",
+      "source": "https://ich.unesco.org/en/RL/gada-system-an-indigenous-democratic-socio-political-system-of-the-oromo-01164",
+      "status": "documented"
+    }
+  ],
+  "Peru": [
+    {
+      "title": "Pilgrimage to the sanctuary of the Lord of Qoyllurit'i",
+      "region": "Sinakara Valley, near Cusco",
+      "summary": "A major Andean pilgrimage combining Catholic devotion with relationships to pre-Hispanic nature deities. Processions, music and many community dances connect pilgrims from different villages and altitudes.",
+      "context": "The pilgrimage is directed by its own Council of Pilgrim Nations and Brotherhood. It is a community-held religious tradition, not a tourist performance to imitate.",
+      "source": "https://ich.unesco.org/en/RL/pilgrimage-to-the-sanctuary-of-the-lord-of-qoylluriti-00567",
+      "status": "documented"
+    }
+  ],
+  "Spain": [
+    {
+      "title": "Mystery Play of Elche",
+      "region": "Elche, Valencia",
+      "summary": "A sacred musical drama performed in the Basilica of Santa Maria and the streets of Elche. The two-act performance depicts the death, Assumption and crowning of the Virgin Mary and includes processions and community volunteers.",
+      "context": "This is a specific living tradition tied to the cultural and linguistic identity of Elche and the Valencian region.",
+      "source": "https://ich.unesco.org/en/RL/mystery-play-of-elche-00018",
+      "status": "documented"
+    }
+  ],
+  "Thailand": [
+    {
+      "title": "Songkran, traditional Thai New Year festival",
+      "region": "Communities throughout Thailand",
+      "summary": "In Thailand, Songkran refers to the sun’s annual passing into the Aries constellation, the first sign of the Zodiac, which marks the traditional start of the new year. Occurring in mid-April after the rice harvest, it is a time when people reunite with their families and pay their respects to older adults, ancestors and sacred Buddha images. Pouring water is a significant act during Songkran, symbolizing cleansing, reverence and good fortune. Other activities include bathing important Buddha images, splashing water on family and friends, folk plays, games, music and feasting. The tradition is passed on through participation in the festivities. Parents transmit the tradition to their children orally through regular social and family interactions. Educational institutes, government agencies, the media and Thai astrologers also play an important role in preserving, promoting and transmitting the astrological knowledge and wisdom related to Songkran. Songkran promotes community cooperation, unity and forgiveness. It is viewed as a time to symbolically wash away misfortunes, pray for prosperity for the coming year, reunite with family members, and honour ancestors and older adults. Furthermore, by emphasizing the importance of older adults and of family, Songkran helps to combat loneliness and social isolation. 01. [Buddhism](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-1693&secondary_filter=1) (24) [View 'Buddhism' on UNESCO's Thesaurus](http://vocabularies.unesco.org/thesaurus/concept2344 \"View 'Buddhism' on UNESCO's Thesaurus\") 02. [Calendars](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-2883&secondary_filter=1) (29) [View 'Calendars' on UNESCO's Thesaurus](http://vocabularies.unesco.org/thesaurus/concept4524 \"View 'Calendars' on UNESCO's Thesaurus\") 03. [Craft workers](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-2063&second",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/songkran-in-thailand-traditional-thai-new-year-festival-01719",
+      "status": "documented"
+    }
+  ],
+  "Turkey": [
+    {
+      "title": "Mevlevi Sema ceremony",
+      "region": "Konya and other Mevlevi centers",
+      "summary": "A Sufi ceremonial tradition involving music, poetry and a structured whirling movement. The ceremony belongs to the Mevlevi order and has a specific spiritual and historical context.",
+      "context": "The ceremony is not simply a dance or generic meditation exercise; its meaning belongs to the Mevlevi tradition.",
+      "source": "https://ich.unesco.org/en/RL/sema-whirling-ceremony-of-the-mevlevi-order-00100",
+      "status": "documented"
+    },
+    {
+      "title": "Semah, Alevi-Bektaşi ritual",
+      "region": "Alevi-Bektaşi communities",
+      "summary": "A set of rhythmic, symbolic movements performed by women and men side by side, accompanied by devotional music. Semah is part of Cem rituals and is an important way the tradition is transmitted.",
+      "context": "Different forms of Semah belong to Alevi-Bektaşi communities and their own ritual settings; they should not be detached from that context.",
+      "source": "https://ich.unesco.org/en/RL/semah-alevi-bektasi-ritual-00384",
+      "status": "documented"
+    }
+  ],
+  "United Arab Emirates": [
+    {
+      "title": "Henna: rituals, aesthetic and social practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions. Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/henna-rituals-aesthetic-and-social-practices-02447",
+      "status": "documented"
+    }
+  ],
+  "Algeria": [
+    {
+      "title": "Henna: rituals, aesthetic and social practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions. Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/henna-rituals-aesthetic-and-social-practices-02447",
+      "status": "documented"
+    }
+  ],
+  "Bahrain": [
+    {
+      "title": "Henna: rituals, aesthetic and social practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions. Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/henna-rituals-aesthetic-and-social-practices-02447",
+      "status": "documented"
+    }
+  ],
+  "Egypt": [
+    {
+      "title": "Henna: rituals, aesthetic and social practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions. Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/henna-rituals-aesthetic-and-social-practices-02447",
+      "status": "documented"
+    }
+  ],
+  "Iraq": [
+    {
+      "title": "Henna: rituals, aesthetic and social practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions. Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/henna-rituals-aesthetic-and-social-practices-02447",
+      "status": "documented"
+    }
+  ],
+  "Jordan": [
+    {
+      "title": "Henna: rituals, aesthetic and social practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions. Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/henna-rituals-aesthetic-and-social-practices-02447",
+      "status": "documented"
+    }
+  ],
+  "Kuwait": [
+    {
+      "title": "Henna: rituals, aesthetic and social practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions. Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/henna-rituals-aesthetic-and-social-practices-02447",
+      "status": "documented"
+    }
+  ],
+  "Mauritania": [
+    {
+      "title": "Henna: rituals, aesthetic and social practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions. Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/henna-rituals-aesthetic-and-social-practices-02447",
+      "status": "documented"
+    }
+  ],
+  "Oman": [
+    {
+      "title": "Henna: rituals, aesthetic and social practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions. Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/henna-rituals-aesthetic-and-social-practices-02447",
+      "status": "documented"
+    }
+  ],
+  "Qatar": [
+    {
+      "title": "Henna: rituals, aesthetic and social practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions. Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/henna-rituals-aesthetic-and-social-practices-02447",
+      "status": "documented"
+    }
+  ],
+  "Saudi Arabia": [
+    {
+      "title": "Henna: rituals, aesthetic and social practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions. Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/henna-rituals-aesthetic-and-social-practices-02447",
+      "status": "documented"
+    }
+  ],
+  "Sudan": [
+    {
+      "title": "Henna: rituals, aesthetic and social practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions. Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/henna-rituals-aesthetic-and-social-practices-02447",
+      "status": "documented"
+    }
+  ],
+  "Syria": [
+    {
+      "title": "Al Saafiyat and plant fibers: craft and social traditions",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Al Saafiyat crafts and social traditions are based on local natural materials such as palm leaves, wicker, reeds and sugarcane. The production process includes collecting and cutting plant materials into uniform parts, soaking them to make them flexible, drying them, and sometimes dyeing them with natural substances such as henna and safflower. Artisans then shape the fibres through weaving, braiding and similar manual techniques, using simple tools such as awls, scissors and needles. Both men and women take part, with some tasks divided by gender depending on local practice. The craft is also supported by associations, family workshops and craft groups. Al Saafiyat crafts and social traditions are based on local natural materials such as palm leaves, wicker, reeds and sugarcane. The production process includes collecting and cutting plant materials into uniform parts, soaking them to make them flexible, drying them, and sometimes dyeing them with natural substances such as henna and safflower. Artisans then shape the fibres through weaving, braiding and similar manual techniques, using simple tools such as awls, scissors and needles. Both men and women take part, with some tasks divided by gender depending on local practice. The craft is also supported by associations, family workshops and craft groups.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/al-saafiyat-and-plant-fibers-craft-and-social-traditions-02282",
+      "status": "documented"
+    }
+  ],
+  "Tunisia": [
+    {
+      "title": "Henna: rituals, aesthetic and social practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions. Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/henna-rituals-aesthetic-and-social-practices-02447",
+      "status": "documented"
+    }
+  ],
+  "Yemen": [
+    {
+      "title": "Henna: rituals, aesthetic and social practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions. Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/henna-rituals-aesthetic-and-social-practices-02447",
+      "status": "documented"
+    }
+  ],
+  "Lithuania": [
+    {
+      "title": "Christmas Eve celebration in Lithuania, Poland and Ukraine",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Christmas Eve celebration in Lithuania, Poland and Ukraine” as a living heritage element associated with Lithuania. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/christmas-eve-celebration-in-lithuania-poland-and-ukraine-02426",
+      "status": "documented"
+    }
+  ],
+  "Poland": [
+    {
+      "title": "Christmas Eve celebration in Lithuania, Poland and Ukraine",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Christmas Eve celebration in Lithuania, Poland and Ukraine” as a living heritage element associated with Poland. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/christmas-eve-celebration-in-lithuania-poland-and-ukraine-02426",
+      "status": "documented"
+    }
+  ],
+  "Ukraine": [
+    {
+      "title": "Christmas Eve celebration in Lithuania, Poland and Ukraine",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Christmas Eve celebration in Lithuania, Poland and Ukraine” as a living heritage element associated with Ukraine. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/christmas-eve-celebration-in-lithuania-poland-and-ukraine-02426",
+      "status": "documented"
+    }
+  ],
+  "Palestine": [
+    {
+      "title": "Henna: rituals, aesthetic and social practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions. Henna is a deciduous tree that grows in hot regions. Its leaves are harvested twice a year, left to dry, then ground and processed to create a paste. The specific ingredients and techniques used to create the paste vary according to the intended use and region. Henna paste is commonly used for adornment, such as to dye hair and fingertips or to decorate hands and feet. The plant is also used in crafts and for medicinal purposes. Henna’s use is frequently accompanied by oral expressions such as songs and proverbs and is linked to societal rules and traditions.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/henna-rituals-aesthetic-and-social-practices-02447",
+      "status": "documented"
+    }
+  ],
+  "Eswatini": [
+    {
+      "title": "Marula Festival",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Marula Festival” as a living heritage element associated with Eswatini. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/marula-festival-02446",
+      "status": "documented"
+    }
+  ],
+  "Brazil": [
+    {
+      "title": "Yaokwa, the Enawene Nawe people's ritual for the maintenance of social and cosmic order",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Yaokwa, the Enawene Nawe people's ritual for the maintenance of social and cosmic order” as a living heritage element associated with Brazil. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/yaokwa-the-enawene-nawe-people-s-ritual-for-the-maintenance-of-social-and-cosmic-order-02347",
+      "status": "documented"
+    }
+  ],
+  "Guatemala": [
+    {
+      "title": "Nan Pa’ch ceremony",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Nan Pa’ch ceremony” as a living heritage element associated with Guatemala. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/USL/nan-pa-ch-ceremony-00863",
+      "status": "documented"
+    }
+  ],
+  "Panama": [
+    {
+      "title": "Ritual and festive expressions of the Congo culture",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Ritual and festive expressions of the Congo culture” as a living heritage element associated with Panama. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/ritual-and-festive-expressions-of-the-congo-culture-01383",
+      "status": "documented"
+    }
+  ],
+  "Kazakhstan": [
+    {
+      "title": "Betashar, traditional wedding ritual",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Betashar, traditional wedding ritual” as a living heritage element associated with Kazakhstan. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/betashar-traditional-wedding-ritual-01746",
+      "status": "documented"
+    }
+  ],
+  "Armenia": [
+    {
+      "title": "The tradition of honoring water and rain, Tirgān/Vardavar",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “The tradition of honoring water and rain, Tirgān/Vardavar” as a living heritage element associated with Armenia. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/the-tradition-of-honoring-water-and-rain-tirgn-vardavar-02333",
+      "status": "documented"
+    }
+  ],
+  "Iran": [
+    {
+      "title": "Ceremony of Mehregan",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Ceremony of Mehregan” as a living heritage element associated with Iran. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/ceremony-of-mehregan-02144",
+      "status": "documented"
+    }
+  ],
+  "Kenya": [
+    {
+      "title": "Rituals and practices associated with Kit Mikayi shrine",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Rituals and practices associated with Kit Mikayi shrine” as a living heritage element associated with Kenya. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/USL/rituals-and-practices-associated-with-kit-mikayi-shrine-01489",
+      "status": "documented"
+    }
+  ],
+  "Georgia": [
+    {
+      "title": "Georgian wheat culture: traditions and rituals",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Georgian wheat culture: traditions and rituals” as a living heritage element associated with Georgia. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/georgian-wheat-culture-traditions-and-rituals-02335",
+      "status": "documented"
+    }
+  ],
+  "Togo": [
+    {
+      "title": "The bearing of the sacred stone or the rites of the New Year in the Guin country in Togo",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “The bearing of the sacred stone or the rites of the New Year in the Guin country in Togo” as a living heritage element associated with Togo. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/the-bearing-of-the-sacred-stone-or-the-rites-of-the-new-year-in-the-guin-country-in-togo-02241",
+      "status": "documented"
+    }
+  ],
+  "Botswana": [
+    {
+      "title": "Wosana ritual and associated practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Wosana ritual and associated practices” as a living heritage element associated with Botswana. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/USL/wosana-ritual-and-associated-practices-02117",
+      "status": "documented"
+    }
+  ],
+  "Tajikistan": [
+    {
+      "title": "Ceremony of Mehregan",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Ceremony of Mehregan” as a living heritage element associated with Tajikistan. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/ceremony-of-mehregan-02144",
+      "status": "documented"
+    }
+  ],
+  "Vietnam": [
+    {
+      "title": "Tugging rituals and games",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Tugging rituals and games” as a living heritage element associated with Vietnam. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/tugging-rituals-and-games-01080",
+      "status": "documented"
+    }
+  ],
+  "Myanmar": [
+    {
+      "title": "Myanmar traditional New Year Atā Thingyan festival",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Myanmar traditional New Year Atā Thingyan festival” as a living heritage element associated with Myanmar. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/myanmar-traditional-new-year-at-thingyan-festival-02085",
+      "status": "documented"
+    }
+  ],
+  "Cameroon": [
+    {
+      "title": "Ngondo, worship of water oracles and associated cultural traditions among the Sawa",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Ngondo, worship of water oracles and associated cultural traditions among the Sawa” as a living heritage element associated with Cameroon. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/ngondo-worship-of-water-oracles-and-associated-cultural-traditions-among-the-sawa-02140",
+      "status": "documented"
+    }
+  ],
+  "Jamaica": [
+    {
+      "title": "Pilgrimage to Watt Town",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Pilgrimage to Watt Town” as a living heritage element associated with Jamaica. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/pilgrimage-to-watt-town-02137",
+      "status": "documented"
+    }
+  ],
+  "Estonia": [
+    {
+      "title": "Pysanka, Ukrainian tradition and art of decorating eggs",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Pysanka, Ukrainian tradition and art of decorating eggs” as a living heritage element associated with Estonia. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/pysanka-ukrainian-tradition-and-art-of-decorating-eggs-02134",
+      "status": "documented"
+    }
+  ],
+  "China": [
+    {
+      "title": "Ong Chun/Wangchuan/Wangkang ceremony, rituals and related practices for maintaining the sustainable connection between man and the ocean",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Ong Chun/Wangchuan/Wangkang ceremony, rituals and related practices for maintaining the sustainable connection between man and the ocean” as a living heritage element associated with China. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/ong-chun-wangchuan-wangkang-ceremony-rituals-and-related-practices-for-maintaining-the-sustainable-connection-between-man-and-the-ocean-01608",
+      "status": "documented"
+    }
+  ],
+  "Bolivia": [
+    {
+      "title": "Ritual journeys in La Paz during Alasita",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Ritual journeys in La Paz during Alasita” as a living heritage element associated with Bolivia. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/ritual-journeys-in-la-paz-during-alasita-01182",
+      "status": "documented"
+    }
+  ],
+  "Kyrgyzstan": [
+    {
+      "title": "Elechek, Kyrgyz female headwear: traditional knowledge and rituals",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Elechek, Kyrgyz female headwear: traditional knowledge and rituals” as a living heritage element associated with Kyrgyzstan. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/elechek-kyrgyz-female-headwear-traditional-knowledge-and-rituals-01985",
+      "status": "documented"
+    }
+  ],
+  "Nigeria": [
+    {
+      "title": "Ifa divination system",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Ifa divination system” as a living heritage element associated with Nigeria. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/ifa-divination-system-00146",
+      "status": "documented"
+    }
+  ],
+  "Greece": [
+    {
+      "title": "Momoeria, New Year's celebration in eight villages of Kozani area, West Macedonia, Greece",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Momoeria, New Year's celebration in eight villages of Kozani area, West Macedonia, Greece” as a living heritage element associated with Greece. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/momoeria-new-year-s-celebration-in-eight-villages-of-kozani-area-west-macedonia-greece-01184",
+      "status": "documented"
+    }
+  ],
+  "Venezuela": [
+    {
+      "title": "Festive cycle around the devotion and worship towards Saint John the Baptist",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Festive cycle around the devotion and worship towards Saint John the Baptist” as a living heritage element associated with Venezuela. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/festive-cycle-around-the-devotion-and-worship-towards-saint-john-the-baptist-01682",
+      "status": "documented"
+    }
+  ],
+  "Malaysia": [
+    {
+      "title": "Ong Chun/Wangchuan/Wangkang ceremony, rituals and related practices for maintaining the sustainable connection between man and the ocean",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Ong Chun/Wangchuan/Wangkang ceremony, rituals and related practices for maintaining the sustainable connection between man and the ocean” as a living heritage element associated with Malaysia. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/ong-chun-wangchuan-wangkang-ceremony-rituals-and-related-practices-for-maintaining-the-sustainable-connection-between-man-and-the-ocean-01608",
+      "status": "documented"
+    }
+  ],
+  "Philippines": [
+    {
+      "title": "Buklog, thanksgiving ritual system of the Subanen",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Buklog, thanksgiving ritual system of the Subanen” as a living heritage element associated with Philippines. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/USL/buklog-thanksgiving-ritual-system-of-the-subanen-01495",
+      "status": "documented"
+    }
+  ],
+  "Belgium": [
+    {
+      "title": "Leuven age set ritual repertoire",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Leuven age set ritual repertoire” as a living heritage element associated with Belgium. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/leuven-age-set-ritual-repertoire-00404",
+      "status": "documented"
+    }
+  ],
+  "France": [
+    {
+      "title": "The skills related to perfume in Pays de Grasse: the cultivation of perfume plants, the knowledge and processing of natural raw materials, and the art of perfume composition",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “The skills related to perfume in Pays de Grasse: the cultivation of perfume plants, the knowledge and processing of natural raw materials, and the art of perfume composition” as a living heritage element associated with France. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/the-skills-related-to-perfume-in-pays-de-grasse-the-cultivation-of-perfume-plants-the-knowledge-and-processing-of-natural-raw-materials-and-the-art-of-perfume-composition-01207",
+      "status": "documented"
+    }
+  ],
+  "Mongolia": [
+    {
+      "title": "Mongolian traditional practices of worshipping the sacred sites",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Mongolian traditional practices of worshipping the sacred sites” as a living heritage element associated with Mongolia. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/USL/mongolian-traditional-practices-of-worshipping-the-sacred-sites-00871",
+      "status": "documented"
+    }
+  ],
+  "Switzerland": [
+    {
+      "title": "Winegrowers’ Festival in Vevey",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Winegrowers’ Festival in Vevey” as a living heritage element associated with Switzerland. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/winegrowers-festival-in-vevey-01201",
+      "status": "documented"
+    }
+  ],
+  "Bulgaria": [
+    {
+      "title": "Bistritsa Babi, archaic polyphony, dances and rituals from the Shoplouk region",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Bistritsa Babi, archaic polyphony, dances and rituals from the Shoplouk region” as a living heritage element associated with Bulgaria. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/bistritsa-babi-archaic-polyphony-dances-and-rituals-from-the-shoplouk-region-00095",
+      "status": "documented"
+    }
+  ],
+  "Namibia": [
+    {
+      "title": "Oshituthi shomagongo, marula fruit festival",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Oshituthi shomagongo, marula fruit festival” as a living heritage element associated with Namibia. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/oshituthi-shomagongo-marula-fruit-festival-01089",
+      "status": "documented"
+    }
+  ],
+  "Andorra": [
+    {
+      "title": "Summer solstice fire festivals in the Pyrenees",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "The summer solstice fire festivals take place in the Pyrenees each year on the same night when the sun is at its zenith. Once night falls, people from different towns and villages carry flaming torches down the mountains to light a variety of traditionally constructed beacons. The descent is a special moment for young people, signifying the transition from adolescence to adulthood. The festival is considered a time for regenerating social ties and strengthening feelings of belonging, identity and continuity with celebrations including popular folklore and communal dining. Roles are assigned to specific people. In some municipalities, the mayor is involved with lighting the first beacon. In others, a priest blesses or lights the fire. Elsewhere, the most recently married man lights the fire and leads the descent to the village. Often, young unmarried girls await the arrival of the torchbearers in the village with wine and sweet pastries. In the morning, people collect embers or ashes to protect their homes or gardens. The element has deep roots among local communities and is perpetuated thanks to a network of associations and local institutions. The most important locus of transmission is the family, where people keep the memory of this heritage alive. 1. [Calendars](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-2883&secondary_filter=1) (29) [View 'Calendars' on UNESCO's Thesaurus](http://vocabularies.unesco.org/thesaurus/concept4524 \"View 'Calendars' on UNESCO's Thesaurus\") 2. [Costumes](https://ich.unesco.org/en/lists?term[]=vocabulary_ich-21&secondary_filter=1) (300)",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/summer-solstice-fire-festivals-in-the-pyrenees-01073",
+      "status": "documented"
+    }
+  ],
+  "Cambodia": [
+    {
+      "title": "Tugging rituals and games",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Tugging rituals and games” as a living heritage element associated with Cambodia. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/tugging-rituals-and-games-01080",
+      "status": "documented"
+    }
+  ],
+  "Uganda": [
+    {
+      "title": "Male-child cleansing ceremony of the Lango of central northern Uganda",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Male-child cleansing ceremony of the Lango of central northern Uganda” as a living heritage element associated with Uganda. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/USL/male-child-cleansing-ceremony-of-the-lango-of-central-northern-uganda-00982",
+      "status": "documented"
+    }
+  ],
+  "Burundi": [
+    {
+      "title": "Ritual dance of the royal drum",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Ritual dance of the royal drum” as a living heritage element associated with Burundi. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/ritual-dance-of-the-royal-drum-00989",
+      "status": "documented"
+    }
+  ],
+  "Italy": [
+    {
+      "title": "Traditional agricultural practice of cultivating the ‘vite ad alberello’ (head-trained bush vines) of the community of Pantelleria",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Traditional agricultural practice of cultivating the ‘vite ad alberello’ (head-trained bush vines) of the community of Pantelleria” as a living heritage element associated with Italy. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/traditional-agricultural-practice-of-cultivating-the-vite-ad-alberello-head-trained-bush-vines-of-the-community-of-pantelleria-00720",
+      "status": "documented"
+    }
+  ],
+  "Azerbaijan": [
+    {
+      "title": "Traditional art and symbolism of Kelaghayi, making and wearing women’s silk headscarves",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Traditional art and symbolism of Kelaghayi, making and wearing women’s silk headscarves” as a living heritage element associated with Azerbaijan. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/traditional-art-and-symbolism-of-kelaghayi-making-and-wearing-women-s-silk-headscarves-00669",
+      "status": "documented"
+    }
+  ],
+  "Moldova": [
+    {
+      "title": "Men’s group Colindat, Christmas-time ritual",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Men’s group Colindat, Christmas-time ritual” as a living heritage element associated with Moldova. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/men-s-group-colindat-christmas-time-ritual-00865",
+      "status": "documented"
+    }
+  ],
+  "Romania": [
+    {
+      "title": "Men’s group Colindat, Christmas-time ritual",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Men’s group Colindat, Christmas-time ritual” as a living heritage element associated with Romania. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/men-s-group-colindat-christmas-time-ritual-00865",
+      "status": "documented"
+    }
+  ],
+  "Senegal": [
+    {
+      "title": "Xooy, a divination ceremony among the Serer of Senegal",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Xooy, a divination ceremony among the Serer of Senegal” as a living heritage element associated with Senegal. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/xooy-a-divination-ceremony-among-the-serer-of-senegal-00878",
+      "status": "documented"
+    }
+  ],
+  "Colombia": [
+    {
+      "title": "Festival of Saint Francis of Assisi, Quibdó",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Festival of Saint Francis of Assisi, Quibdó” as a living heritage element associated with Colombia. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/festival-of-saint-francis-of-assisi-quibdo-00640",
+      "status": "documented"
+    }
+  ],
+  "Mali": [
+    {
+      "title": "Septennial re-roofing ceremony of the Kamablon, sacred house of Kangaba",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Septennial re-roofing ceremony of the Kamablon, sacred house of Kangaba” as a living heritage element associated with Mali. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This country guide starts with that documented record rather than assuming the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/septennial-re-roofing-ceremony-of-the-kamablon-sacred-house-of-kangaba-00190",
+      "status": "documented"
+    }
+  ],
+  "Malawi": [
+    {
+      "title": "Vimbuza healing dance",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Vimbuza is a healing dance popular among the Tumbuka people living in northern Malawi. It is an important manifestation of the ng’oma, a healing tradition found throughout Bantu-speaking Africa. Ng’oma, meaning “drums of affliction”, carries considerable historical depth and, despite various attempts over the years to suppress it, remains a fundamental part of indigenous healthcare systems. Most patients are women who suffer from various forms of mental illness. They are treated for some weeks or months by renowned healers who run a temphiri, a village house where patients are accommodated. After being diagnosed, patients undergo a healing ritual. For this purpose, women and children of the village form a circle around the patient, who slowly enters into a trance, and sing songs to call helping spirits. The only men taking part are those who beat spirit-specific drum rhythms and, in some cases, a male healer. Singing and drumming combine to create a powerful experience, providing a space for patients to “dance their disease”. Its continually expanding repertoire of songs and complex drumming, and the virtuosity of the dancing are all part of the rich cultural heritage of the Tumbuka people.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/vimbuza-healing-dance-00158",
+      "status": "documented"
+    }
+  ],
+  "Afghanistan": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Afghanistan",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Afghanistan and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Afghanistan%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Åland Islands": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Åland Islands",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Åland Islands and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=%C3%85land%20Islands%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Albania": [
+    {
+      "status": "documented",
+      "title": "Transhumance, the seasonal droving of livestock",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Transhumance refers to the seasonal movement of people with their livestock between geographical or climatic regions. Each year, in spring and autumn, herders and their families move thousands of animals along traditional pastoral paths, traveling on foot or horseback. An ancestral practice, transhumance is closely intertwined with key seasonal transitions as well as rituals related to the care, breeding and training of animals and the management of natural resources. It involves farmers, herders, shepherds and their families, as well as the pastoral communities living along transhumance routes and the various organizations and institutions involved in research, documentation and event coordination. Transhumance refers to the seasonal movement of people with their livestock between geographical or climatic regions. Each year, in spring and autumn, herders and their families move thousands of animals along traditional pastoral paths, traveling on foot or horseback. An ancestral practice, transhumance is closely intertwined with key seasonal transitions as well as rituals related to the care, breeding and training of animals and the management of natural resources. It involves farmers, herders, shepherds and their families, as well as the pastoral communities living along transhumance routes and the various organizations and institutions involved in research, documentation and event coordination.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/transhumance-the-seasonal-droving-of-livestock-02434"
+    }
+  ],
+  "American Samoa": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in American Samoa",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for American Samoa and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=American%20Samoa%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Angola": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Angola",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Angola and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Angola%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Anguilla": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Anguilla",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Anguilla and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Anguilla%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Antarctica": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Antarctica",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Antarctica and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Antarctica%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Antigua and Barbuda": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Antigua and Barbuda",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Antigua and Barbuda and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Antigua%20and%20Barbuda%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Argentina": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Argentina",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Argentina and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Argentina%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Aruba": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Aruba",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Aruba and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Aruba%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Australia": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Australia",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Australia and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Australia%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Austria": [
+    {
+      "status": "documented",
+      "title": "Transhumance, the seasonal droving of livestock",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Transhumance refers to the seasonal movement of people with their livestock between geographical or climatic regions. Each year, in spring and autumn, herders and their families move thousands of animals along traditional pastoral paths, traveling on foot or horseback. An ancestral practice, transhumance is closely intertwined with key seasonal transitions as well as rituals related to the care, breeding and training of animals and the management of natural resources. It involves farmers, herders, shepherds and their families, as well as the pastoral communities living along transhumance routes and the various organizations and institutions involved in research, documentation and event coordination. Transhumance refers to the seasonal movement of people with their livestock between geographical or climatic regions. Each year, in spring and autumn, herders and their families move thousands of animals along traditional pastoral paths, traveling on foot or horseback. An ancestral practice, transhumance is closely intertwined with key seasonal transitions as well as rituals related to the care, breeding and training of animals and the management of natural resources. It involves farmers, herders, shepherds and their families, as well as the pastoral communities living along transhumance routes and the various organizations and institutions involved in research, documentation and event coordination.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/transhumance-the-seasonal-droving-of-livestock-02434"
+    }
+  ],
+  "Bahamas": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Bahamas",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Bahamas and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Bahamas%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Barbados": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Barbados",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Barbados and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Barbados%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Belarus": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Belarus",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Belarus and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Belarus%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Belize": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Belize",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Belize and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Belize%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Benin": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Benin",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Benin and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Benin%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Bermuda": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Bermuda",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Bermuda and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Bermuda%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Bhutan": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Bhutan",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Bhutan and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Bhutan%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Bonaire, Sint Eustatius and Saba": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Bonaire, Sint Eustatius and Saba",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Bonaire, Sint Eustatius and Saba and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Bonaire%2C%20Sint%20Eustatius%20and%20Saba%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Bosnia and Herzegovina": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Bosnia and Herzegovina",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Bosnia and Herzegovina and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Bosnia%20and%20Herzegovina%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Bouvet Island": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Bouvet Island",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Bouvet Island and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Bouvet%20Island%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "British Indian Ocean Territory": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in British Indian Ocean Territory",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for British Indian Ocean Territory and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=British%20Indian%20Ocean%20Territory%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Brunei": [
+    {
+      "status": "documented",
+      "title": "Kebaya: knowledge, skills, traditions and practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Kebaya: knowledge, skills, traditions and practices” as a living heritage element associated with Brunei. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/kebaya-knowledge-skills-traditions-and-practices-02090"
+    }
+  ],
+  "Burkina Faso": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Burkina Faso",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Burkina Faso and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Burkina%20Faso%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Cabo Verde": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Cabo Verde",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Cabo Verde and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Cabo%20Verde%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Canada": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Canada",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Canada and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Canada%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Cayman Islands": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Cayman Islands",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Cayman Islands and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Cayman%20Islands%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Central African Republic": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Central African Republic",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Central African Republic and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Central%20African%20Republic%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Chad": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Chad",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Chad and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Chad%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Chile": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Chile",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Chile and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Chile%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Christmas Island": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Christmas Island",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Christmas Island and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Christmas%20Island%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Cocos (Keeling) Islands": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Cocos (Keeling) Islands",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Cocos (Keeling) Islands and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Cocos%20(Keeling)%20Islands%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Comoros": [
+    {
+      "status": "documented",
+      "title": "The zaffa in the traditional wedding",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “The zaffa in the traditional wedding” as a living heritage element associated with Comoros. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/the-zaffa-in-the-traditional-wedding-02283"
+    }
+  ],
+  "Cook Islands": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Cook Islands",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Cook Islands and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Cook%20Islands%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Costa Rica": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Costa Rica",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Costa Rica and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Costa%20Rica%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Côte d'Ivoire": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Côte d'Ivoire",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Côte d'Ivoire and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=C%C3%B4te%20d'Ivoire%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Croatia": [
+    {
+      "status": "documented",
+      "title": "Transhumance, the seasonal droving of livestock",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Transhumance refers to the seasonal movement of people with their livestock between geographical or climatic regions. Each year, in spring and autumn, herders and their families move thousands of animals along traditional pastoral paths, traveling on foot or horseback. An ancestral practice, transhumance is closely intertwined with key seasonal transitions as well as rituals related to the care, breeding and training of animals and the management of natural resources. It involves farmers, herders, shepherds and their families, as well as the pastoral communities living along transhumance routes and the various organizations and institutions involved in research, documentation and event coordination. Transhumance refers to the seasonal movement of people with their livestock between geographical or climatic regions. Each year, in spring and autumn, herders and their families move thousands of animals along traditional pastoral paths, traveling on foot or horseback. An ancestral practice, transhumance is closely intertwined with key seasonal transitions as well as rituals related to the care, breeding and training of animals and the management of natural resources. It involves farmers, herders, shepherds and their families, as well as the pastoral communities living along transhumance routes and the various organizations and institutions involved in research, documentation and event coordination.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/transhumance-the-seasonal-droving-of-livestock-02434"
+    }
+  ],
+  "Cuba": [
+    {
+      "status": "documented",
+      "title": "Traditional knowledge and practices for the making and consumption of cassava bread",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Cassava bread is a round bread made from the cassava tuber. The bread is generally made from the bitter variety of cassava so that it can be preserved for a longer time, although sweet cassava is sometimes used. Cassava bread is usually a part of meals but can be consumed on its own. In Cuba, the Dominican Republic, Haiti, Honduras and Venezuela (Bolivarian Republic of), cassava bread varies in flavour (savoury or sweet), texture (soft or hard), size and thickness. Its production always begins by peeling, washing and grating the tuber. The pulp is dried out and the resulting flour is sifted with an artisanal sieve. A dough is prepared using the flour and is then cooked, generally over firewood, on ceramic or iron plates, depending on each country. The knowledge and skills related to the making of cassava bread are usually transmitted informally, within households and communities. They are also transmitted through media and culinary institutes. In most countries, cassava bread is a key part of daily diets and provides a connection with the communities’ Indigenous and African heritage. It promotes tolerance and unity, as each community values its own cassava bread making while recognizing the practices of other communities and groups. 02. [Dietetics](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-8964&secondary_filter=1) (7) [View 'Dietetics' on UNESCO's Thesaurus](http://vocabularies.unesco.org/thesaurus/concept7994 \"View 'Dietetics' on UNESCO's Thesaurus\") 03. [Everyday life](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-2874&secondary_filter=1) (63) [View 'Everyday life' on UNESCO's Thesaurus](http://vocabularies.unesco.org/thesaurus/concept7109 \"View 'Everyday life' on UNESCO's Thesaurus\") 04. [Family](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-1673&secondary_filter=1) (230) [View 'Family' on UNESCO's Thesaurus](http://voc",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/traditional-knowledge-and-practices-for-the-making-and-consumption-of-cassava-bread-02118"
+    }
+  ],
+  "Curaçao": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Curaçao",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Curaçao and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Cura%C3%A7ao%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Cyprus": [
+    {
+      "status": "documented",
+      "title": "Midwifery: knowledge, skills and practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Midwifery: knowledge, skills and practices” as a living heritage element associated with Cyprus. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/midwifery-knowledge-skills-and-practices-01968"
+    }
+  ],
+  "Czechia": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Czechia",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Czechia and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Czechia%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Democratic Republic of the Congo": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Democratic Republic of the Congo",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Democratic Republic of the Congo and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Democratic%20Republic%20of%20the%20Congo%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Denmark": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Denmark",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Denmark and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Denmark%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Djibouti": [
+    {
+      "status": "documented",
+      "title": "The zaffa in the traditional wedding",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “The zaffa in the traditional wedding” as a living heritage element associated with Djibouti. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/the-zaffa-in-the-traditional-wedding-02283"
+    }
+  ],
+  "Dominica": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Dominica",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Dominica and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Dominica%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Dominican Republic": [
+    {
+      "status": "documented",
+      "title": "Traditional knowledge and practices for the making and consumption of cassava bread",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Cassava bread is a round bread made from the cassava tuber. The bread is generally made from the bitter variety of cassava so that it can be preserved for a longer time, although sweet cassava is sometimes used. Cassava bread is usually a part of meals but can be consumed on its own. In Cuba, the Dominican Republic, Haiti, Honduras and Venezuela (Bolivarian Republic of), cassava bread varies in flavour (savoury or sweet), texture (soft or hard), size and thickness. Its production always begins by peeling, washing and grating the tuber. The pulp is dried out and the resulting flour is sifted with an artisanal sieve. A dough is prepared using the flour and is then cooked, generally over firewood, on ceramic or iron plates, depending on each country. The knowledge and skills related to the making of cassava bread are usually transmitted informally, within households and communities. They are also transmitted through media and culinary institutes. In most countries, cassava bread is a key part of daily diets and provides a connection with the communities’ Indigenous and African heritage. It promotes tolerance and unity, as each community values its own cassava bread making while recognizing the practices of other communities and groups. 02. [Dietetics](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-8964&secondary_filter=1) (7) [View 'Dietetics' on UNESCO's Thesaurus](http://vocabularies.unesco.org/thesaurus/concept7994 \"View 'Dietetics' on UNESCO's Thesaurus\") 03. [Everyday life](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-2874&secondary_filter=1) (63) [View 'Everyday life' on UNESCO's Thesaurus](http://vocabularies.unesco.org/thesaurus/concept7109 \"View 'Everyday life' on UNESCO's Thesaurus\") 04. [Family](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-1673&secondary_filter=1) (230) [View 'Family' on UNESCO's Thesaurus](http://voc",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/traditional-knowledge-and-practices-for-the-making-and-consumption-of-cassava-bread-02118"
+    }
+  ],
+  "Ecuador": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Ecuador",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Ecuador and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Ecuador%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "El Salvador": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in El Salvador",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for El Salvador and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=El%20Salvador%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Equatorial Guinea": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Equatorial Guinea",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Equatorial Guinea and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Equatorial%20Guinea%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Eritrea": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Eritrea",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Eritrea and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Eritrea%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Falkland Islands (Malvinas)": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Falkland Islands (Malvinas)",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Falkland Islands (Malvinas) and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Falkland%20Islands%20(Malvinas)%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Faroe Islands": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Faroe Islands",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Faroe Islands and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Faroe%20Islands%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Fiji": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Fiji",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Fiji and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Fiji%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Finland": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Finland",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Finland and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Finland%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "French Guiana": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in French Guiana",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for French Guiana and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=French%20Guiana%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "French Polynesia": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in French Polynesia",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for French Polynesia and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=French%20Polynesia%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "French Southern Territories": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in French Southern Territories",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for French Southern Territories and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=French%20Southern%20Territories%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Gabon": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Gabon",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Gabon and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Gabon%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Gambia": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Gambia",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Gambia and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Gambia%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Germany": [
+    {
+      "status": "documented",
+      "title": "Midwifery: knowledge, skills and practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Midwifery: knowledge, skills and practices” as a living heritage element associated with Germany. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/midwifery-knowledge-skills-and-practices-01968"
+    }
+  ],
+  "Ghana": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Ghana",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Ghana and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Ghana%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Gibraltar": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Gibraltar",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Gibraltar and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Gibraltar%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Greenland": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Greenland",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Greenland and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Greenland%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Grenada": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Grenada",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Grenada and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Grenada%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Guadeloupe": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Guadeloupe",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Guadeloupe and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Guadeloupe%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Guam": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Guam",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Guam and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Guam%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Guernsey": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Guernsey",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Guernsey and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Guernsey%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Guinea": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Guinea",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Guinea and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Guinea%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Guinea-Bissau": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Guinea-Bissau",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Guinea-Bissau and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Guinea-Bissau%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Guyana": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Guyana",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Guyana and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Guyana%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Haiti": [
+    {
+      "status": "documented",
+      "title": "Traditional knowledge and practices for the making and consumption of cassava bread",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Cassava bread is a round bread made from the cassava tuber. The bread is generally made from the bitter variety of cassava so that it can be preserved for a longer time, although sweet cassava is sometimes used. Cassava bread is usually a part of meals but can be consumed on its own. In Cuba, the Dominican Republic, Haiti, Honduras and Venezuela (Bolivarian Republic of), cassava bread varies in flavour (savoury or sweet), texture (soft or hard), size and thickness. Its production always begins by peeling, washing and grating the tuber. The pulp is dried out and the resulting flour is sifted with an artisanal sieve. A dough is prepared using the flour and is then cooked, generally over firewood, on ceramic or iron plates, depending on each country. The knowledge and skills related to the making of cassava bread are usually transmitted informally, within households and communities. They are also transmitted through media and culinary institutes. In most countries, cassava bread is a key part of daily diets and provides a connection with the communities’ Indigenous and African heritage. It promotes tolerance and unity, as each community values its own cassava bread making while recognizing the practices of other communities and groups. 02. [Dietetics](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-8964&secondary_filter=1) (7) [View 'Dietetics' on UNESCO's Thesaurus](http://vocabularies.unesco.org/thesaurus/concept7994 \"View 'Dietetics' on UNESCO's Thesaurus\") 03. [Everyday life](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-2874&secondary_filter=1) (63) [View 'Everyday life' on UNESCO's Thesaurus](http://vocabularies.unesco.org/thesaurus/concept7109 \"View 'Everyday life' on UNESCO's Thesaurus\") 04. [Family](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-1673&secondary_filter=1) (230) [View 'Family' on UNESCO's Thesaurus](http://voc",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/traditional-knowledge-and-practices-for-the-making-and-consumption-of-cassava-bread-02118"
+    }
+  ],
+  "Heard Island and McDonald Islands": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Heard Island and McDonald Islands",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Heard Island and McDonald Islands and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Heard%20Island%20and%20McDonald%20Islands%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Honduras": [
+    {
+      "status": "documented",
+      "title": "Traditional knowledge and practices for the making and consumption of cassava bread",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Cassava bread is a round bread made from the cassava tuber. The bread is generally made from the bitter variety of cassava so that it can be preserved for a longer time, although sweet cassava is sometimes used. Cassava bread is usually a part of meals but can be consumed on its own. In Cuba, the Dominican Republic, Haiti, Honduras and Venezuela (Bolivarian Republic of), cassava bread varies in flavour (savoury or sweet), texture (soft or hard), size and thickness. Its production always begins by peeling, washing and grating the tuber. The pulp is dried out and the resulting flour is sifted with an artisanal sieve. A dough is prepared using the flour and is then cooked, generally over firewood, on ceramic or iron plates, depending on each country. The knowledge and skills related to the making of cassava bread are usually transmitted informally, within households and communities. They are also transmitted through media and culinary institutes. In most countries, cassava bread is a key part of daily diets and provides a connection with the communities’ Indigenous and African heritage. It promotes tolerance and unity, as each community values its own cassava bread making while recognizing the practices of other communities and groups. 02. [Dietetics](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-8964&secondary_filter=1) (7) [View 'Dietetics' on UNESCO's Thesaurus](http://vocabularies.unesco.org/thesaurus/concept7994 \"View 'Dietetics' on UNESCO's Thesaurus\") 03. [Everyday life](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-2874&secondary_filter=1) (63) [View 'Everyday life' on UNESCO's Thesaurus](http://vocabularies.unesco.org/thesaurus/concept7109 \"View 'Everyday life' on UNESCO's Thesaurus\") 04. [Family](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-1673&secondary_filter=1) (230) [View 'Family' on UNESCO's Thesaurus](http://voc",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/traditional-knowledge-and-practices-for-the-making-and-consumption-of-cassava-bread-02118"
+    }
+  ],
+  "Hong Kong": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Hong Kong",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Hong Kong and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Hong%20Kong%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Hungary": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Hungary",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Hungary and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Hungary%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Iceland": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Iceland",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Iceland and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Iceland%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Ireland": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Ireland",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Ireland and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Ireland%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Isle of Man": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Isle of Man",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Isle of Man and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Isle%20of%20Man%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Israel": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Israel",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Israel and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Israel%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Jersey": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Jersey",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Jersey and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Jersey%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Kiribati": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Kiribati",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Kiribati and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Kiribati%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Laos": [
+    {
+      "status": "documented",
+      "title": "Larb: a culinary symbol of Lao cultural identity",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Larb: a culinary symbol of Lao cultural identity” as a living heritage element associated with Laos. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/larb-a-culinary-symbol-of-lao-cultural-identity-02409"
+    }
+  ],
+  "Latvia": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Latvia",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Latvia and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Latvia%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Lebanon": [
+    {
+      "status": "documented",
+      "title": "Al-Man’ouché, an emblematic culinary practice in Lebanon",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Al-Man’ouché, an emblematic culinary practice in Lebanon” as a living heritage element associated with Lebanon. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/al-man-ouche-an-emblematic-culinary-practice-in-lebanon-02000"
+    }
+  ],
+  "Lesotho": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Lesotho",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Lesotho and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Lesotho%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Liberia": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Liberia",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Liberia and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Liberia%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Libya": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Libya",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Libya and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Libya%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Liechtenstein": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Liechtenstein",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Liechtenstein and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Liechtenstein%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Luxembourg": [
+    {
+      "status": "documented",
+      "title": "Transhumance, the seasonal droving of livestock",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Transhumance refers to the seasonal movement of people with their livestock between geographical or climatic regions. Each year, in spring and autumn, herders and their families move thousands of animals along traditional pastoral paths, traveling on foot or horseback. An ancestral practice, transhumance is closely intertwined with key seasonal transitions as well as rituals related to the care, breeding and training of animals and the management of natural resources. It involves farmers, herders, shepherds and their families, as well as the pastoral communities living along transhumance routes and the various organizations and institutions involved in research, documentation and event coordination. Transhumance refers to the seasonal movement of people with their livestock between geographical or climatic regions. Each year, in spring and autumn, herders and their families move thousands of animals along traditional pastoral paths, traveling on foot or horseback. An ancestral practice, transhumance is closely intertwined with key seasonal transitions as well as rituals related to the care, breeding and training of animals and the management of natural resources. It involves farmers, herders, shepherds and their families, as well as the pastoral communities living along transhumance routes and the various organizations and institutions involved in research, documentation and event coordination.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/transhumance-the-seasonal-droving-of-livestock-02434"
+    }
+  ],
+  "Macao": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Macao",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Macao and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Macao%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Madagascar": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Madagascar",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Madagascar and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Madagascar%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Maldives": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Maldives",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Maldives and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Maldives%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Malta": [
+    {
+      "status": "documented",
+      "title": "Il-Ftira, culinary art and culture of flattened sourdough bread in Malta",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Il-Ftira, culinary art and culture of flattened sourdough bread in Malta” as a living heritage element associated with Malta. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/il-ftira-culinary-art-and-culture-of-flattened-sourdough-bread-in-malta-01580"
+    }
+  ],
+  "Marshall Islands": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Marshall Islands",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Marshall Islands and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Marshall%20Islands%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Martinique": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Martinique",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Martinique and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Martinique%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Mauritius": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Mauritius",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Mauritius and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Mauritius%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Mayotte": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Mayotte",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Mayotte and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Mayotte%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Micronesia": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Micronesia",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Micronesia and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Micronesia%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Monaco": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Monaco",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Monaco and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Monaco%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Montenegro": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Montenegro",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Montenegro and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Montenegro%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Montserrat": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Montserrat",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Montserrat and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Montserrat%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Mozambique": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Mozambique",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Mozambique and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Mozambique%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Nauru": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Nauru",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Nauru and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Nauru%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Nepal": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Nepal",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Nepal and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Nepal%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Netherlands": [
+    {
+      "status": "documented",
+      "title": "Traditional irrigation: knowledge, technique, and organization",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Traditional irrigation uses gravity and hand-made constructions such as channels and ditches to distribute water from naturally-occurring water catchment points (such as springs, streams and glaciers) to the fields. Practitioners choose specific days and periods to manually divert the water, and the beginning or end of the watering season is often accompanied by social gatherings and festivities. Traditional irrigation requires a profound understanding of the natural landscape, water flow and weather conditions, as well as close cooperation between those responsible for the distribution of the water (such as farmers and landowners) and others involved in the maintenance of the physical structures (such as water cooperatives and local authorities). The practice is typically passed on to younger generations informally, through observation and training from experienced members, although cooperatives, associations, scholars and institutions also play an important role in the transmission of knowledge. For practitioners, traditional irrigation and the centuries-old channel systems related to the practice are strong identity markers. The practice is tied to a specific vocabulary, and the knowledge required (such as an understanding of the impact of the lunar cycle on water flow and skills related to woodworking) can be applied to other aspects of the lives of bearers and surrounding communities. 1. [Associations](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-383&secondary_filter=1) (4) [View 'Associations' on UNESCO's Thesaurus](http://vocabularies.unesco.org/thesaurus/concept3170 \"View 'Associations' on UNESCO's Thesaurus\") 2. [Inservice training](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-83477&secondary_filter=1) (1) [View 'Inservice training' on UNESCO's Thesaurus](http://vocabularies.unesco.org/thesaurus/concept4610 \"View 'Inservice train",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/traditional-irrigation-knowledge-technique-and-organization-01979"
+    }
+  ],
+  "New Caledonia": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in New Caledonia",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for New Caledonia and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=New%20Caledonia%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "New Zealand": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in New Zealand",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for New Zealand and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=New%20Zealand%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Nicaragua": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Nicaragua",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Nicaragua and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Nicaragua%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Niger": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Niger",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Niger and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Niger%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Niue": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Niue",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Niue and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Niue%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Norfolk Island": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Norfolk Island",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Norfolk Island and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Norfolk%20Island%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "North Korea": [
+    {
+      "status": "documented",
+      "title": "Custom of Korean costume: traditional knowledge, skills and social practices in the Democratic People's Republic of Korea",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Custom of Korean costume: traditional knowledge, skills and social practices in the Democratic People's Republic of Korea” as a living heritage element associated with North Korea. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/custom-of-korean-costume-traditional-knowledge-skills-and-social-practices-in-the-democratic-people-s-republic-of-korea-02096"
+    }
+  ],
+  "North Macedonia": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in North Macedonia",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for North Macedonia and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=North%20Macedonia%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Northern Mariana Islands": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Northern Mariana Islands",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Northern Mariana Islands and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Northern%20Mariana%20Islands%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Norway": [
+    {
+      "status": "documented",
+      "title": "Summer farming at fäbod and seter: knowledge, traditions and practices related to the grazing of outlying lands and artisan food production",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Summer farming at fäbod and seter: knowledge, traditions and practices related to the grazing of outlying lands and artisan food production” as a living heritage element associated with Norway. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/summer-farming-at-fabod-and-seter-knowledge-traditions-and-practices-related-to-the-grazing-of-outlying-lands-and-artisan-food-production-02109"
+    }
+  ],
+  "Pakistan": [
+    {
+      "status": "documented",
+      "title": "Suri Jagek (observing the sun), traditional meteorological and astronomical practice based on the observation of the sun, moon and stars in reference to the local topography",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Suri Jagek (observing the sun), traditional meteorological and astronomical practice based on the observation of the sun, moon and stars in reference to the local topography” as a living heritage element associated with Pakistan. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/USL/suri-jagek-observing-the-sun-traditional-meteorological-and-astronomical-practice-based-on-the-observation-of-the-sun-moon-and-stars-in-reference-to-the-local-topography-01381"
+    }
+  ],
+  "Palau": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Palau",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Palau and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Palau%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Papua New Guinea": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Papua New Guinea",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Papua New Guinea and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Papua%20New%20Guinea%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Paraguay": [
+    {
+      "status": "documented",
+      "title": "Practices and traditional knowledge of Terere in the culture of Pohã Ñana, Guaraní ancestral drink in Paraguay",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "The practices and traditional knowledge of Terere in the culture of Pohã Ñana, Guaraní ancestral drink in Paraguay, are widespread in the Paraguayan territory and involve a variety of bearers. Terere is a traditional drink prepared in a jug or thermos, in which cold water is mixed with Pohã Ñana crushed in a mortar. It is served in a glass pre-filled with yerba mate and sucked with a bombilla (metal or cane straw). Preparing the Terere is an intimate ritual involving a series of pre-established codes and each Pohã Ñana herb has health benefits linked to popular wisdom passed down through the generations. Terere practices in the culture of Pohã Ñana have been transmitted in Paraguayan families since approximately the sixteenth century. Traditional knowledge about the healing attributes of the medicinal herbs that make up the Pohã Ñana and their correct use are also transmitted spontaneously within the family. In recent years, the figure of apprentices has risen, but family transmission remains the main mode of transmission. The practice of the Terere in the culture of Pohã Ñana fosters social cohesion as the time and space dedicated to preparing and consuming the Terere promote inclusion, friendship, dialogue, respect and solidarity. The practice also strengthens new generations’ appreciation of the rich cultural and botanical heritage of Guaraní origin. 01. [Apprenticeship](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-543&secondary_filter=1) (163) [View 'Apprenticeship' on UNESCO's Thesaurus](http://vocabularies.unesco.org/thesaurus/concept2577 \"View 'Apprenticeship' on UNESCO's Thesaurus\") 02. [Beverages](https://ich.unesco.org/en/lists?term[]=vocabulary_thesaurus-3095&secondary_filter=1) (17) [View 'Beverages' on UNESCO's Thesaurus](http://vocabularies.unesco.org/thesaurus/concept3683 \"View 'Beverages' on UNESCO's Thesaurus\") 03. [Craft workers](https",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/practices-and-traditional-knowledge-of-terere-in-the-culture-of-poha-nana-guarani-ancestral-drink-in-paraguay-01603"
+    }
+  ],
+  "Pitcairn": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Pitcairn",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Pitcairn and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Pitcairn%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Portugal": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Portugal",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Portugal and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Portugal%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Puerto Rico": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Puerto Rico",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Puerto Rico and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Puerto%20Rico%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Republic of the Congo": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Republic of the Congo",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Republic of the Congo and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Republic%20of%20the%20Congo%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Réunion": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Réunion",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Réunion and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=R%C3%A9union%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Russia": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Russia",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Russia and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Russia%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Rwanda": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Rwanda",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Rwanda and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Rwanda%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Saint Barthélemy": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Saint Barthélemy",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Saint Barthélemy and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Saint%20Barth%C3%A9lemy%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Saint Helena, Ascension and Tristan da Cunha": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Saint Helena, Ascension and Tristan da Cunha",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Saint Helena, Ascension and Tristan da Cunha and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Saint%20Helena%2C%20Ascension%20and%20Tristan%20da%20Cunha%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Saint Kitts and Nevis": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Saint Kitts and Nevis",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Saint Kitts and Nevis and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Saint%20Kitts%20and%20Nevis%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Saint Lucia": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Saint Lucia",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Saint Lucia and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Saint%20Lucia%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Saint Martin (French part)": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Saint Martin (French part)",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Saint Martin (French part) and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Saint%20Martin%20(French%20part)%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Saint Pierre and Miquelon": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Saint Pierre and Miquelon",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Saint Pierre and Miquelon and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Saint%20Pierre%20and%20Miquelon%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Saint Vincent and the Grenadines": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Saint Vincent and the Grenadines",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Saint Vincent and the Grenadines and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Saint%20Vincent%20and%20the%20Grenadines%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Samoa": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Samoa",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Samoa and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Samoa%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "San Marino": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in San Marino",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for San Marino and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=San%20Marino%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Sao Tome and Principe": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Sao Tome and Principe",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Sao Tome and Principe and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Sao%20Tome%20and%20Principe%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Serbia": [
+    {
+      "status": "documented",
+      "title": "Transhumance, the seasonal droving of livestock",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Transhumance refers to the seasonal movement of people with their livestock between geographical or climatic regions. Each year, in spring and autumn, herders and their families move thousands of animals along traditional pastoral paths, traveling on foot or horseback. An ancestral practice, transhumance is closely intertwined with key seasonal transitions as well as rituals related to the care, breeding and training of animals and the management of natural resources. It involves farmers, herders, shepherds and their families, as well as the pastoral communities living along transhumance routes and the various organizations and institutions involved in research, documentation and event coordination. Transhumance refers to the seasonal movement of people with their livestock between geographical or climatic regions. Each year, in spring and autumn, herders and their families move thousands of animals along traditional pastoral paths, traveling on foot or horseback. An ancestral practice, transhumance is closely intertwined with key seasonal transitions as well as rituals related to the care, breeding and training of animals and the management of natural resources. It involves farmers, herders, shepherds and their families, as well as the pastoral communities living along transhumance routes and the various organizations and institutions involved in research, documentation and event coordination.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/transhumance-the-seasonal-droving-of-livestock-02434"
+    }
+  ],
+  "Seychelles": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Seychelles",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Seychelles and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Seychelles%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Sierra Leone": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Sierra Leone",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Sierra Leone and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Sierra%20Leone%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Singapore": [
+    {
+      "status": "documented",
+      "title": "Kebaya: knowledge, skills, traditions and practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Kebaya: knowledge, skills, traditions and practices” as a living heritage element associated with Singapore. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/kebaya-knowledge-skills-traditions-and-practices-02090"
+    }
+  ],
+  "Sint Maarten (Dutch part)": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Sint Maarten (Dutch part)",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Sint Maarten (Dutch part) and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Sint%20Maarten%20(Dutch%20part)%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Slovakia": [
+    {
+      "status": "documented",
+      "title": "Transhumance, the seasonal droving of livestock",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "Transhumance refers to the seasonal movement of people with their livestock between geographical or climatic regions. Each year, in spring and autumn, herders and their families move thousands of animals along traditional pastoral paths, traveling on foot or horseback. An ancestral practice, transhumance is closely intertwined with key seasonal transitions as well as rituals related to the care, breeding and training of animals and the management of natural resources. It involves farmers, herders, shepherds and their families, as well as the pastoral communities living along transhumance routes and the various organizations and institutions involved in research, documentation and event coordination. Transhumance refers to the seasonal movement of people with their livestock between geographical or climatic regions. Each year, in spring and autumn, herders and their families move thousands of animals along traditional pastoral paths, traveling on foot or horseback. An ancestral practice, transhumance is closely intertwined with key seasonal transitions as well as rituals related to the care, breeding and training of animals and the management of natural resources. It involves farmers, herders, shepherds and their families, as well as the pastoral communities living along transhumance routes and the various organizations and institutions involved in research, documentation and event coordination.",
+      "context": "This description follows the UNESCO nomination record for the named element. It applies to the communities and places identified in that record, not to every person in the country. Respect community guidance and do not treat this article as a do-it-yourself reconstruction of a sacred practice.",
+      "source": "https://ich.unesco.org/en/RL/transhumance-the-seasonal-droving-of-livestock-02434"
+    }
+  ],
+  "Slovenia": [
+    {
+      "status": "documented",
+      "title": "Midwifery: knowledge, skills and practices",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Midwifery: knowledge, skills and practices” as a living heritage element associated with Slovenia. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/midwifery-knowledge-skills-and-practices-01968"
+    }
+  ],
+  "Solomon Islands": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Solomon Islands",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Solomon Islands and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Solomon%20Islands%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Somalia": [
+    {
+      "status": "documented",
+      "title": "The zaffa in the traditional wedding",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “The zaffa in the traditional wedding” as a living heritage element associated with Somalia. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/the-zaffa-in-the-traditional-wedding-02283"
+    }
+  ],
+  "South Africa": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in South Africa",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for South Africa and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=South%20Africa%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "South Georgia and the South Sandwich Islands": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in South Georgia and the South Sandwich Islands",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for South Georgia and the South Sandwich Islands and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=South%20Georgia%20and%20the%20South%20Sandwich%20Islands%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "South Sudan": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in South Sudan",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for South Sudan and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=South%20Sudan%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Sri Lanka": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Sri Lanka",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Sri Lanka and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Sri%20Lanka%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Suriname": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Suriname",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Suriname and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Suriname%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Svalbard and Jan Mayen": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Svalbard and Jan Mayen",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Svalbard and Jan Mayen and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Svalbard%20and%20Jan%20Mayen%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Sweden": [
+    {
+      "status": "documented",
+      "title": "Summer farming at fäbod and seter: knowledge, traditions and practices related to the grazing of outlying lands and artisan food production",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Summer farming at fäbod and seter: knowledge, traditions and practices related to the grazing of outlying lands and artisan food production” as a living heritage element associated with Sweden. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/summer-farming-at-fabod-and-seter-knowledge-traditions-and-practices-related-to-the-grazing-of-outlying-lands-and-artisan-food-production-02109"
+    }
+  ],
+  "Taiwan, Province of China": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Taiwan, Province of China",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Taiwan, Province of China and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Taiwan%2C%20Province%20of%20China%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Tanzania": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Tanzania",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Tanzania and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Tanzania%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Timor-Leste": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Timor-Leste",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Timor-Leste and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Timor-Leste%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Tokelau": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Tokelau",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Tokelau and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Tokelau%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Tonga": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Tonga",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Tonga and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Tonga%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Trinidad and Tobago": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Trinidad and Tobago",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Trinidad and Tobago and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Trinidad%20and%20Tobago%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Turkmenistan": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Turkmenistan",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Turkmenistan and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Turkmenistan%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Turks and Caicos Islands": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Turks and Caicos Islands",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Turks and Caicos Islands and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Turks%20and%20Caicos%20Islands%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Tuvalu": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Tuvalu",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Tuvalu and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Tuvalu%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "United Kingdom": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in United Kingdom",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for United Kingdom and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=United%20Kingdom%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "United States": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in United States",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for United States and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=United%20States%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "United States Minor Outlying Islands": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in United States Minor Outlying Islands",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for United States Minor Outlying Islands and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=United%20States%20Minor%20Outlying%20Islands%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Uruguay": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Uruguay",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Uruguay and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Uruguay%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Uzbekistan": [
+    {
+      "status": "documented",
+      "title": "Traditional knowledge and skills in making Kyrgyz, Kazakh and Karakalpak yurts (Turkic nomadic dwellings)",
+      "region": "UNESCO Intangible Cultural Heritage listing · country-linked element",
+      "summary": "UNESCO's Intangible Cultural Heritage List records “Traditional knowledge and skills in making Kyrgyz, Kazakh and Karakalpak yurts (Turkic nomadic dwellings)” as a living heritage element associated with Uzbekistan. The nomination page is the primary reference for the named tradition and describes its cultural setting, community bearers and transmission. This guide begins with that documented record and does not assume the practice is shared by everyone in the country.",
+      "context": "This is a country-linked heritage entry, not a universal national custom or an invitation to reproduce sacred or community-restricted ceremonies. Follow the source for local context and community guidance.",
+      "source": "https://ich.unesco.org/en/RL/traditional-knowledge-and-skills-in-making-kyrgyz-kazakh-and-karakalpak-yurts-turkic-nomadic-dwellings-02284"
+    }
+  ],
+  "Vanuatu": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Vanuatu",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Vanuatu and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Vanuatu%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Vatican City": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Vatican City",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Vatican City and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Vatican%20City%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Virgin Islands, British": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Virgin Islands, British",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Virgin Islands, British and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Virgin%20Islands%2C%20British%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Virgin Islands, U.S.": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Virgin Islands, U.S.",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Virgin Islands, U.S. and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Virgin%20Islands%2C%20U.S.%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Wallis and Futuna": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Wallis and Futuna",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Wallis and Futuna and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Wallis%20and%20Futuna%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Western Sahara": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Western Sahara",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Western Sahara and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Western%20Sahara%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Zambia": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Zambia",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Zambia and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Zambia%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ],
+  "Zimbabwe": [
+    {
+      "status": "guide",
+      "title": "Cultural traditions and women’s knowledge in Zimbabwe",
+      "region": "Country research guide · source links for further reading",
+      "summary": "This country guide is intentionally non-empty while a named local tradition is being verified. Start with the UNESCO Intangible Cultural Heritage search for Zimbabwe and compare it with national museums, archives, botanical institutions and community-led cultural organizations. Look for a specific region, named community, practice and the people who carry its knowledge before describing it as a national tradition.",
+      "context": "Research status: introductory guide, not yet a verified country-specific ritual article. No ceremony, plant remedy or sacred practice is invented here. The guide should be replaced with a sourced article once a reliable local record is confirmed.",
+      "source": "https://ich.unesco.org/en/lists?text=Zimbabwe%20traditional%20rituals%20women%20herbal%20knowledge%20cultural%20heritage"
+    }
+  ]
 };
 
 /* UNESCO-sourced country records are merged below; local entries above take precedence. */
