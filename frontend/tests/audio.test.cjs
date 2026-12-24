@@ -24,6 +24,7 @@ function setup({suspended=false,delayed=false}={}){
 }
 test('Safari AudioContext fallback resumes, honors mute and stops resources',async()=>{
  const {context,nodes,contexts}=setup({suspended:true});
+ vm.runInContext('state.audioVolume=0',context);
  await vm.runInContext('startAudio()',context);
  assert.equal(contexts[0].resumed,true);assert.equal(contexts[0].gain.gain.value,0);
  assert.equal(nodes[0].frequency.value,432);assert.equal(nodes[0].started,true);
