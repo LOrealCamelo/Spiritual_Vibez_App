@@ -324,7 +324,7 @@ test('mobile Home restores the original portal cards alongside the six approved 
  const hero=tree.root.findByType(ReferenceHome);
  expect(hero.findAllByType(TouchableOpacity).map(n=>n.props.accessibilityLabel)).toEqual(['Daily Readings','Moon Cycles','Manifest','Natal Reading','Tarot','Journal']);
  for(const [label,screen,params] of [
-  ['Daily','Learn',{daily:true}],['Spreads','Spreads',undefined],['Learn','Learn',undefined],['Birth','Explore',{tool:'natal'}],
+  ['Daily','Learn',{daily:true}],['Spreads','Spreads',undefined],['Learn','Learn',undefined],['Birth','Menu',{tool:'natal'}],
   ['Moon Phase','Cosmos',undefined],['Numerology','Menu',{tool:'numbers'}],['Saved Readings','Journal',undefined],['Rituals','Menu',{tool:'rituals'}],
   ['Trust Your Gut','Spreads',{favorite:'Trust Your Gut'}],['At a Crossroads','Spreads',{favorite:'At a Crossroads'}],['The Next Phase','Spreads',{favorite:'The Next Phase'}],['Reset Your Energy','Spreads',{favorite:'Reset Your Energy'}],['Grounding','Spreads',{favorite:'Grounding'}],
  ] as const){await press(label);expect(navigate.mock.calls.at(-1)[0]).toBe(screen);if(params)expect(navigate.mock.calls.at(-1)[1]).toEqual(params);}
