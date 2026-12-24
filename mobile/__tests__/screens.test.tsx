@@ -61,7 +61,10 @@ test('all 19 Explore features use clear illustrated cards and open their own too
  expect(cards).toHaveLength(19);expect(tree.root.findAllByType(PanelIllustration)).toHaveLength(19);
  const labels=cards.map(c=>c.props.title);
  for(const label of labels){
-  await press(label);
+  const card=tree.root.findAllByType(IllustratedToolCard).find(x=>x.props.title===label);
+  if(!card)throw new Error('Missing illustrated tool card: '+label);
+  const action=card.findByType(TouchableOpacity);
+  await act(async()=>action.props.onPress());
   expect(text()).toContain(label);
   const back=tree.root.findAllByType(TouchableOpacity).find(x=>x.props.accessibilityLabel==='Back to all features');
   if(!back)throw new Error('Back button missing after feature: '+label);
