@@ -26,7 +26,7 @@ afterEach(async()=>{
 async function render(element:React.ReactElement){await act(async()=>{tree=TestRenderer.create(element)});return tree;}
 async function press(label:string){
   const button=tree.root.findAllByType(TouchableOpacity).find(x=>x.props.accessibilityLabel===label);
-  expect(button).toBeDefined();
+  if(!button)throw new Error('Missing accessibility button: '+label);
   await act(async()=>button!.props.onPress());
 }
 const text=()=>tree.root.findAllByType(Text).map(x=>x.props.children).flat(Infinity).join(' ');
@@ -35,8 +35,8 @@ test('Home clean PNG cards navigate independently to learning, spreads, cosmos, 
   const navigate=jest.fn();
   await render(<HomeScreen navigation={{navigate}}/>);
   for(const [label,route,params] of [
-    ['Explore','Menu',undefined],['Daily Readings','Learn',{daily:true}],['Moon Cycles','Cosmos',undefined],
-    ['Manifest','Menu',{tool:'rituals'}],['Natal Reading','Menu',{tool:'natal'}],['Tarot','Spreads',undefined],['Journal','Journal',undefined],
+    ['Explore','Explore',undefined],['Daily Readings','Learn',{daily:true}],['Moon Cycles','Cosmos',undefined],
+    ['Manifest','Explore',{tool:'rituals'}],['Natal Reading','Explore',{tool:'natal'}],['Tarot','Spreads',undefined],['Journal','Journal',undefined],
   ] as const){
     await press(label);
     expect(navigate.mock.calls.at(-1)?.[0]).toBe(route);
@@ -172,7 +172,7 @@ test.each([
   await render(<ExploreScreen route={{params:{tool}}} navigation={{goBack:jest.fn()}}/>);
   const date=tree.root.findAllByType(TextInput).find(x=>x.props.placeholder==='1996-11-05');
   if(date)await act(async()=>date.props.onChangeText('1996-11-05'));
-  const run=tree.root.findAllByType(TouchableOpacity).find(x=>x.findAllByType(Text).some(t=>t.props.children==='✨ Explore this feature'))!;
+  const run=tree.root.findAllByType(TouchableOpacity).find(x=>x.findAllByType(Text).some(t=>t.props.children==='Open this feature'))!;
   await act(async()=>run.props.onPress());
   const [url,options]=(globalThis.fetch as jest.Mock).mock.calls.at(-1)!;
   expect(String(url).replace(/^https?:\/\/[^/]+/,'').split('?')[0]).toBe('/api'+path);
@@ -325,7 +325,7 @@ test('mobile Home restores the original portal cards alongside the six approved 
  expect(hero.findAllByType(TouchableOpacity).map(n=>n.props.accessibilityLabel)).toEqual(['Daily Readings','Moon Cycles','Manifest','Natal Reading','Tarot','Journal']);
  for(const [label,screen,params] of [
   ['Daily','Learn',{daily:true}],['Spreads','Spreads',undefined],['Learn','Learn',undefined],['Birth','Explore',{tool:'natal'}],
-  ['Moon Phase','Cosmos',undefined],['Numerology','Explore',{tool:'numbers'}],['Saved Readings','Journal',undefined],['Rituals','Explore',{tool:'rituals'}],
+  ['Moon Phase','Cosmos',undefined],['Numerology','Menu',{tool:'numbers'}],['Saved Readings','Journal',undefined],['Rituals','Menu',{tool:'rituals'}],
   ['Trust Your Gut','Spreads',{favorite:'Trust Your Gut'}],['At a Crossroads','Spreads',{favorite:'At a Crossroads'}],['The Next Phase','Spreads',{favorite:'The Next Phase'}],['Reset Your Energy','Spreads',{favorite:'Reset Your Energy'}],['Grounding','Spreads',{favorite:'Grounding'}],
  ] as const){await press(label);expect(navigate.mock.calls.at(-1)[0]).toBe(screen);if(params)expect(navigate.mock.calls.at(-1)[1]).toEqual(params);}
  expect(tree.root.findAllByType(Image).some(n=>n.props.source===require('../assets/home-light-portal.png'))).toBe(true);
