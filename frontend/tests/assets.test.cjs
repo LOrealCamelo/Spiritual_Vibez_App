@@ -138,7 +138,7 @@ test('every feature and spread uses the shared original illustrations instead of
  const ids=Array.from(vm.runInContext('allTools.map(t=>t[0])',context));
  assert.equal(ids.length,19);
  assert.deepEqual(ids.slice().sort(),['natal','moon','bazi','houses','asteroids','astro','calendar','life','numbers','love','sound','rituals','cycle','shadow','runes','pendulum','oracle','store','metadata'].sort());
- assert.deepEqual(Object.keys(bindings.tools).sort(),ids.concat('account','register','login').sort());
+ assert.deepEqual(Object.keys(bindings.tools).sort(),ids.sort());
  for(const art of [...Object.values(bindings.tools),...Object.values(bindings.spreads)]){
   assert.ok(['cosmic','study','journal','ritual'].includes(art.pack));
   assert.ok(Number.isInteger(art.cell)&&art.cell>=0&&art.cell<=3);
