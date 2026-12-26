@@ -96,6 +96,36 @@ def test_gift_recipient_name_is_owner_only_and_persists_through_redemption(setup
     assert record['status'] == 'Used'
 
 
+def test_existing_unused_gift_recipient_can_be_assigned_and_edited_but_not_after_use(setup):
+    client, owner = setup
+    code = gift(client, owner, 'lifetime')
+    code_hash = m.digest(code)
+    assigned = client.post('/api/account/admin/gifts/'+code_hash+'/recipient', headers=owner,
+                           json={'recipient_name': 'Gift Recipient'})
+    assert assigned.status_code == 200
+    record = next(item for item in client.get('/api/account/admin/gifts', headers=owner).json()
+                  if item['hash'] == code_hash)
+    assert record['recipient_name'] == 'Gift Recipient'
+    assert record['status'] == 'Unused'
+
+    edited = client.post('/api/account/admin/gifts/'+code_hash+'/recipient', headers=owner,
+                         json={'recipient_name': 'Updated Recipient'})
+    assert edited.status_code == 200
+    record = next(item for item in client.get('/api/account/admin/gifts', headers=owner).json()
+                  if item['hash'] == code_hash)
+    assert record['recipient_name'] == 'Updated Recipient'
+
+    customer = signup(client)
+    assert client.post('/api/account/redeem', headers=customer, json={'code': code}).status_code == 200
+    rejected = client.post('/api/account/admin/gifts/'+code_hash+'/recipient', headers=owner,
+                           json={'recipient_name': 'Too Late'})
+    assert rejected.status_code == 409
+
+    unauthenticated = client.post('/api/account/admin/gifts/'+code_hash+'/recipient',
+                                  json={'recipient_name': 'No Access'})
+    assert unauthenticated.status_code == 401
+
+
 @pytest.mark.parametrize('kind', ['month', 'lifetime'])
 def test_single_use_gifts_are_unique_and_cannot_be_redeemed_twice(setup, kind):
     client, owner = setup

@@ -295,6 +295,28 @@ def gifts(account=Depends(admin)):
         return result
 
 
+
+class GiftRecipientInput(BaseModel):
+    recipient_name: str = Field(default='', max_length=120)
+
+
+@router.post('/admin/gifts/{code_hash}/recipient')
+def update_gift_recipient(code_hash: str, body: GiftRecipientInput, account=Depends(admin)):
+    if not re.fullmatch(r'[a-fA-F0-9]{64}', code_hash):
+        raise HTTPException(422, 'Invalid gift code identifier.')
+    recipient_name = body.recipient_name.strip()
+    with m.database() as db:
+        db.execute('BEGIN IMMEDIATE')
+        row = db.execute('SELECT hash FROM gifts WHERE hash=? AND redeemed_by IS NULL AND redeemed IS NULL AND revoked=0 AND expires>?',
+
+                         (code_hash.lower(), m.now())).fetchone()
+        if not row:
+            raise HTTPException(409, 'Only an existing unused, unexpired gift code can be edited.')
+        db.execute('UPDATE gifts SET recipient_name=? WHERE hash=?', (recipient_name, code_hash.lower()))
+        m.audit(db, account['id'], 'gift-recipient-updated', code_hash[:12])
+    return {'ok': True, 'recipient_name': recipient_name}
+
+
 @router.post('/admin/gifts/{code_hash}/revoke')
 def revoke(code_hash: str, account=Depends(admin)):
     with m.database() as db:
