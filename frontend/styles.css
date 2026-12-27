@@ -276,3 +276,17 @@ body[data-page="explore"][data-explore-group="Divination & More"] .container:has
  .container:has(.explore-heading) .page-choices{gap:7px}
  .container:has(.explore-heading) .page-choices button{font-size:11px;padding:9px 11px}
 }
+
+/* High-resolution, scalable page-specific scenes: replace the old low-resolution house/calendar art. */
+body[data-page="explore"][data-tool="houses"]{background:#170d36 url("assets/scenes/astrology-houses-bg.svg") center top/cover fixed no-repeat}
+body[data-page="explore"][data-tool="houses"]::before{background-image:linear-gradient(90deg,#130b32d9 0%,#1e104d99 48%,#160a31c9 100%);background-size:cover;background-position:center;opacity:1}
+body[data-page="explore"][data-tool="calendar"]{background:#160d38 url("assets/scenes/thirteen-month-calendar-bg.svg") center top/cover fixed no-repeat}
+body[data-page="explore"][data-tool="calendar"]::before{background-image:linear-gradient(90deg,#130b32d9 0%,#2010468f 48%,#100c30c9 100%);background-size:cover;background-position:center;opacity:1}
+body[data-page="explore"][data-tool="houses"] .container,
+body[data-page="explore"][data-tool="calendar"] .container{max-width:none;min-height:calc(100vh - 80px);padding-left:max(18px,calc((100vw - 1448px)/2 + 34px));padding-right:max(18px,calc((100vw - 1448px)/2 + 34px));background:transparent}
+body[data-page="explore"][data-tool="houses"] .page-title,
+body[data-page="explore"][data-tool="calendar"] .page-title{text-shadow:0 3px 12px #100622,0 0 20px #b66cff}
+@media(max-width:750px){
+ body[data-page="explore"][data-tool="houses"],body[data-page="explore"][data-tool="calendar"]{background-attachment:scroll;background-position:center top}
+ body[data-page="explore"][data-tool="houses"] .container,body[data-page="explore"][data-tool="calendar"] .container{padding-left:12px;padding-right:12px}
+}
