@@ -49,7 +49,7 @@ test('country browse is clickable and opens researched ritual guides where avail
  assert.ok(html.includes('Zimbabwe'));
  assert.ok(!html.includes('Afghanistan</span>'));
  assert.ok(html.includes('data-action="ritual-country"'));
- assert.ok(html.includes('Open country overview'));
+ assert.ok(html.includes('Country research guide'));
  assert.ok(html.includes('Indigenous nations'));
 });
 
@@ -71,4 +71,23 @@ test('additional researched country guides open from their A-Z letter',()=>{
  assert.ok(thailand.includes('https://ich.unesco.org/en/RL/songkran-in-thailand-traditional-thai-new-year-festival-01719'));
  const peru=window.SpiritualRitualLibrary.render({features,book,letter:'P',country:'Peru'});
  assert.ok(peru.includes('Pilgrimage to the sanctuary of the Lord of Qoyllurit'));
+});
+
+test('each of the six Manifest collections offers five detailed selectable manifestations',()=>{
+ const html=setup().SpiritualRitualLibrary.render({features,book,letter:'A'});
+ assert.equal((html.match(/data-action="ritual-manifest-select"/g)||[]).length,30);
+ for(let collection=0;collection<6;collection++){
+  const choices=html.match(new RegExp('data-collection="'+collection+'" data-choice="\\d+"','g'))||[];
+  assert.equal(choices.length,5,'collection '+collection+' has five choices');
+ }
+ for(const phrase of ['What you may need:','When to do it:','Choose this','I deserve care','I approach unfamiliar history'])assert.ok(html.includes(phrase),phrase);
+});
+test('every listed country or territory opens a non-empty cultural guide',()=>{
+ const window=setup();
+ const details=window.SV_RITUAL_COUNTRY_DETAILS;
+ for(const country of window.SV_RITUAL_COUNTRIES){
+  assert.ok(Array.isArray(details[country])&&details[country].length>0,'missing '+country);
+  const item=details[country][0];
+  for(const field of ['title','region','summary','context','source'])assert.ok(item[field],country+' missing '+field);
+ }
 });
